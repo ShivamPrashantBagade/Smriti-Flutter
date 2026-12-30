@@ -1,0 +1,28 @@
+# One-time: generates the standard Flutter Android and iOS project shells and commits them.
+name: Bootstrap project shells
+on:
+  push:
+    branches: [ bootstrap ]
+permissions:
+  contents: write
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.9
+          cache: true
+      - run: |
+          flutter create --org app.smriti --project-name smriti --platforms android,ios --empty shell
+          cp -n shell/.gitignore . || true
+          cp -r shell/android shell/ios shell/pubspec.yaml shell/analysis_options.yaml shell/.metadata . 
+          rm -rf shell
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -f android ios pubspec.yaml analysis_options.yaml .metadata .gitignore
+          git reset -q -- android/local.properties ios/Flutter/Generated.xcconfig ios/Flutter/flutter_export_environment.sh ios/Flutter/ephemeral 'android/app/src/main/java' || true
+          git commit -m "Generated Android and iOS shells (Flutter 3.47.9)"
+          git push
