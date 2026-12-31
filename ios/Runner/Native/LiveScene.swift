@@ -25,6 +25,14 @@ private let watch = """
   if(fps<8){if(++slow>=2){slow=0;SmritiAndroid.onSlow(fps)}}else slow=0},6000)})()
   """
 
+/// A scene that can't draw on this phone (no WebGL, or a picture that would not load) says so in its message box and stays
+/// black. Seen here at once, so the still pictures take over instead.
+private let gaveUp = """
+  (function(){var n=0,t=setInterval(function(){var m=document.getElementById('msg');
+  if(!m){clearInterval(t);return}
+  if(m.textContent.indexOf('Loading')!==0||++n>55){clearInterval(t);SmritiAndroid.onSlow(0)}},200)})()
+  """
+
 /// The scenes know their host by the Android app's name for it.
 private let host = """
   window.SmritiAndroid={onReady:function(){window.webkit.messageHandlers.smriti.postMessage('ready')},onFinished:function(){},
@@ -52,6 +60,7 @@ private final class LiveSceneView: NSObject, FlutterPlatformView, WKScriptMessag
     let conf = WKWebViewConfiguration()
     conf.setURLSchemeHandler(SceneFiles(), forURLScheme: "smriti-live")
     conf.userContentController.addUserScript(WKUserScript(source: host, injectionTime: .atDocumentStart, forMainFrameOnly: false))
+    conf.userContentController.addUserScript(WKUserScript(source: gaveUp, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
     conf.userContentController.add(Weak(self), name: "smriti")
     conf.mediaTypesRequiringUserActionForPlayback = []
     conf.allowsInlineMediaPlayback = true
@@ -77,6 +86,7 @@ private final class LiveSceneView: NSObject, FlutterPlatformView, WKScriptMessag
   }
 
   func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage) {
+    guard web != nil else { return }
     if m.body as? String == "slow" { return fail() }
     guard !ready else { return }
     ready = true

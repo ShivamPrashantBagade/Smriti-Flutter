@@ -16,6 +16,14 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.webkit.WebViewAssetLoader
 
+/**
+ * A scene that can't draw on this phone (no WebGL, or a picture that would not load) says so in its message box and stays
+ * black. Seen here at once, so the still pictures take over instead.
+ */
+private const val GAVE_UP = """(function(){var n=0,t=setInterval(function(){var m=document.getElementById('msg');
+if(!m){clearInterval(t);return}
+if(m.textContent.indexOf('Loading')!==0||++n>55){clearInterval(t);SmritiAndroid.onSlow(0)}},200)})()"""
+
 /** Receives onReady() from the scene (its runtime, or the app adapter added to imported scenes), and onSlow() from the watch. */
 class SceneBridge {
     /** The scene has drawn its first picture. Main thread only. */
@@ -190,6 +198,7 @@ object ScenePool {
             settings.allowContentAccess = false
             settings.mediaPlaybackRequiresUserGesture = true
             webViewClient = object : WebViewClient() {
+                override fun onPageFinished(view: WebView, url: String) { view.evaluateJavascript(GAVE_UP, null) }
                 override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
                     loader.shouldInterceptRequest(request.url)
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = true

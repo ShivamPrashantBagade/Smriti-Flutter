@@ -1,5 +1,6 @@
 #!/bin/bash
-# Runs the release APK on an emulator: first start, Today, every live scene, and a real drill alarm.
+# Runs the release APK on an emulator: first start, Today, every scene, and a real drill alarm. This emulator has no WebGL,
+# so Farishta must fall back to its still picture here.
 set -x
 ADB=$(which adb)
 adb() { timeout 60 "$ADB" "$@"; }
