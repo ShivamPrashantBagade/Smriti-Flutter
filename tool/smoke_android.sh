@@ -1,6 +1,8 @@
 #!/bin/bash
 # Runs the release APK on an emulator: first start, Today, every live scene, and a real drill alarm.
 set -x
+ADB=$(which adb)
+adb() { timeout 60 "$ADB" "$@"; }
 P=app.smriti.flutter; D=/data/data/$P/files; mkdir -p smoke
 shot() { adb exec-out screencap -p > "smoke/android-$1.png"; }
 adb root; adb wait-for-device; sleep 3
@@ -8,7 +10,7 @@ adb install -r "$1" || exit 1
 adb shell pm grant $P android.permission.POST_NOTIFICATIONS
 adb shell appops set $P SYSTEM_ALERT_WINDOW allow
 adb logcat -c
-start() { adb shell am start -W -n $P/app.smriti.ui.MainActivity; }
+start() { adb shell am start -n $P/app.smriti.ui.MainActivity; }
 seed() {
   adb shell am force-stop $P; python3 tool/smoke_state.py /tmp/s.json "$1"
   U=$(adb shell stat -c %u /data/data/$P | tr -d '\r'); adb shell mkdir -p $D; adb push /tmp/s.json $D/smriti.json; adb shell "chown -R $U:$U $D && restorecon -R $D"

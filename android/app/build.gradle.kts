@@ -35,7 +35,7 @@ android {
             storeFile = file(own ?: "test-only.keystore")
             storePassword = if (own != null) System.getenv("SMRITI_KEYSTORE_PASSWORD") else "smriti-test"
             keyAlias = if (own != null) System.getenv("SMRITI_KEY_ALIAS") else "smriti-test"
-            keyPassword = if (own != null) System.getenv("SMRITI_KEYSTORE_PASSWORD") else "smriti-test"
+            keyPassword = if (own != null) System.getenv("SMRITI_KEY_PASSWORD")?.takeIf { it.isNotBlank() } ?: System.getenv("SMRITI_KEYSTORE_PASSWORD") else "smriti-test"
         }
     }
 
