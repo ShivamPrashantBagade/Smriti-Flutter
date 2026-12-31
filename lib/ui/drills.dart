@@ -103,7 +103,7 @@ class _DrillsScreenState extends State<DrillsScreen> {
       if (next != null && next.today && q.isEmpty) Tap(radius: 20, color: c.goldContainer, onTap: () => openPage(context, DrillDetailScreen(next.drill.id)), child: Padding(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12), child: Row(children: [
         IconDisc(Icons.notifications_active_rounded, c.gold.withValues(alpha: .22), c.goldInk, size: 38), gapW(12),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Eyebrow('SCHEDULED TODAY · NEXT', style: ts(11, 14, w6, 1.3), color: c.goldInk),
-          Row(children: [Flexible(child: T(next.drill.name, Ty.titleMd, c.onGoldContainer, max: 1)), T(' · ${fmtClock(next.when)}', Ty.titleMd, c.onGoldContainer)])])),
+          T('${next.drill.name} · ${fmtClock(next.when)}', Ty.titleMd, c.onGoldContainer, max: 2)])),
         Icon(Icons.keyboard_arrow_right, color: c.goldInk)]))),
       if (all.isEmpty) _empty(context, st.drills.isEmpty ? 'No drills yet. Tap New drill to make your own, or add one from Discover.' : 'No drills match your search.'),
       if (on.isNotEmpty) ...[head('Scheduled', on.length), group(on)],
