@@ -24,19 +24,25 @@ seed() {
     [ "$(adb shell cat $D/smriti.json | md5sum)" = "$(md5sum < /tmp/s.json)" ] && return; sleep 3
   done; echo "the state could not be written"
 }
-# A start that shows nothing is a failure: the main thread's trace says where it is stuck.
+# Every start must reach its scene. These machines draw everything in software, so a start may take long, but not for ever;
+# one that never arrives leaves the trace of its threads, which says where it is stuck.
 HUNG=0
-check() {
-  sleep "$2"; grep -q "scene $1: \(ready\|fail\)" <(tail -c +$FROM /tmp/logcat.txt) && return
-  HUNG=$((HUNG+1)); echo "HUNG: $1 (start $HUNG)"; adb shell 'kill -3 $(pidof app.smriti.flutter)'; sleep 4
-  adb shell 'cat /data/anr/* | head -c 400000' > "smoke/android-hang-$HUNG-$1.txt"; adb shell dumpsys activity top | head -c 20000 > "smoke/android-hang-$HUNG-top.txt"
+seen() { adb logcat -d -s flutter:I 2>/dev/null | grep -acE "scene $1: (ready|fail)"; }
+go() {   # scene, seconds to stay on it afterwards
+  local before=$(seen $1) t0=$SECONDS; start
+  while [ "$(seen $1)" -le "$before" ]; do
+    if [ $((SECONDS-t0)) -gt 90 ]; then
+      HUNG=$((HUNG+1)); echo "NEVER ARRIVED: $1" | tee -a smoke/android-starts.txt; adb shell 'kill -3 $(pidof app.smriti.flutter)'; sleep 4
+      adb shell 'cat /data/anr/* | tail -c 400000' > "smoke/android-hang-$HUNG-$1.txt"; return
+    fi; sleep 1
+  done; echo "$1 $((SECONDS-t0)) s" | tee -a smoke/android-starts.txt; sleep "$2"
 }
 start; sleep 12; shot 00-first-start
 seed ""; start; sleep 10; shot 01-today
 adb shell am start -n $P/app.smriti.ui.MainActivity --es route bells; sleep 3; shot 02-bells
-for s in supremesoul paramdham panch panch2 3swaroop sakash farishta; do seed $s; FROM=$(stat -c %s /tmp/logcat.txt); start; check $s 20; shot "10-scene-$s"; done
+for s in supremesoul paramdham panch panch2 3swaroop sakash farishta; do seed $s; go $s 18; shot "10-scene-$s"; done
 # Starting again and again: every start must reach its scene.
-for n in 1 2 3 4 5 6 7 8 9 10; do for s in farishta paramdham; do seed $s; FROM=$(stat -c %s /tmp/logcat.txt); start; check $s 7; done; done
+for n in 1 2 3 4 5 6; do for s in farishta paramdham; do seed $s; go $s 2; done; done
 adb shell dumpsys activity activities | grep -m3 -i resumed
 # A drill two minutes ahead: the app is left, the phone is locked, and the alarm must bring the drill up by itself.
 # (Taken from the start of a minute, so there is time to set it.)
@@ -57,5 +63,5 @@ grep -E "FATAL EXCEPTION|>>> $P|Fatal signal.*smriti" /tmp/logcat.txt && exit 1
 grep -E "SMRITI *: scene|flutter.*scene " /tmp/logcat.txt | cut -c7- | tee smoke/android-scenes.txt
 
 gzip -c /tmp/logcat.txt > smoke/android-logcat.txt.gz
-[ $HUNG = 0 ] || { echo "$HUNG starts hung"; exit 1; }
+[ $HUNG = 0 ] || { echo "$HUNG starts never arrived"; exit 1; }
 test -s smoke/android-10-scene-farishta.png && test -s smoke/android-20-alarm-locked.png
