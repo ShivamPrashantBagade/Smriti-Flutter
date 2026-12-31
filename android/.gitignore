@@ -12,3 +12,6 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+# The public test key is committed on purpose (see README, Signing).
+!app/test-only.keystore

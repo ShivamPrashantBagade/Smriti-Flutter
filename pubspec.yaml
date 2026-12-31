@@ -1,10 +1,10 @@
 name: smriti
-description: "A new Flutter project."
+description: "SMRITI: a calm companion for the daily drills of remembrance (Android and iPhone)."
 publish_to: 'none'
-version: 0.1.0+1
+version: 5.0.0+1
 
 environment:
-  sdk: ^3.13.7
+  sdk: ^3.13.0
 
 dependencies:
   flutter:
@@ -17,3 +17,32 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/headers/
+    - assets/posters/
+    - assets/yogi/
+    - assets/i18n/
+    - assets/messages/
+    - assets/today/
+    - assets/widget/
+    - assets/discover/
+    - assets/live/stills/
+    - assets/live/scenes/
+    - assets/live/scenes/3swaroop/
+    - assets/live/scenes/img/
+  fonts:
+    - family: Mukta
+      fonts:
+        - asset: assets/fonts/mukta_light.ttf
+          weight: 300
+        - asset: assets/fonts/mukta_regular.ttf
+          weight: 400
+        - asset: assets/fonts/mukta_medium.ttf
+          weight: 500
+        - asset: assets/fonts/mukta_semibold.ttf
+          weight: 600
+    - family: Tiro
+      fonts:
+        - asset: assets/fonts/tiro_devanagari_hindi.ttf
+        - asset: assets/fonts/tiro_devanagari_hindi_italic.ttf
+          style: italic

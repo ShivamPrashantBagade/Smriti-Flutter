@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SMRITI · 3 Swarup</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .5s linear; background: #000; pointer-events: none; }
+  iframe.on { opacity: 1; }
+</style>
+</head>
+<body>
+<script>
+/* 3 Swarup: three living paintings in sequence, one minute each, then the sequence repeats
+   (1 Paramdham · 2 Lakshmi-Narayan · 3 Angel of Light). Each painting is its own page next to this one;
+   the next is prepared out of sight and faded in. SmritiLive.pause()/resume() hold the pictures still. */
+const q = new URLSearchParams(location.search);
+const still = q.get('still') === '1' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const DUR = 60, PRELOAD = 2, URLS = ['3swaroop/1.html', '3swaroop/2.html', '3swaroop/3.html'];
+let cur = null, next = null, idx = 0, paused = false, start = 0, heldAt = 0, told = false;
+const clock = () => paused ? heldAt : performance.now();
+function make(i, extra) {
+  const f = document.createElement('iframe'); f.setAttribute('aria-hidden', 'true');
+  f.onload = () => setTimeout(() => { f.ready = true; if (paused) call(f, '__pause'); }, 300);
+  f.src = URLS[i] + (extra || ''); document.body.appendChild(f); return f;
+}
+function call(f, fn) { try { f.contentWindow[fn] && f.contentWindow[fn](); } catch (e) {} }
+function show(f) { requestAnimationFrame(() => f.classList.add('on')); }
+cur = make(0, still ? '?t=5' : '');
+cur.addEventListener('load', () => {
+  show(cur); start = performance.now();
+  if (!told) { told = true; try { window.SmritiAndroid && SmritiAndroid.onReady(); } catch (e) {} }
+});
+function tick() {
+  if (!still && !paused) {
+    const now = performance.now(), t = (now - start) / 1000;
+    if (!next && t > DUR - PRELOAD) next = make((idx + 1) % 3);
+    if (t > DUR - .5 && cur.classList.contains('on')) cur.classList.remove('on');
+    if (t >= DUR && next && next.ready) {
+      const old = cur; cur = next; next = null; idx = (idx + 1) % 3; start = now;
+      show(cur); setTimeout(() => old.remove(), 600);
+    }
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+window.SmritiLive = {
+  pause() { if (paused) return; paused = true; heldAt = performance.now(); [cur, next].forEach(f => f && call(f, '__pause')); },
+  resume() { if (!paused) return; start += performance.now() - heldAt; paused = false; [cur, next].forEach(f => f && call(f, '__resume')); },
+  // back to the first painting's first frame (the app reuses an already loaded scene when a drill begins)
+  restart() {
+    if (still) return;
+    if (next) { next.remove(); next = null; }
+    if (idx === 0 && cur && cur.ready) { call(cur, '__restart'); cur.classList.add('on'); start = paused ? heldAt : performance.now(); return; }
+    const old = cur; idx = 0; cur = make(0); cur.addEventListener('load', () => { show(cur); start = paused ? heldAt : performance.now(); if (old) setTimeout(() => old.remove(), 600); });
+  },
+  setFps() {}, stats() { return {}; },
+};
+</script>
+</body>
+</html>

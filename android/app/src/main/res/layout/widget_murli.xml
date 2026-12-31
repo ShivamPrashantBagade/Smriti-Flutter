@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 4×2 Murli point widget: the eyebrow at the top left, the point below it, left-aligned and
+     centred vertically, in Mukta (clear Devanagari), and a small corner mark at the top right. The theme (background,
+     mark, colours) follows the time of day. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/murli_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/murli_bg_night">
+
+    <ImageView
+        android:id="@+id/murli_mark"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="14dp"
+        android:layout_marginEnd="14dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/murli_mark_night" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="14dp">
+
+        <TextView
+            android:id="@+id/murli_eyebrow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="34dp"
+            android:fontFamily="@font/mukta_semibold"
+            android:letterSpacing="0.12"
+            android:maxLines="1"
+            android:text="MURLI POINT · NIGHT"
+            android:textColor="#E7C27C"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/murli_point"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_weight="1"
+            android:autoSizeMaxTextSize="26sp"
+            android:autoSizeMinTextSize="18sp"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
+            android:fontFamily="@font/mukta_medium"
+            android:gravity="center_vertical|start"
+            android:lineSpacingMultiplier="1.1"
+            android:text="जितनी ड्रिल, उतनी आत्मा स्वस्थ और शक्तिशाली।"
+            android:textColor="#FFF8EC" />
+    </LinearLayout>
+</FrameLayout>

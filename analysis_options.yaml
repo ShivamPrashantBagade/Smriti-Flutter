@@ -3,5 +3,7 @@ include: package:flutter_lints/flutter.yaml
 analyzer:
   exclude:
     - build/**
-    - android/**
-    - ios/**
+linter:
+  rules:
+    curly_braces_in_flow_control_structures: false
+    library_private_types_in_public_api: false

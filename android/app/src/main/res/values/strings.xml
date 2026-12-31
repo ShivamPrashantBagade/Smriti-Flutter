@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smriti</string>
+    <string name="widget_main_desc">The yogi shows today\'s drills; BapDada\'s teaching changes every hour. Tap to start a drill.</string>
+    <string name="widget_yogi_desc">SMRITI yogi</string>
+    <string name="widget_yogi_desc_long">The yogi alone: his halo shows today\'s drills. Tap him to start the next drill.</string>
+    <string name="widget_murli_desc">A Murli point every hour, in colours that follow the time of day. Tap for the next point.</string>
+</resources>

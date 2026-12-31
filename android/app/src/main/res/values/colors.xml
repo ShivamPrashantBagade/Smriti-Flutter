@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="canvas">#FBF7F0</color>
+    <color name="night_canvas">#111517</color>
+    <color name="primary">#2C6A66</color>
+    <color name="ic_launcher_background">#2C6A66</color>
+</resources>

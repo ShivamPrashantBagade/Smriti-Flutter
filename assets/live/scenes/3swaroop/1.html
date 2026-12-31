@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+/* SMRITI app: the painting's 1080×1920 layers are drawn at the size the phone shows them (res = that width / 1080, never above 1).
+   The page keeps drawing in its 1080×1920 design coordinates; only the pixels behind each layer are fewer. */
+(function () {
+  var src = window;
+  try { if (window.parent && window.parent !== window && window.parent.location.search) src = window.parent; } catch (e) {}
+  var k = parseFloat(new URLSearchParams(src.location.search).get('res') || '1');
+  if (!(k > 0.3 && k < 0.99)) return;
+  var P = HTMLCanvasElement.prototype;
+  var W = Object.getOwnPropertyDescriptor(P, 'width'), H = Object.getOwnPropertyDescriptor(P, 'height');
+  var getContext = P.getContext;
+  var C = CanvasRenderingContext2D.prototype, T = C.setTransform, R = C.resetTransform;
+  function scaled(cv) { var c = cv.__c2; if (c) T.call(c, k, 0, 0, k, 0, 0); }
+  function setup(cv) {
+    var dw = W.get.call(cv), dh = H.get.call(cv);
+    cv.__k = k;
+    W.set.call(cv, Math.round(dw * k)); H.set.call(cv, Math.round(dh * k));
+    Object.defineProperty(cv, 'width', { configurable: true, get: function () { return dw; }, set: function (v) { dw = v; W.set.call(cv, Math.round(v * k)); scaled(cv); } });
+    Object.defineProperty(cv, 'height', { configurable: true, get: function () { return dh; }, set: function (v) { dh = v; H.set.call(cv, Math.round(v * k)); scaled(cv); } });
+  }
+  P.getContext = function (type) {
+    if (this.__k === undefined) {
+      this.__k = 0;   // only the full-size layers in the page itself; pictures prepared off screen keep their size
+      if (this.isConnected && W.get.call(this) === 1080 && H.get.call(this) === 1920) setup(this);
+    }
+    var c = getContext.apply(this, arguments);
+    if (c && this.__k && type === '2d' && !this.__c2) { this.__c2 = c; scaled(this); }
+    return c;
+  };
+  C.setTransform = function (a, b, c, d, e, f) {
+    var s = this.canvas && this.canvas.__k;
+    if (!s) return T.apply(this, arguments);
+    if (a && typeof a === 'object') { b = a.b; c = a.c; d = a.d; e = a.e; f = a.f; a = a.a; }
+    return T.call(this, a * s, b * s, c * s, d * s, e * s, f * s);
+  };
+  C.resetTransform = function () { var s = this.canvas && this.canvas.__k; return s ? T.call(this, s, 0, 0, s, 0, 0) : R.call(this); };
+  [window.WebGLRenderingContext, window.WebGL2RenderingContext].forEach(function (G) {
+    if (!G) return;
+    var V = G.prototype.viewport;
+    G.prototype.viewport = function (x, y, w, h) {
+      var s = this.canvas && this.canvas.__k;
+      return s ? V.call(this, Math.round(x * s), Math.round(y * s), Math.round(w * s), Math.round(h * s)) : V.apply(this, arguments);
+    };
+  });
+})();
+</script>
+<script>/* SMRITI: a clock the app can pause (drill paused = picture holds still). */
+(function () {
+  const real = performance.now.bind(performance); let off = 0, at = null, first = null;
+  performance.now = () => { const v = at !== null ? at : real() - off; if (first === null) first = v; return v; };
+  const raf = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = (cb) => raf(() => cb(performance.now()));
+  window.__pause = () => { if (at === null) at = performance.now(); };
+  window.__resume = () => { if (at !== null) { off = real() - at; at = null; } };
+  window.__restart = () => { if (first === null) return; if (at !== null) at = first; else off = real() - first; };   // back to the first frame
+})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paramdham — Light Body</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1a0705; overflow: hidden; }
+  /* Fill the whole screen (cover): on phones taller than 9:16 the painting fills the height and its sides are trimmed evenly */
+  #stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 100vh; width: calc(100vh * 9 / 16); }
+  @media (min-aspect-ratio: 9/16) { #stage { width: 100vw; height: calc(100vw * 16 / 9); } }
+  #stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script>/* Light body v3 (the video smriti-08-light-body-v3.mp4): the Supreme point of light above a seated figure made of sparkling souls, on a red-orange
+   glow with a slow sunburst. The souls turn steadily around the body while power flows down from the
+   Supreme as sparks and a descending wave. Design size 1080×1920. Every frame is a pure function of t;
+   all periods divide 60 s and the figure is symmetric under half a turn, so it loops with no seam. */
+(function () {
+  const W = 1080, H = 1920, CX = 540, LOOP = 60, TAU = Math.PI * 2;
+  const PY = 500;                    // the Supreme point of light
+  const TOP = 590, FH = 900;         // figure: top of head and height
+  const frac = (x) => x - Math.floor(x);
+  const tw = (t, p, ph) => 0.5 + 0.5 * Math.sin(TAU * (t / p + ph));
+  const pulse = (t) => 0.5 - 0.5 * Math.cos((TAU * t) / 10);
+  const pos = (x) => Math.max(0, x);
+  const rng = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const P = [3, 4, 5, 6, 10, 12, 15, 20, 30];
+
+  function sprite(stops, size = 256) {
+    const c = document.createElement('canvas'); c.width = c.height = size;
+    const g = c.getContext('2d'), gr = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    stops.forEach(([o, col]) => gr.addColorStop(o, col)); g.fillStyle = gr; g.fillRect(0, 0, size, size); return c;
+  }
+  let S;
+
+  /* ---- the figure: a surface of revolution (head, neck, sloping shoulders, wide seated base) ---- */
+  // [y (0 top .. 1 base), radius] control points, as fractions of the figure height
+  const PROFILE = [[0, 0], [0.008, 0.03], [0.025, 0.055], [0.05, 0.074], [0.085, 0.086], [0.115, 0.088], [0.145, 0.082], [0.172, 0.068], [0.192, 0.054],
+    [0.215, 0.05], [0.245, 0.054], [0.272, 0.068], [0.3, 0.11], [0.335, 0.175], [0.375, 0.235], [0.43, 0.29], [0.5, 0.34], [0.6, 0.39], [0.7, 0.425], [0.8, 0.445], [0.88, 0.44], [0.94, 0.41], [1, 0.36]];
+  function radiusAt(y) {
+    for (let i = 1; i < PROFILE.length; i++) if (y <= PROFILE[i][0]) {
+      const [y0, r0] = PROFILE[i - 1], [y1, r1] = PROFILE[i], k = (y - y0) / (y1 - y0), s = k * k * (3 - 2 * k);
+      return r0 + (r1 - r0) * s;
+    }
+    return 0;
+  }
+  const MERID = 54, TILT = 0.13;
+  let DOTS;
+  function buildDots() {
+    const r = rng(9), out = [];
+    // walk each meridian at even arc length so dots stay evenly spaced on the curve
+    const samples = []; let len = 0, prev = null;
+    for (let i = 0; i <= 600; i++) { const y = i / 600, rr = radiusAt(y); if (prev) len += Math.hypot(y - prev[0], rr - prev[1]); samples.push([y, rr, len]); prev = [y, rr]; }
+    const per = 74;
+    for (let m = 0; m < MERID / 2; m++) {
+      for (let j = 0; j < per; j++) {
+        const target = (len * (j + 0.5)) / per; let k = 0; while (k < samples.length - 1 && samples[k][2] < target) k++;
+        const [y, rr] = samples[k];
+        out.push({ th: (m / MERID) * TAU, y, r: rr, s: 0.7 + r() * 0.6, p: P[Math.floor(r() * P.length)], ph: r(), glint: r() < 0.09 });
+      }
+    }
+    // extra glittering dots that fill the head, neck and shoulders, like the dense upper body of a light body
+    for (let i = 0; i < 2600; i++) {
+      const y = Math.pow(r(), 1.3) * 0.45, th = r() * TAU, rr = radiusAt(y) * Math.sqrt(0.2 + 0.8 * r());
+      out.push({ th, y, r: rr, s: 0.5 + r() * 0.6, p: P[Math.floor(r() * P.length)], ph: r(), glint: r() < 0.03 });
+    }
+    // mirror every point to the opposite side: the figure then looks identical after half a turn,
+    // which lets it rotate continuously and still loop without a seam
+    const n = out.length; for (let i = 0; i < n; i++) out.push({ ...out[i], th: out[i].th + Math.PI });
+    return out;
+  }
+  const SPARKS = (() => { const r = rng(17), out = []; for (let i = 0; i < 45; i++) out.push({ k: Math.floor(r() * 1e9), p: [6, 10, 12][i % 3], off: r(), bend: (r() - 0.5) * 0.5, s: 0.7 + r() * 0.6 }); return out; })();
+  const RAYS = (() => { const r = rng(5), out = []; for (let i = 0; i < 90; i++) out.push({ a: r() * TAU, w: 0.004 + r() * 0.018, l: 900 + r() * 900, al: 0.025 + r() * 0.07, p: P[2 + (i % 7)], ph: r() }); return out; })();
+  const HAZE = (() => { const r = rng(7), out = []; for (let i = 0; i < 9; i++) out.push({ x: r() * W, y: 300 + r() * 1500, s: 600 + r() * 700, ax: 60 + r() * 120, ph: r() }); return out; })();
+
+  function init() {
+    if (S) return;
+    S = {
+      core: sprite([[0, 'rgba(255,255,255,1)'], [0.2, 'rgba(255,253,245,1)'], [0.45, 'rgba(255,236,200,0.55)'], [1, 'rgba(255,210,150,0)']]),
+      bloom: sprite([[0, 'rgba(255,246,230,0.9)'], [0.3, 'rgba(255,190,140,0.35)'], [1, 'rgba(255,140,80,0)']], 512),
+      haze: sprite([[0, 'rgba(255,150,90,0.45)'], [1, 'rgba(255,110,60,0)']], 256),
+      white: sprite([[0, 'rgba(255,252,245,0.9)'], [0.4, 'rgba(255,240,225,0.3)'], [1, 'rgba(255,230,210,0)']], 512),
+      dot: sprite([[0, 'rgba(255,255,255,1)'], [0.35, 'rgba(255,248,235,0.75)'], [1, 'rgba(255,230,200,0)']], 32),
+    };
+    DOTS = buildDots();
+  }
+  const blit = (c, s, x, y, w, a, h) => { if (!(a > 0.003)) return; c.globalAlpha = Math.min(1, a); c.drawImage(s, x - w / 2, y - (h || w) / 2, w, h || w); };
+  function streak(c, x, y, ang, len, th, a) {
+    c.save(); c.translate(x, y); c.rotate(ang);
+    const g = c.createLinearGradient(-len, 0, len, 0); g.addColorStop(0, 'rgba(255,240,215,0)'); g.addColorStop(0.5, `rgba(255,252,245,${a})`); g.addColorStop(1, 'rgba(255,240,215,0)');
+    c.globalAlpha = 1; c.fillStyle = g; c.beginPath(); c.moveTo(-len, 0); c.quadraticCurveTo(0, -th, len, 0); c.quadraticCurveTo(0, th, -len, 0); c.fill(); c.restore();
+  }
+
+  function draw(c, t) {
+    t = ((t % LOOP) + LOOP) % LOOP;
+    const p = pulse(t);
+    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+
+    // red-orange ground: brightest under the light, deep red at the edges
+    let g = c.createRadialGradient(CX, PY + 120, 0, CX, PY + 300, 1500);
+    g.addColorStop(0, '#fb8a3c'); g.addColorStop(0.2, '#ef5d22'); g.addColorStop(0.45, '#d8351a'); g.addColorStop(0.75, '#b01c14'); g.addColorStop(1, '#6a0a08');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+
+    c.globalCompositeOperation = 'lighter';
+    for (const h of HAZE) blit(c, S.haze, h.x + h.ax * Math.sin(TAU * (t / 60 + h.ph)), h.y, h.s, 0.18, h.s * 0.6);
+
+    // sunburst from the point of light, swaying a little and returning to its start
+    const rot = 0.035 * Math.sin((TAU * t) / LOOP);
+    for (const r of RAYS) {
+      const a = r.a + rot, al = r.al * (0.45 + 0.55 * tw(t, r.p, r.ph));
+      const rg = c.createRadialGradient(CX, PY, 0, CX, PY, r.l); rg.addColorStop(0, `rgba(255,240,225,${al})`); rg.addColorStop(0.4, `rgba(255,205,170,${al * 0.5})`); rg.addColorStop(1, 'rgba(255,180,140,0)');
+      c.fillStyle = rg; c.globalAlpha = 1;
+      c.beginPath(); c.moveTo(CX, PY); c.lineTo(CX + Math.cos(a - r.w) * r.l, PY + Math.sin(a - r.w) * r.l); c.lineTo(CX + Math.cos(a + r.w) * r.l, PY + Math.sin(a + r.w) * r.l); c.closePath(); c.fill();
+    }
+    blit(c, S.bloom, CX, PY, 900 + 100 * p, 0.42 + 0.08 * p);
+
+    // the light body glows from within
+    blit(c, S.white, CX, TOP + FH * 0.12, 260, 0.45); blit(c, S.white, CX, TOP + FH * 0.3, 560, 0.5);
+    blit(c, S.white, CX, TOP + FH * 0.62, 1000, 0.18, 820);
+
+    // power flowing down from the point: a soft cone of light over the whole figure
+    const cone = c.createLinearGradient(0, PY, 0, TOP + FH);
+    cone.addColorStop(0, 'rgba(255,245,225,0.1)'); cone.addColorStop(0.5, 'rgba(255,225,190,0.04)'); cone.addColorStop(1, 'rgba(255,210,170,0)');
+    c.globalAlpha = 1; c.fillStyle = cone;
+    c.beginPath(); c.moveTo(CX - 6, PY); c.lineTo(CX + 6, PY); c.lineTo(CX + FH * 0.5, TOP + FH); c.lineTo(CX - FH * 0.5, TOP + FH); c.closePath(); c.fill();
+
+    // a wave of power descends through the body every 12 s
+    const WAVE = 12, wy = frac(t / WAVE) * 1.3 - 0.15;
+    const ringA = Math.max(0, Math.min(1, (wy + 0.1) / 0.15)) * Math.max(0, Math.min(1, (1.1 - wy) / 0.2));
+    if (wy > -0.05 && wy < 1.05) { const rr = radiusAt(Math.min(1, Math.max(0, wy))) * FH; blit(c, S.white, CX, TOP + wy * FH, rr * 2.4 + 60, 0.32 * ringA, rr * 2.4 * TILT * 2 + 70); }
+
+    // the souls turn steadily around the body: half a turn each minute
+    const frot = Math.PI * (t / LOOP);
+    const proj = (d) => { const th = d.th + frot; return [CX + d.r * FH * Math.cos(th), TOP + d.y * FH + d.r * FH * Math.sin(th) * TILT, 0.5 + 0.5 * Math.sin(th)]; };
+    for (const d of DOTS) {
+      const [x, y, front] = proj(d);
+      const tws = tw(t, d.p, d.ph);
+      const boost = Math.exp(-Math.pow((d.y - wy) / 0.05, 2)) * ringA;    // brightens as the wave of power passes
+      const a = ((0.22 + 0.78 * front) * (0.45 + 0.55 * tws) + 0.7 * boost) * (d.y > 0.9 ? 1 - (d.y - 0.9) * 6 : 1);
+      blit(c, S.dot, x, y, (4 + 4 * front) * d.s * (0.85 + 0.3 * tws) * (1 + 0.7 * boost), a);
+      if (d.glint && front > 0.45) { const ga = Math.pow(tws, 6) * front; if (ga > 0.05) { streak(c, x, y, 0, 18 * d.s, 1.4, ga * 0.9); streak(c, x, y, Math.PI / 2, 18 * d.s, 1.4, ga * 0.9); } }
+    }
+
+    // sparks of power streaming from the point to fixed places on the body, so the loop has no seam
+    for (const sp of SPARKS) {
+      const d = DOTS[sp.k % DOTS.length], u = frac(t / sp.p + sp.off);
+      const th0 = d.th, tx = CX + d.r * FH * Math.cos(th0), ty = TOP + d.y * FH + d.r * FH * Math.sin(th0) * TILT, front = 0.5 + 0.5 * Math.sin(th0);
+      const bx = (CX + tx) / 2 + sp.bend * (ty - PY), a = Math.pow(pos(Math.sin(Math.PI * u)), 0.8) * (0.5 + 0.5 * front);
+      const at = (uu) => { const e = uu * uu * (3 - 2 * uu); return [(1 - e) * (1 - e) * CX + 2 * (1 - e) * e * bx + e * e * tx, (1 - e) * (1 - e) * PY + 2 * (1 - e) * e * ((PY + ty) / 2) + e * e * ty]; };
+      for (let k = 3; k >= 1; k--) { const [qx, qy] = at(Math.max(0, u - k * 0.025)); blit(c, S.dot, qx, qy, 8 * sp.s * (1 - k * 0.2), a * (0.45 - k * 0.1)); }   // short trail
+      const [x, y] = at(u);
+      blit(c, S.bloom, x, y, 40 * sp.s, a * 0.6); blit(c, S.dot, x, y, 11 * sp.s, a);
+    }
+
+    // the Supreme point of light: intense, with a soft shine (v3 size: twice the later v4)
+    const sc = 1 + 0.2 * p, sh = 0.75 + 0.25 * p;
+    blit(c, S.bloom, CX, PY, 260 * sc, 0.7);
+    streak(c, CX, PY, 0, 170 * sc, 3, 0.85 * sh); streak(c, CX, PY, Math.PI / 2, 150 * sc, 3, 0.8 * sh);
+    streak(c, CX, PY, Math.PI / 4, 60 * sc, 2, 0.45 * sh); streak(c, CX, PY, -Math.PI / 4, 60 * sc, 2, 0.45 * sh);
+    blit(c, S.core, CX, PY, 34 * sc, 1); blit(c, S.core, CX, PY, 16 * sc, 1); blit(c, S.core, CX, PY, 9 * sc, 1);
+
+    c.globalCompositeOperation = 'source-over';
+    // gentle vignette
+    g = c.createRadialGradient(CX, 960, 600, CX, 960, 1400); g.addColorStop(0, 'rgba(40,0,0,0)'); g.addColorStop(1, 'rgba(40,0,0,0.45)');
+    c.globalAlpha = 1; c.fillStyle = g; c.fillRect(0, 0, W, H);
+  }
+
+  window.LIGHTBODY = { mount(canvas) { init(); const c = canvas.getContext('2d'); return (t) => draw(c, t); }, LOOP, design: [W, H] };
+})();
+</script>
+<script>
+// The Supreme point of light above a seated body of souls; power flows down as sparks and waves. 60 s seamless loop.
+const draw = LIGHTBODY.mount(document.getElementById('c'));
+const q = new URLSearchParams(location.search);
+if (q.has('t')) draw(+q.get('t'));                                   // ?t=12.5 holds one moment
+else { const t0 = performance.now(); const loop = now => { draw(((now - t0) / 1000) % 60); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+/* SMRITI app: the painting's 1080×1920 layers are drawn at the size the phone shows them (res = that width / 1080, never above 1).
+   The page keeps drawing in its 1080×1920 design coordinates; only the pixels behind each layer are fewer. */
+(function () {
+  var src = window;
+  try { if (window.parent && window.parent !== window && window.parent.location.search) src = window.parent; } catch (e) {}
+  var k = parseFloat(new URLSearchParams(src.location.search).get('res') || '1');
+  if (!(k > 0.3 && k < 0.99)) return;
+  var P = HTMLCanvasElement.prototype;
+  var W = Object.getOwnPropertyDescriptor(P, 'width'), H = Object.getOwnPropertyDescriptor(P, 'height');
+  var getContext = P.getContext;
+  var C = CanvasRenderingContext2D.prototype, T = C.setTransform, R = C.resetTransform;
+  function scaled(cv) { var c = cv.__c2; if (c) T.call(c, k, 0, 0, k, 0, 0); }
+  function setup(cv) {
+    var dw = W.get.call(cv), dh = H.get.call(cv);
+    cv.__k = k;
+    W.set.call(cv, Math.round(dw * k)); H.set.call(cv, Math.round(dh * k));
+    Object.defineProperty(cv, 'width', { configurable: true, get: function () { return dw; }, set: function (v) { dw = v; W.set.call(cv, Math.round(v * k)); scaled(cv); } });
+    Object.defineProperty(cv, 'height', { configurable: true, get: function () { return dh; }, set: function (v) { dh = v; H.set.call(cv, Math.round(v * k)); scaled(cv); } });
+  }
+  P.getContext = function (type) {
+    if (this.__k === undefined) {
+      this.__k = 0;   // only the full-size layers in the page itself; pictures prepared off screen keep their size
+      if (this.isConnected && W.get.call(this) === 1080 && H.get.call(this) === 1920) setup(this);
+    }
+    var c = getContext.apply(this, arguments);
+    if (c && this.__k && type === '2d' && !this.__c2) { this.__c2 = c; scaled(this); }
+    return c;
+  };
+  C.setTransform = function (a, b, c, d, e, f) {
+    var s = this.canvas && this.canvas.__k;
+    if (!s) return T.apply(this, arguments);
+    if (a && typeof a === 'object') { b = a.b; c = a.c; d = a.d; e = a.e; f = a.f; a = a.a; }
+    return T.call(this, a * s, b * s, c * s, d * s, e * s, f * s);
+  };
+  C.resetTransform = function () { var s = this.canvas && this.canvas.__k; return s ? T.call(this, s, 0, 0, s, 0, 0) : R.call(this); };
+  [window.WebGLRenderingContext, window.WebGL2RenderingContext].forEach(function (G) {
+    if (!G) return;
+    var V = G.prototype.viewport;
+    G.prototype.viewport = function (x, y, w, h) {
+      var s = this.canvas && this.canvas.__k;
+      return s ? V.call(this, Math.round(x * s), Math.round(y * s), Math.round(w * s), Math.round(h * s)) : V.apply(this, arguments);
+    };
+  });
+})();
+</script>
+<script>/* SMRITI app adapter (added when the scene was imported into the app).
+   Lets the app hold the picture still (SmritiLive.pause / resume), caps the frame rate (?fps=),
+   shows one still moment (?still=1 or the phone's reduce-motion setting) and tells the app
+   when the first picture is on screen (SmritiAndroid.onReady), so the poster can fade away.
+   It works by giving the page a clock that stops while paused; the scene's own code is unchanged. */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var fps = Math.max(1, Math.min(60, +q.get('fps') || 60)), interval = 1000 / fps;
+  var still = q.get('still') === '1' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var realNow = performance.now.bind(performance), raf = window.requestAnimationFrame.bind(window), caf = window.cancelAnimationFrame.bind(window);
+  var paused = false, heldAt = 0, offset = 0, firstCall = -1;
+  var readyAt = -1;   // the clock at the scene's first frame: restart() turns the clock back to it
+  function now() { var r = (paused ? heldAt : realNow()) - offset; if (firstCall < 0) firstCall = r; return r; }
+  try { Object.defineProperty(performance, 'now', { value: now, configurable: true }); } catch (e) { performance.now = now; }
+
+  // requestAnimationFrame through the paused clock and the frame-rate cap; ids stay stable for cancelAnimationFrame
+  var ids = {}, nextId = 1, lastSlot = -1, batchTs = -1;
+  window.requestAnimationFrame = function (cb) {
+    var id = nextId++;
+    var step = function (ts) {
+      if (paused) { ids[id] = raf(step); return; }
+      if (ts !== batchTs) {
+        var slot = Math.floor(ts / interval);
+        if (slot === lastSlot) { ids[id] = raf(step); return; }
+        lastSlot = slot; batchTs = ts;
+      }
+      delete ids[id]; cb(now());
+    };
+    ids[id] = raf(step);
+    return id;
+  };
+  window.cancelAnimationFrame = function (id) { if (ids[id] !== undefined) { caf(ids[id]); delete ids[id]; } };
+
+  function pause() { if (!paused) { heldAt = realNow(); paused = true; } }
+  function resume() { if (paused && !still) { offset += realNow() - heldAt; paused = false; } }
+  // back to the very first frame (the app reuses an already loaded scene when a drill begins)
+  function restart() { if (readyAt >= 0) offset = (paused ? heldAt : realNow()) - readyAt; }
+  window.SmritiLive = { pause: pause, resume: resume, restart: restart, setFps: function (f) { fps = Math.max(1, Math.min(60, +f || 60)); interval = 1000 / fps; }, stats: function () { return {}; } };
+  window.__pause = pause; window.__resume = resume; window.__restart = restart;
+
+  // ready when the scene has removed its "Loading…" message (or has none), plus two frames to draw
+  var told = false, hadMsg = false;
+  function ready() {
+    if (told) return; told = true;
+    // Scenes without a loading step started their clock while the page was still loading:
+    // turn it back to the moment the scene began, so the drill always opens on its first frame.
+    if (!hadMsg && firstCall >= 0 && !paused) offset += Math.max(0, now() - firstCall);
+    readyAt = now();
+    if (still) setTimeout(pause, 3000);   // a still: let it settle on a full picture, then hold it
+    try { window.SmritiAndroid && window.SmritiAndroid.onReady(); } catch (e) {}
+  }
+  function check() {
+    if (told) return;
+    if (document.getElementById('msg')) hadMsg = true;
+    if (!document.getElementById('msg')) { raf(function () { raf(ready); }); return; }
+    setTimeout(check, 100);
+  }
+  window.addEventListener('load', check);
+  setTimeout(ready, 12000);              // never leave the poster up for ever
+})();
+</script>
+<style>/* fill the whole phone screen with the 9:16 picture (crop the overflow) instead of leaving bars */
+  #stage { inset: auto !important; margin: 0 !important; max-width: none !important; aspect-ratio: auto !important;
+           left: 50% !important; top: 50% !important; transform: translate(-50%, -50%);
+           height: 100vh !important; width: calc(100vh * 9 / 16) !important; }
+  @media (min-aspect-ratio: 9/16) { #stage { width: 100vw !important; height: calc(100vw * 16 / 9) !important; } }
+  #tap { display: none !important; }
+  /* the picture never scrolls or moves under a finger */
+  html, body { overflow: hidden !important; overscroll-behavior: none !important; touch-action: none !important;
+               position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important; }   /* the app's own controls pause and play the drill */
+</style>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Point of Light — Ripples and Pulsing Aura</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1a0503; overflow: hidden; }
+  #stage { position: absolute; inset: 0; margin: auto; aspect-ratio: 9 / 16; height: 100vh; max-width: 100vw; }
+  @media (max-aspect-ratio: 9/16) { #stage { width: 100vw; height: auto; } }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #msg { position: absolute; inset: 0; display: grid; place-items: center; color: #ffe6c8; font: 15px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="gl" width="1080" height="1920"></canvas><div id="msg">Loading…</div></div>
+<script>
+/* A living image. The picture is never redrawn; a shader only adds light:
+   - slow circular ripples of energy leave the sharp point of light every 3 s and pass behind the head;
+   - the aura around the figure pulses slowly (one swell every 7.5 s) and drifts through white-gold, rose and warm gold.
+   The face and figure stay exactly as painted. Camera still. Loops every 60 s.  ?t=12 holds one moment. */
+const IMG = "img/44034827c441.webp", MASK = "img/f86cfa04e784.png";      // MASK: R = the figure, G = sqrt(distance from the figure / 1100 px)
+const W = 1080, H = 1920;
+const VS = `attribute vec2 p; varying vec2 v; void main(){ v = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }`;
+const FS = `precision highp float;
+varying vec2 v;
+uniform sampler2D uImg, uMask;
+uniform float uT;
+const float TAU = 6.2831853, DUR = 60.;
+const vec2 SZ = vec2(${W}., ${H}.), LIGHT = vec2(537., 377.);
+const vec3 GOLD = vec3(1., .86, .55), WHITE = vec3(1., .97, .92);
+vec3 auraColour(float t){
+  vec3 c0 = vec3(1., .97, .92), c1 = vec3(1., .66, .86), c2 = vec3(1., .84, .40);
+  float u = mod(t / DUR * 3., 1.) * 3.; float i = floor(u); float f = u - i; f = f * f * (3. - 2. * f);
+  vec3 a = i < .5 ? c0 : (i < 1.5 ? c1 : c2), b = i < .5 ? c1 : (i < 1.5 ? c2 : c0);
+  return mix(a, b, f);
+}
+void main(){
+  float t = uT;
+  vec2 P = vec2(v.x, 1. - v.y) * SZ;
+  vec3 img = texture2D(uImg, P / SZ).rgb;
+  vec2 m = texture2D(uMask, P / SZ).rg;
+  float fig = m.r, keep = 1. - fig, d = m.g * m.g * 1100.;
+  float fade = keep * clamp((1750. - P.y) / 500., 0., 1.);
+  float bgmask = keep * (1. - clamp(exp(-d / 120.) * fade * 1.2, 0., 1.));
+  // the aura: a slow pulse, swelling outward and brightening, then settling
+  float br = .5 + .5 * sin(TAU * 8. * t / DUR - 1.5707963); br = br * br * (3. - 2. * br);
+  float nearA = exp(-d / (22. + 22. * br)) * fade, farA = exp(-d / (85. + 85. * br)) * fade;
+  img *= 1. - .07 * br * bgmask;
+  float ang = atan(P.y - 900., P.x - 540.);
+  float shimmer = .75 + .25 * sin(ang * 9. + TAU * 12. * t / DUR) * sin(ang * 5. - TAU * 7. * t / DUR + 1.);
+  float outWave = .5 + .5 * sin(d / 26. - TAU * 20. * t / DUR);
+  float aura = nearA * (.42 + .55 * br) + farA * (.14 + .36 * br) * shimmer * (.7 + .3 * outWave);
+  vec3 light = aura * auraColour(t);
+  // slow circular ripples of energy from the point of light: one every 3 s, each lives 12 s, 45 px/s
+  vec2 D = P - LIGHT; float r = length(D), th = atan(D.y, D.x);
+  float ripple = 0.;
+  for (int n = 0; n < 5; n++) {
+    float age = mod(t, 3.) + float(n) * 3.;
+    if (age > 12.) continue;
+    float u = age / 12., R = 14. + 45. * age, w = 7. + 16. * u;
+    ripple += pow(1. - u, 1.5) * min(1., age / .8) * min(1., (R - 10.) / 30.)
+            * (exp(-pow((r - R) / w, 2.)) + .35 * exp(-pow((r - R + 2.2 * w) / (2. * w), 2.)));
+  }
+  ripple *= keep;
+  float beat = .5 + .5 * cos(TAU * mod(t, 3.) / 3.);
+  // the sharp point: a small hard white core, a thin bright rim, fine sparkle lines, a faint halo
+  float core = clamp(1.6 * exp(-pow(r / 6.5, 4.)), 0., 1.) + .55 * exp(-pow(r / 13., 2.));
+  float spark = (pow(.5 + .5 * cos(4. * th), 60.) * exp(-r / 34.) + pow(.5 + .5 * cos(4. * th + 3.1415927), 80.) * exp(-r / 20.)) * (.6 + .4 * beat);
+  float glow = exp(-pow(r / 70., 2.)) * (.07 + .07 * beat) * keep;
+  light += (core + spark * .9) * vec3(1., .99, .97);
+  light += ripple * .30 * WHITE + (ripple * .12 + glow) * GOLD;
+  img = 1. - (1. - clamp(img, 0., 1.)) * (1. - clamp(light, 0., 1.));
+  gl_FragColor = vec4(img, 1.);
+}`;
+const cv = document.getElementById('gl'), msg = document.getElementById('msg');
+const gl = cv.getContext('webgl', { antialias: false });
+if (!gl) { msg.textContent = 'This browser cannot run WebGL.'; throw new Error('no webgl'); }
+function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+function tex(img, unit, name) {
+  const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+  [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(p => gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE));
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.uniform1i(gl.getUniformLocation(pr, name), unit);
+}
+const uT = gl.getUniformLocation(pr, 'uT');
+const frame = t => { gl.uniform1f(uT, t); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+const load = src => new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = src; });
+Promise.all([load(IMG), load(MASK)]).then(([img, mk]) => {
+  tex(img, 0, 'uImg'); tex(mk, 1, 'uMask'); gl.viewport(0, 0, W, H); msg.remove();
+  const q = new URLSearchParams(location.search);
+  if (q.has('t')) { frame(+q.get('t')); return; }
+  const t0 = performance.now();
+  const loop = now => { frame(((now - t0) / 1000) % 60); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}).catch(() => { msg.textContent = 'Could not load the picture.'; });
+</script>
+</body>
+</html>

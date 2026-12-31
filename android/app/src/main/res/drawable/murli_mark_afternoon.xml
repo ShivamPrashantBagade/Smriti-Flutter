@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Murli point widget · corner mark for afternoon: a point of light above two ripples -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp" android:height="28dp" android:viewportWidth="28" android:viewportHeight="28">
+    <path android:pathData="M11.40,9.50a2.60,2.60 0 1,0 5.20,0a2.60,2.60 0 1,0 -5.20,0" android:fillColor="#FFFFFF" android:fillAlpha="1.0" />
+    <path android:pathData="M9.40,9.50a4.60,4.60 0 1,0 9.20,0a4.60,4.60 0 1,0 -9.20,0" android:fillColor="#E6FAF7" android:fillAlpha="0.25" />
+    <path android:pathData="M8.00,18.50a6.00,2.10 0 1,0 12.00,0a6.00,2.10 0 1,0 -12.00,0" android:strokeColor="#E6FAF7" android:strokeWidth="1.1" android:strokeAlpha="0.85" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+    <path android:pathData="M3.50,18.50a10.50,3.70 0 1,0 21.00,0a10.50,3.70 0 1,0 -21.00,0" android:strokeColor="#E6FAF7" android:strokeWidth="1.0" android:strokeAlpha="0.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+</vector>

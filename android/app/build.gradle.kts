@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "app.smriti.smriti"
+    namespace = "app.smriti"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -15,11 +15,9 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "app.smriti.smriti"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        // Its own id, so it installs beside the Kotlin SMRITI (app.smriti) and never replaces it or its data.
+        applicationId = "app.smriti.flutter"
+        minSdk = 35   // Android 15
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
@@ -29,13 +27,28 @@ android {
         versionName = flutter.versionName
     }
 
-    buildTypes {
-        release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+    // CI secrets win (see README › Signing). Otherwise the public test key signs the build, so each new test APK
+    // installs over the last one. The test key is in a public repo: never publish an APK signed with it.
+    signingConfigs {
+        create("smriti") {
+            val own = System.getenv("SMRITI_KEYSTORE_FILE")?.takeIf { it.isNotBlank() }
+            storeFile = file(own ?: "test-only.keystore")
+            storePassword = if (own != null) System.getenv("SMRITI_KEYSTORE_PASSWORD") else "smriti-test"
+            keyAlias = if (own != null) System.getenv("SMRITI_KEY_ALIAS") else "smriti-test"
+            keyPassword = if (own != null) System.getenv("SMRITI_KEYSTORE_PASSWORD") else "smriti-test"
         }
     }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.getByName("smriti")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+
+    androidResources { noCompress += "wav" }
 }
 
 kotlin {
@@ -46,4 +59,10 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    implementation("androidx.core:core-ktx:1.16.0")
+    implementation("androidx.webkit:webkit:1.14.0")
+    implementation("androidx.media3:media3-exoplayer:1.8.0")
 }

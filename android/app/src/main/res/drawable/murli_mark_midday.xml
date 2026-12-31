@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Murli point widget · corner mark for midday -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp" android:height="28dp" android:viewportWidth="28" android:viewportHeight="28">
+    <path android:pathData="M14.00,19.06 C11.66,15.16 12.18,9.96 14.00,6.58 C15.82,9.96 16.34,15.16 14.00,19.06 Z" android:strokeColor="#8A4B57" android:strokeWidth="1.1" android:strokeAlpha="1.0" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+    <path android:pathData="M14.00,19.06 C10.10,17.24 7.76,13.34 8.28,9.44 C11.27,11.00 13.35,14.64 14.00,19.06 Z" android:strokeColor="#8A4B57" android:strokeWidth="1.1" android:strokeAlpha="1.0" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+    <path android:pathData="M14.00,19.06 C17.90,17.24 20.24,13.34 19.72,9.44 C16.73,11.00 14.65,14.64 14.00,19.06 Z" android:strokeColor="#8A4B57" android:strokeWidth="1.1" android:strokeAlpha="1.0" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+    <path android:pathData="M14.00,19.06 C9.06,18.80 4.90,16.20 3.34,12.82 C7.24,12.56 11.66,15.42 14.00,19.06 Z" android:strokeColor="#8A4B57" android:strokeWidth="1.1" android:strokeAlpha="1.0" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+    <path android:pathData="M14.00,19.06 C18.94,18.80 23.10,16.20 24.66,12.82 C20.76,12.56 16.34,15.42 14.00,19.06 Z" android:strokeColor="#8A4B57" android:strokeWidth="1.1" android:strokeAlpha="1.0" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+    <path android:pathData="M6.7,19.6Q14,20.9 21.3,19.6" android:strokeColor="#8A4B57" android:strokeWidth="1.1" android:strokeAlpha="1.0" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+</vector>

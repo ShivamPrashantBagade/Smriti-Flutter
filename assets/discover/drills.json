@@ -1,0 +1,310 @@
+{
+ "note": "Discover drills shipped with the app. Starter drills (release 0) show here when the user did not pick them at onboarding. Add a drill here (and its scene in Media.kt if it is new), raise \"release\" for drills in a new update, and they appear in Discover with a New tag and a gold dot on the tab. \"at\" is the suggested time (24 h) when it is added. Collections group them; \"also\" lists the same drill at another time. The bd- drills are samples: names, lines, steps and pictures are placeholders to replace.",
+ "drills": [
+  {
+   "id": "farishta-brahma-drishti",
+   "name": "Farishta Brahma Drishti",
+   "scene": "farishta",
+   "minutes": 2,
+   "music": "heavenly_choir_piano",
+   "time": "anytime",
+   "line": "As an angel of light, give loving drishti to every soul",
+   "release": 3,
+   "category": "swaroop",
+   "hi": "फ़रिश्ता ब्रह्मा दृष्टि"
+  },
+  {
+   "id": "seed-panch-am",
+   "name": "Panch Swarup Drill",
+   "scene": "panch",
+   "minutes": 5,
+   "music": "light_within",
+   "time": "morning",
+   "line": "Five forms of the soul, one after another",
+   "at": "11:15",
+   "release": 0,
+   "category": "swaroop",
+   "hi": "पंच स्वरूप ड्रिल"
+  },
+  {
+   "id": "seed-soul-noon",
+   "name": "Soul Consciousness Drill",
+   "scene": "supremesoul",
+   "minutes": 3,
+   "music": "limitless_peace",
+   "time": "anytime",
+   "line": "See yourself as a soul, a point of light",
+   "at": "12:15",
+   "release": 0,
+   "hi": "आत्म-अभिमानी ड्रिल"
+  },
+  {
+   "id": "seed-paramdham",
+   "name": "Paramdham Meditation Drill",
+   "scene": "paramdham",
+   "minutes": 3,
+   "music": "heavenly_choir_piano",
+   "time": "anytime",
+   "line": "Rest as a soul in the home of light",
+   "at": "13:15",
+   "release": 0,
+   "hi": "परमधाम मेडिटेशन"
+  },
+  {
+   "id": "seed-3swarup-pm",
+   "name": "3 Swarup Drill",
+   "scene": "3swaroop",
+   "minutes": 3,
+   "music": "infinite_love",
+   "time": "anytime",
+   "line": "Soul, angel and deity, a minute each",
+   "at": "15:15",
+   "release": 0,
+   "category": "swaroop",
+   "hi": "तीन स्वरूप ड्रिल"
+  },
+  {
+   "id": "seed-panch-pm",
+   "name": "Panch Swarup Drill",
+   "scene": "panch2",
+   "minutes": 5,
+   "music": "still_water_temple",
+   "time": "anytime",
+   "line": "Five forms of the soul, one after another",
+   "at": "16:15",
+   "release": 0,
+   "category": "swaroop",
+   "hi": "पंच स्वरूप ड्रिल"
+  },
+  {
+   "id": "seed-soul-eve",
+   "name": "Soul Consciousness Drill",
+   "scene": "supremesoul",
+   "minutes": 3,
+   "music": "heavenly_choir_piano",
+   "time": "evening",
+   "line": "See yourself as a soul, a point of light",
+   "at": "17:15",
+   "release": 0,
+   "hi": "आत्म-अभिमानी ड्रिल"
+  },
+  {
+   "id": "seed-sakash",
+   "name": "Sakash Drill",
+   "scene": "sakash",
+   "minutes": 4,
+   "music": "infinite_love",
+   "time": "evening",
+   "line": "Give rays of peace to the whole world",
+   "at": "18:15",
+   "release": 0,
+   "category": "sakaash",
+   "hi": "सकाश ड्रिल"
+  },
+  {
+   "id": "seed-3swarup-night",
+   "name": "3 Swarup Drill",
+   "scene": "3swaroop",
+   "minutes": 3,
+   "music": "limitless_peace",
+   "time": "evening",
+   "line": "Soul, angel and deity, a minute each",
+   "at": "21:15",
+   "release": 0,
+   "category": "swaroop",
+   "hi": "तीन स्वरूप ड्रिल"
+  },
+  {
+   "id": "bd-bindu",
+   "name": "Bindu in a second",
+   "hi": "एक सेकंड में बिंदु",
+   "scene": "supremesoul",
+   "minutes": 1,
+   "music": "limitless_peace",
+   "time": "anytime",
+   "line": "Become a point of light in one second, wherever you are.",
+   "release": 4,
+   "category": "meditation",
+   "look": "red",
+   "steps": [
+    "Pause whatever you are doing.",
+    "See yourself as a tiny point of light at the centre of the forehead.",
+    "Stay there for a few breaths, then carry on lightly."
+   ]
+  },
+  {
+   "id": "bd-ashariri",
+   "name": "Ashariri",
+   "hi": "अशरीरी",
+   "scene": "paramdham",
+   "minutes": 2,
+   "music": "still_water_temple",
+   "time": "anytime",
+   "line": "Step out of the body for a moment, detached and at peace.",
+   "release": 4,
+   "category": "meditation",
+   "look": "blue",
+   "steps": [
+    "Loosen your attention from the body.",
+    "Feel yourself as a being of light, separate from it.",
+    "Rest in silence, then return with ease."
+   ]
+  },
+  {
+   "id": "bd-worlds",
+   "name": "Three worlds",
+   "hi": "तीन लोक की सैर",
+   "scene": "3swaroop",
+   "minutes": 3,
+   "music": "infinite_love",
+   "time": "anytime",
+   "line": "Travel in thought from the soul world to the subtle region to this world.",
+   "release": 4,
+   "category": "meditation",
+   "look": "ember",
+   "steps": [
+    "Rise to the soul world, beyond sound.",
+    "Come down to the subtle region as an angel.",
+    "Return to this world and act with that lightness."
+   ]
+  },
+  {
+   "id": "bd-farishta",
+   "name": "Farishta Swarup",
+   "hi": "फ़रिश्ता स्वरूप",
+   "scene": "farishta",
+   "minutes": 3,
+   "music": "heavenly_choir_piano",
+   "time": "anytime",
+   "line": "Be an angel of light, with no weight and no worry.",
+   "release": 4,
+   "category": "swaroop",
+   "look": "white",
+   "steps": [
+    "Let every burden go.",
+    "See your form made of soft white light.",
+    "Move through the next task as an angel."
+   ]
+  },
+  {
+   "id": "bd-chakra",
+   "name": "Swadarshan Chakra",
+   "hi": "स्वदर्शन चक्र",
+   "scene": "panch",
+   "minutes": 3,
+   "music": "light_within",
+   "time": "anytime",
+   "line": "Look at your own cycle, from the beginning to now.",
+   "release": 4,
+   "category": "meditation",
+   "look": "gold",
+   "steps": [
+    "See your first, pure and golden form.",
+    "Let the whole cycle pass gently before you.",
+    "Come back to now, close to the Father."
+   ]
+  },
+  {
+   "id": "bd-master",
+   "name": "Master Sarvashaktimaan",
+   "hi": "मास्टर सर्वशक्तिमान",
+   "scene": "supremesoul",
+   "minutes": 2,
+   "music": "light_within",
+   "time": "anytime",
+   "line": "Take your seat of power as a master almighty authority.",
+   "release": 4,
+   "category": "meditation",
+   "look": "red",
+   "steps": [
+    "Sit in your self-respect.",
+    "Feel the powers of the Supreme reach you.",
+    "Choose one power for the next hour."
+   ]
+  },
+  {
+   "id": "bd-karmateet",
+   "name": "Karmateet stage",
+   "hi": "कर्मातीत स्थिति",
+   "scene": "paramdham",
+   "minutes": 2,
+   "music": "still_water_temple",
+   "time": "anytime",
+   "line": "Finish the action and step free of its pull.",
+   "release": 4,
+   "category": "meditation",
+   "look": "amber",
+   "steps": [
+    "Bring the last task to a full stop.",
+    "Step back from its result.",
+    "Rest, free and complete, for a moment."
+   ]
+  },
+  {
+   "id": "bd-light",
+   "name": "Light and might house",
+   "hi": "लाइट हाउस, माइट हाउस",
+   "scene": "sakash",
+   "minutes": 4,
+   "music": "infinite_love",
+   "time": "anytime",
+   "line": "Stand steady like a lighthouse and send light to every soul.",
+   "release": 4,
+   "category": "meditation",
+   "look": "gold",
+   "steps": [
+    "Become still, high above the waves.",
+    "Fill yourself with light and might.",
+    "Turn slowly and send it in every direction."
+   ]
+  }
+ ],
+ "collections": [
+  {
+   "id": "bapdada",
+   "name": "Bapdada Drills",
+   "hi": "बापदादा की ड्रिल",
+   "new": true,
+   "short": "Short drills BapDada gave in Avyakt Murlis. A minute or a few, anywhere in the day.",
+   "about": "Short drills BapDada gave in Avyakt Murlis. Each takes a minute or a few, so they fit between work, travel and meals.",
+   "note": "Sample drills and wording for the prototype.",
+   "drills": [
+    "bd-bindu",
+    "bd-ashariri",
+    "bd-worlds",
+    "bd-farishta",
+    "bd-chakra",
+    "bd-master",
+    "bd-karmateet",
+    "bd-light"
+   ]
+  },
+  {
+   "id": "smriti",
+   "name": "Smriti Drills",
+   "hi": "स्मृति ड्रिल",
+   "new": true,
+   "short": "The guided drills that come with Smriti, each with its own video and music.",
+   "about": "The guided drills that come with Smriti, each with its own video and music.",
+   "drills": [
+    "seed-panch-am",
+    "seed-soul-noon",
+    "seed-paramdham",
+    "seed-3swarup-pm",
+    "seed-sakash",
+    "farishta-brahma-drishti"
+   ],
+   "also": {
+    "seed-panch-am": [
+     "seed-panch-pm"
+    ],
+    "seed-soul-noon": [
+     "seed-soul-eve"
+    ],
+    "seed-3swarup-pm": [
+     "seed-3swarup-night"
+    ]
+   }
+  }
+ ]
+}
