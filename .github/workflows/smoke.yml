@@ -37,12 +37,15 @@ jobs:
           profile: pixel_7
           ram-size: 4096M
           disable-animations: false
+          cores: 4
+          # The software Vulkan driver takes the whole emulator down when a drill's web picture is drawn; OpenGL is steady.
+          emulator-options: -no-window -gpu swiftshader_indirect -feature -Vulkan -no-snapshot -noaudio -no-boot-anim
           script: tool/smoke_android.sh build/app/outputs/flutter-apk/app-release.apk
       - if: always()
         run: tool/publish_smoke.sh android "${{ github.token }}"
 
   ios:
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4

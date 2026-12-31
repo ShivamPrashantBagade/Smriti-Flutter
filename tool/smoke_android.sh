@@ -5,11 +5,13 @@ ADB=$(which adb)
 adb() { timeout 60 "$ADB" "$@"; }
 P=app.smriti.flutter; D=/data/data/$P/files; mkdir -p smoke
 shot() { adb exec-out screencap -p > "smoke/android-$1.png"; }
-adb root; adb wait-for-device; sleep 3
+adb root; adb wait-for-device; sleep 3; adb shell getprop ro.build.version.sdk
 adb install -r "$1" || exit 1
 adb shell pm grant $P android.permission.POST_NOTIFICATIONS
 adb shell appops set $P SYSTEM_ALERT_WINDOW allow
-adb logcat -c
+adb shell appops set $P SCHEDULE_EXACT_ALARM allow
+"$ADB" logcat -c
+"$ADB" logcat > /tmp/logcat.txt &
 start() { adb shell am start -n $P/app.smriti.ui.MainActivity; }
 seed() {
   adb shell am force-stop $P; python3 tool/smoke_state.py /tmp/s.json "$1"
@@ -29,6 +31,10 @@ adb shell input keyevent POWER
 sleep 125; shot 20-alarm-locked
 adb shell dumpsys notification --noredact | grep -iE "pkg=$P|android.title" | head -20 > smoke/android-notifications.txt
 adb shell input keyevent BACK; sleep 3
-adb logcat -d > /tmp/logcat.txt; grep -E "FATAL|AndroidRuntime|E/flutter|flutter *:|SMRITI|smriti.*(Exception|Error)" /tmp/logcat.txt | tail -80 > smoke/android-log.txt
+grep -E "FATAL|AndroidRuntime|E/flutter|flutter *:|SMRITI|smriti.*(Exception|Error)" /tmp/logcat.txt | tail -80 > smoke/android-log.txt
+tail -400 /tmp/logcat.txt > smoke/android-tail.txt
+kill %1
 cat smoke/android-log.txt
-! grep -q "FATAL EXCEPTION" smoke/android-log.txt
+grep -q "FATAL EXCEPTION" smoke/android-log.txt && exit 1
+
+test -s smoke/android-10-scene-farishta.png && test -s smoke/android-20-alarm-locked.png
