@@ -4,7 +4,7 @@ The Smriti app for Android and iPhone, from one Flutter codebase: drill reminder
 
 | | Android | iPhone |
 |---|---|---|
-| Needs | Android 15 (API 35) or newer | iOS 17 or newer |
+| Needs | Android 8.0 (API 26) or newer | iOS 17 or newer |
 | File | `Smriti-x.y.z-android.apk` | `Smriti-x.y.z-ios.ipa` (unsigned) |
 | App id | `app.smriti.flutter` | `app.smriti.flutter` |
 
@@ -49,7 +49,7 @@ GitHub Actions does everything; no computer setup is needed.
 |---|---|---|
 | **CI** | every push to `main` | Analyses the code, runs the tests, draws every screen (branch `ci-output`), builds the APK and the IPA |
 | **CI › Run workflow** with *Publish* ticked, or a tag `v*` | when you choose | All of that, then a new release with both files |
-| **Smoke test on devices** | when you choose | Runs the app on an Android 15 emulator and an iPhone simulator, with a real drill alarm; pictures go to `ci-smoke-android` and `ci-smoke-ios` |
+| **Smoke test on devices** | when you choose | Runs the app on Android 8, 10 and 15 emulators and an iPhone simulator, with a real drill alarm; pictures go to `ci-smoke-android` and `ci-smoke-ios` |
 
 To release a new version, change `version:` in `pubspec.yaml`, push, then run **CI** with *Publish* ticked.
 

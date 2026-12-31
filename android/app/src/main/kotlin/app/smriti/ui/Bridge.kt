@@ -82,7 +82,7 @@ class Bridge(private val activity: Activity, engine: FlutterEngine) : MethodChan
                 runCatching { MasterOffCtl.catchUp(ctx); History.catchUp(ctx) }
                 val (maker, tips) = Perms.manufacturerTips()
                 result.success(mapOf(
-                    "platform" to "android", "state" to Repo.get(ctx).json(), "history" to History.raw(ctx),
+                    "platform" to "android", "sdk" to Build.VERSION.SDK_INT, "state" to Repo.get(ctx).json(), "history" to History.raw(ctx),
                     "installed" to History.installDate(ctx).toString(), "version" to version(),
                     "maker" to maker, "tips" to tips, "perms" to perms(), "route" to route, "drill" to drill,
                     "reducedMotion" to (Settings.Global.getFloat(ctx.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f),

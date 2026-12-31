@@ -53,6 +53,7 @@ class SceneBridge(private val name: String) {
     /** Android stopped the picture's own process. */
     fun gone() { onGone?.invoke() ?: fail() }
     var onGone: (() -> Unit)? = null
+    var onTight: (() -> Unit)? = null
     fun fail() { if (!failed) { failed = true; onFail?.invoke() } }
 }
 
@@ -97,24 +98,54 @@ object ScenePool {
      * How light each scene is drawn: 0 is full quality, up to [LIGHTEST]. When a phone can't keep a scene moving, the scene
      * is loaded again one step lighter and goes on from the same moment; still pictures are only the last resort.
      */
-    private val level = HashMap<String, Int>()
     const val LIGHTEST = 2
 
     fun stillOnly(id: String) = id in never || id in stopped || calm
-    fun level(id: String) = level[id] ?: 0
-    fun lighter(id: String) { level[id] = minOf(LIGHTEST, level(id) + 1) }
-    fun fps(ctx: Context, level: Int): Int {
-        val am = ctx.getSystemService(ActivityManager::class.java)
-        return when { level >= 2 -> 20; level == 1 || am.isLowRamDevice -> 24; else -> 30 }
+
+    /**
+     * The step a scene starts at: one lighter on a weak phone, or the step it needed last time, so a drill does not begin with
+     * the same struggle every day. After a week the scene is tried one step better again.
+     */
+    fun level(ctx: Context, id: String): Int {
+        val (step, day) = quality(ctx).getString(id, null)?.split(' ')?.mapNotNull { it.toLongOrNull() }?.takeIf { it.size == 2 } ?: listOf(0L, 0L)
+        val kept = if (today() - day in 0..6) step.toInt() else step.toInt() - 1
+        return kept.coerceIn(if (weak(ctx)) 1 else 0, LIGHTEST)
     }
 
+    fun lighter(ctx: Context, id: String) {
+        quality(ctx).edit().putString(id, "${minOf(LIGHTEST, level(ctx, id) + 1)} ${today()}").apply()
+    }
+
+    private fun quality(ctx: Context) = ctx.getSharedPreferences("scene_quality", Context.MODE_PRIVATE)
+    private fun today() = java.time.LocalDate.now().toEpochDay()
+
+    /** A phone with little memory or an old system. */
+    private fun weak(ctx: Context): Boolean {
+        val am = ctx.getSystemService(ActivityManager::class.java)
+        val memory = ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }.totalMem
+        return am.isLowRamDevice || am.memoryClass < 192 || memory < 3_300_000_000L
+    }
+
+    private fun fps(level: Int) = when (level) { 0 -> 30; 1 -> 24; else -> 20 }
+
     /** Each drill opens with a fresh chance for the live picture. */
-    fun newDrill() { calm = false; stopped.clear() }
+    fun newDrill() { calm = false; tightAt = 0L; stopped.clear() }
 
     /** Android warned that memory is critically low: every scene shows its still pictures until the next drill. */
     @Volatile var calm = false
 
-    fun calmDown() {
+    private var tightAt = 0L
+
+    /** Memory is critically low: the running scene is drawn as light as it goes; if that is not enough, still pictures take over. */
+    fun tight() {
+        spare?.let { runCatching { it.destroy() } }
+        spare = null
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (tightAt == 0L) { tightAt = now; shared.values.toList().forEach { it.bridge.onTight?.invoke() } }
+        else if (now - tightAt > 15_000) calmDown()
+    }
+
+    private fun calmDown() {
         if (calm) return
         calm = true
         shared.values.toList().forEach { it.bridge.fail(); it.destroy() }
@@ -124,11 +155,9 @@ object ScenePool {
     }
 
     /** The address of a scene, with the frame rate and pixel density this phone can keep up comfortably. */
-    fun url(ctx: Context, id: String, still: Boolean, level: Int = level(id)): String {
-        val am = ctx.getSystemService(ActivityManager::class.java)
-        val lowEnd = am.isLowRamDevice || am.memoryClass < 192
-        val fps = fps(ctx, level)
-        val dpr = when { level >= 2 -> "0.8"; lowEnd || level == 1 -> "1"; else -> "1.5" }
+    fun url(ctx: Context, id: String, still: Boolean, level: Int = level(ctx, id)): String {
+        val fps = fps(level)
+        val dpr = when (level) { 0 -> "1.5"; 1 -> "1"; else -> "0.8" }
         val res = paintingScale(ctx) * when (level) { 0 -> 1f; 1 -> 0.75f; else -> 0.55f }
         return "https://appassets.androidplatform.net/assets/flutter_assets/assets/live/scenes/$id.html?fps=$fps&dpr=$dpr" +
             (if (res < 0.99f) "&res=" + String.format(java.util.Locale.US, "%.3f", res) else "") +
@@ -252,6 +281,16 @@ object ScenePool {
                 override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
                     runCatching { (view.parent as? ViewGroup)?.removeView(view) }
                     bridge.gone()
+                    return true
+                }
+            }
+            // A scene whose code this phone's web view is too old for can't be drawn; without this it would stay black.
+            webChromeClient = object : android.webkit.WebChromeClient() {
+                override fun onConsoleMessage(m: android.webkit.ConsoleMessage): Boolean {
+                    if (m.messageLevel() == android.webkit.ConsoleMessage.MessageLevel.ERROR && m.message().startsWith("Uncaught")) {
+                        android.util.Log.w("SMRITI", "scene $url: ${m.message()} (line ${m.lineNumber()})")
+                        bridge.onCannot()
+                    }
                     return true
                 }
             }

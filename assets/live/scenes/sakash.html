@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SMRITI · Sakaash</title>
-<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%;display:block}</style>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block}</style>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -591,7 +591,7 @@ window.EARTH_TEXTURE = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
   function psBrahmin(c, t) { // present Brahmin form at Amrit Vela
     norm(c);
     fillV(c, [[0, '#0b1a28'], [0.42, '#173c48'], [0.68, '#3f6e6b'], [0.86, '#c4987a'], [1, '#e2b88e']]);
-    add(c); drawStars(c, t, PS_STARS.slice(0, 120).map((s) => ({ ...s, y: s.y * 0.45 })), SPR.wstar, 0.6, 6);
+    add(c); drawStars(c, t, PS_STARS.slice(0, 120).map((s) => Object.assign({}, s, { y: s.y * 0.45 })), SPR.wstar, 0.6, 6);
     blit(c, SPR.whiteGlow, FX, FY + 28, 1250, 0.35); blit(c, SPR.goldGlow, FX, FY + 28, 700, 0.35); blit(c, SPR.tealGlow, FX, 1560, 1600, 0.35, 500);
     norm(c);
     c.fillStyle = 'rgba(0,0,0,0.18)'; c.beginPath(); c.ellipse(FX, 1565, 420, 40, 0, 0, TAU); c.fill();
@@ -698,7 +698,7 @@ window.EARTH_TEXTURE = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     add(c); blit(c, SPR.goldGlow, FX, FY, 1300, 0.55); blit(c, SPR.warm, FX, FY, 460, 0.35);
     rays(c, FX, FY, 30, 650, (TAU / 30) * (t / LOOP), t, 0.02, 0.05, '255,220,170');
     norm(c);
-    drawMotes(c, t, { list: CD_DUST.list, o: { ...CD_DUST.o, xmin: 120, xmax: 900, ymin: 600, ymax: 1600 } }, SPR.star);
+    drawMotes(c, t, { list: CD_DUST.list, o: Object.assign({}, CD_DUST.o, { xmin: 120, xmax: 900, ymin: 600, ymax: 1600 }) }, SPR.star);
     vignette(c, 0.55);
   }
   function cdHut(c, t) { // Baba's Hut — twilight, warm doorway, the light above

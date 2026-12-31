@@ -16,7 +16,7 @@ import io.flutter.plugin.platform.PlatformView
 import io.flutter.plugin.platform.PlatformViewFactory
 
 /**
- * Watches the frame rate of a scene: when it stays under half of what was asked for two 6-second spells
+ * Watches the frame rate of a scene: when it stays under half of what was asked for two 4-second spells
  * in a row (not counting paused time or the first spell), the app is told.
  */
 private const val WATCH = """(function(){if(window.__smritiWatch)return;window.__smritiWatch=1;
@@ -26,7 +26,7 @@ if(r)L.resume=function(){held=false;n=0;t0=Date.now();return r.apply(L,arguments
 (function f(){n++;requestAnimationFrame(f)})();
 setInterval(function(){var now=Date.now(),fps=n*1000/Math.max(1,now-t0);n=0;t0=now;
 if(held||document.hidden){slow=0;return}try{SmritiAndroid.onFps(fps)}catch(e){}if(first){first=false;return}
-if(fps<want*.5){if(++slow>=2){slow=0;try{SmritiAndroid.onSlow(fps)}catch(e){}}}else slow=0},6000)})()"""
+if(fps<want*.5){if(++slow>=2){slow=0;try{SmritiAndroid.onSlow(fps)}catch(e){}}}else slow=0},4000)})()"""
 
 /**
  * One scene in [box], from its loading to its end. It tells Flutter through [send]: "ready" (its first picture is on
@@ -40,11 +40,17 @@ class SceneHost(
     private var over = false
     private var stops = 0
     // A 15-second preview shares the screen with a page of the app, so it is drawn a step lighter, and never counts against the drill.
-    private var level = if (drill != null) ScenePool.level(id) else maxOf(1, ScenePool.level(id))
+    private var level = ScenePool.level(ctx, id).let { if (drill != null) it else maxOf(1, it) }
 
     init {
         if (ScenePool.stillOnly(id)) box.post { if (!over) send("fail") }
-        else show(ScenePool.take(ctx, url(), drill))
+        else start { ScenePool.take(ctx, url(), drill) }
+    }
+
+    /** Making a web view fails while Android is updating it, or when a phone has none: then still pictures show. */
+    private fun start(make: () -> SceneView) {
+        val s = runCatching(make).onFailure { Log.w("SMRITI", "scene $id: no web view", it) }.getOrNull()
+        if (s != null) show(s) else box.post { if (!over) send("fail") }
     }
 
     private fun url() = ScenePool.url(ctx, id, still, level)
@@ -58,6 +64,7 @@ class SceneHost(
         s.bridge.onFail = { if (scene === s) fail() }
         s.bridge.onSlow = { fps -> if (scene === s) slow(fps) }
         s.bridge.onGone = { if (scene === s) gone() }
+        s.bridge.onTight = { if (scene === s) tight() }
         s.bridge.onLost = { if (scene === s) again("graphics lost") }
         if (s.view.parent !== box) {
             (s.view.parent as? android.view.ViewGroup)?.removeView(s.view)
@@ -89,7 +96,7 @@ class SceneHost(
         Log.i("SMRITI", "scene $id slow: %.1f fps at level $level".format(java.util.Locale.US, fps))
         if (level < ScenePool.LIGHTEST) {
             level++
-            if (drill != null) ScenePool.lighter(id)
+            if (drill != null) ScenePool.lighter(ctx, id)
             again("lighter")
         } else if (fps < 5) fail()
     }
@@ -98,8 +105,14 @@ class SceneHost(
     private fun gone() {
         if (stops++ > 0) return fail()
         level = minOf(ScenePool.LIGHTEST, level + 1)
-        if (drill != null) ScenePool.lighter(id)
+        if (drill != null) ScenePool.lighter(ctx, id)
         again("stopped by Android")
+    }
+
+    private fun tight() {
+        if (level == ScenePool.LIGHTEST) return
+        level = ScenePool.LIGHTEST
+        again("memory low")
     }
 
     private fun again(why: String) {
@@ -107,7 +120,7 @@ class SceneHost(
         Log.i("SMRITI", "scene $id loaded again ($why), level $level")
         send("reload")
         // Flutter fades the scene's still picture in first, so nothing goes black meanwhile.
-        box.postDelayed({ if (scene === s && !over) { box.removeAllViews(); show(ScenePool.reload(ctx, s, url())) } }, 700)
+        box.postDelayed({ if (scene === s && !over) { box.removeAllViews(); scene = null; start { ScenePool.reload(ctx, s, url()) } } }, 700)
     }
 
     private fun fail() {
@@ -121,7 +134,7 @@ class SceneHost(
         over = true
         val s = scene ?: return
         scene = null
-        s.bridge.listener = null; s.bridge.onFail = null; s.bridge.onSlow = null; s.bridge.onLost = null; s.bridge.onGone = null
+        s.bridge.listener = null; s.bridge.onFail = null; s.bridge.onSlow = null; s.bridge.onLost = null; s.bridge.onGone = null; s.bridge.onTight = null
         // the drill screen's own scene lives on, held still, for its next screen; any other is let go now
         if (s.owner == null) { box.removeAllViews(); s.destroy() }
         else runCatching { s.view.evaluateJavascript("window.SmritiLive && SmritiLive.pause()", null) }

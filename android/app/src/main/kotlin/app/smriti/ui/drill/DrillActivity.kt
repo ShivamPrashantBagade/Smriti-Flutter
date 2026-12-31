@@ -3,10 +3,12 @@ package app.smriti.ui.drill
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.view.WindowManager
 import app.smriti.CrashLog
 import app.smriti.alarm.Bells
 import app.smriti.data.Repo
@@ -38,8 +40,11 @@ class DrillActivity : FlutterActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         CrashLog.screen = "drill"
-        setShowWhenLocked(true)
-        setTurnScreenOn(true)
+        if (Build.VERSION.SDK_INT >= 27) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+        } else @Suppress("DEPRECATION") window.addFlags(
+            WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
         ScenePool.newDrill()
         Bells.stopRinging(this)  // a drill always has the moment to itself
         preloadScene()
@@ -101,7 +106,7 @@ class DrillActivity : FlutterActivity() {
     @Suppress("DEPRECATION")
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
-        if (level == TRIM_MEMORY_RUNNING_CRITICAL) ScenePool.calmDown()
+        if (level == TRIM_MEMORY_RUNNING_CRITICAL) ScenePool.tight()
     }
 
     companion object {

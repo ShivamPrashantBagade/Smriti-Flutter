@@ -112,14 +112,14 @@
 })();
 </script>
 <style>/* fill the whole phone screen with the 9:16 picture (crop the overflow) instead of leaving bars */
-  #stage { inset: auto !important; margin: 0 !important; max-width: none !important; aspect-ratio: auto !important;
+  #stage { right: auto !important; bottom: auto !important; margin: 0 !important; max-width: none !important; aspect-ratio: auto !important;
            left: 50% !important; top: 50% !important; transform: translate(-50%, -50%);
            height: 100vh !important; width: calc(100vh * 9 / 16) !important; }
   @media (min-aspect-ratio: 9/16) { #stage { width: 100vw !important; height: calc(100vw * 16 / 9) !important; } }
   #tap { display: none !important; }
   /* the picture never scrolls or moves under a finger */
   html, body { overflow: hidden !important; overscroll-behavior: none !important; touch-action: none !important;
-               position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important; }   /* the app's own controls pause and play the drill */
+               position: fixed !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; }   /* the app's own controls pause and play the drill */
 </style>
 
 <meta charset="utf-8">
@@ -127,9 +127,9 @@
 <title>Paramdham — Light Body</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a0705; overflow: hidden; }
-  #stage { position: absolute; inset: 0; margin: auto; aspect-ratio: 9 / 16; height: 100vh; max-width: 100vw; }
+  #stage { position: absolute; top:0;right:0;bottom:0;left:0; margin: auto; aspect-ratio: 9 / 16; height: 100vh; max-width: 100vw; }
   @media (max-aspect-ratio: 9/16) { #stage { width: 100vw; height: auto; } }
-  #stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #stage canvas { position: absolute; top:0;right:0;bottom:0;left:0; width: 100%; height: 100%; display: block; }
 </style>
 </head>
 <body>
@@ -189,7 +189,7 @@
     }
     // mirror every point to the opposite side: the figure then looks identical after half a turn,
     // which lets it rotate continuously and still loop without a seam
-    const n = out.length; for (let i = 0; i < n; i++) out.push({ ...out[i], th: out[i].th + Math.PI });
+    const n = out.length; for (let i = 0; i < n; i++) out.push(Object.assign({}, out[i], { th: out[i].th + Math.PI }));
     return out;
   }
   const HAZE = (() => { const r = rng(7), out = []; for (let i = 0; i < 9; i++) out.push({ x: r() * W, y: 300 + r() * 1500, s: 600 + r() * 700, ax: 60 + r() * 120, ph: r() }); return out; })();

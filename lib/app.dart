@@ -51,9 +51,13 @@ class Bars extends StatelessWidget {
   final bool lightIcons;
   final Widget child;
   @override
-  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
-      value: (lightIcons ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(statusBarColor: Colors.transparent, systemNavigationBarColor: Colors.transparent,
-          systemNavigationBarIconBrightness: lightIcons ? Brightness.light : Brightness.dark, systemNavigationBarContrastEnforced: false), child: child);
+  Widget build(BuildContext context) {
+    // Before Android 10 the app can't draw behind the navigation bar, so the bar takes the page's own colour.
+    final old = context.readStore.sdk < 29, light = old ? context.c.dark : lightIcons;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+        value: (lightIcons ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(statusBarColor: Colors.transparent, systemNavigationBarColor: old ? context.c.canvas : Colors.transparent,
+            systemNavigationBarIconBrightness: light ? Brightness.light : Brightness.dark, systemNavigationBarContrastEnforced: false), child: child);
+  }
 }
 
 /// Opens a page inside the app. While Smriti is off (Master Off) every page is greyed a little.

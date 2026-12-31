@@ -21,6 +21,8 @@ class Store extends ChangeNotifier {
   AppState get s => _s;
   Map<DateTime, DaySummary> history = {};
   Perms perms = const Perms();
+  /// The Android version (API level).
+  int sdk = 99;
   bool ios = false, reducedMotion = false, crashWaiting = false;
   String version = '1.0', maker = '';
   List<String> tips = [];
@@ -42,6 +44,7 @@ class Store extends ChangeNotifier {
 
   void apply(Map m) {
     ios = m['platform'] == 'ios';
+    sdk = m['sdk'] ?? 99;
     version = m['version'] ?? version;
     maker = m['maker'] ?? '';
     tips = [for (final t in (m['tips'] as List? ?? const [])) t as String];

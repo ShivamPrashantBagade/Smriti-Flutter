@@ -17,7 +17,7 @@ android {
     defaultConfig {
         // Its own id, so it installs beside the Kotlin SMRITI (app.smriti) and never replaces it or its data.
         applicationId = "app.smriti.flutter"
-        minSdk = 35   // Android 15
+        minSdk = 26   // Android 8.0
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
@@ -49,6 +49,12 @@ android {
     }
 
     androidResources { noCompress += "wav" }
+
+    // A call that an older Android does not have stops the build instead of the app.
+    lint {
+        checkOnly += "NewApi"
+        fatal += "NewApi"
+    }
 }
 
 kotlin {

@@ -62,11 +62,14 @@ jobs:
         env: { KEY: '${{ secrets.SMRITI_KEYSTORE_BASE64 }}' }
         run: |
           if [ -n "$KEY" ]; then echo "$KEY" | base64 -d > "$RUNNER_TEMP/release.jks"; echo "SMRITI_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"; fi
-      - run: flutter build apk --release --build-number ${{ github.run_number }}
+      # Both kinds of phone processor (64-bit, and 32-bit for older phones); the emulator's is left out.
+      - run: flutter build apk --release --target-platform android-arm,android-arm64 --build-number ${{ github.run_number }}
         env:
           SMRITI_KEYSTORE_PASSWORD: ${{ secrets.SMRITI_KEYSTORE_PASSWORD }}
           SMRITI_KEY_ALIAS: ${{ secrets.SMRITI_KEY_ALIAS }}
           SMRITI_KEY_PASSWORD: ${{ secrets.SMRITI_KEY_PASSWORD }}
+      - name: No call that an older Android does not have
+        run: cd android && ./gradlew :app:lintRelease
       - uses: actions/upload-artifact@v4
         with: { name: android-apk, path: build/app/outputs/flutter-apk/app-release.apk }
 
@@ -108,6 +111,6 @@ jobs:
             Smriti-*-android.apk
             Smriti-*-ios.ipa
           body: |
-            **Android 15 or newer:** open the `.apk` on the phone and allow the install.
+            **Android 8 or newer:** open the `.apk` on the phone and allow the install.
             **iPhone, iOS 17 or newer:** install the `.ipa` with Sideloadly or AltStore and your own Apple ID. With a free Apple ID, renew it every 7 days.
             Steps for both are in the [README](https://github.com/${{ github.repository }}#install).
