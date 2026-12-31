@@ -6,7 +6,6 @@ adb() { timeout 60 "$ADB" "$@"; }
 P=app.smriti.flutter; D=/data/data/$P/files; mkdir -p smoke
 shot() { adb exec-out screencap -p > "smoke/android-$1.png"; }
 adb root; adb wait-for-device; sleep 3; adb shell getprop ro.build.version.sdk
-[ -n "$2" ] && adb shell "echo 'webview $2' > /data/local/tmp/webview-command-line && chmod 644 /data/local/tmp/webview-command-line"
 adb install -r "$1" || exit 1
 adb shell pm grant $P android.permission.POST_NOTIFICATIONS
 adb shell appops set $P SYSTEM_ALERT_WINDOW allow
@@ -22,7 +21,7 @@ seed() {
 start; sleep 12; shot 00-first-start
 seed ""; start; sleep 10; shot 01-today
 adb shell am start -n $P/app.smriti.ui.MainActivity --es route bells; sleep 3; shot 02-bells
-for s in supremesoul paramdham panch panch2 3swaroop sakash farishta; do seed $s; start; sleep 14; shot "10-scene-$s"; done
+for s in supremesoul paramdham panch panch2 3swaroop sakash farishta; do seed $s; start; sleep 16; shot "10-scene-$s"; done
 adb shell dumpsys activity activities | grep -m3 -i resumed
 # A drill two minutes ahead: the app is left, the phone is locked, and the alarm must bring the drill up by itself.
 # (Taken from the start of a minute, so there is time to set it.)
@@ -37,6 +36,7 @@ grep -E "FATAL|AndroidRuntime|E/flutter|flutter *:|SMRITI|smriti.*(Exception|Err
 tail -400 /tmp/logcat.txt > smoke/android-tail.txt
 kill %1 %2
 cat smoke/android-log.txt
-grep -q "FATAL EXCEPTION" smoke/android-log.txt && exit 1
+grep -E "FATAL EXCEPTION|>>> $P|Fatal signal.*smriti" /tmp/logcat.txt && exit 1
+grep "flutter.*scene " /tmp/logcat.txt
 
 test -s smoke/android-10-scene-farishta.png && test -s smoke/android-20-alarm-locked.png

@@ -150,6 +150,15 @@ void main() {
   screen('04-complete', sample, home: () => Scaffold(body: CompleteScreen(d, onBack: () {}, onJourney: () {})));
   screen('04-complete-light', () => sample(prefs: light), home: () => Scaffold(body: CompleteScreen(d, onBack: () {}, onJourney: () {})));
 
+  // When the live picture gives up, or is slow to come, still pictures show instead of black.
+  testWidgets('04-stills', (t) => shot(t, '04-stills', sample(), home: SceneStills(sceneOf('panch'), () => 61000)));
+  testWidgets('04-slow-scene', (t) async {
+    LiveScene.posterOnly = false;
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform_views, (c) async => null);
+    await shot(t, '04-slow-scene', sample(), home: LiveScene(sceneOf('paramdham'), showPoster: false), then: (t) => t.pump(const Duration(seconds: 3)));
+    LiveScene.posterOnly = true;
+  });
+
   // Drills
   screen('05-my-drills', sample, tab: 1);
   screen('05-my-drills-light', () => sample(prefs: light), tab: 1, scroll: 300);

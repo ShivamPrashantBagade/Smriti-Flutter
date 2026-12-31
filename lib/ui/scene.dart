@@ -26,12 +26,29 @@ class LiveScene extends StatefulWidget {
 
 class _LiveSceneState extends State<LiveScene> {
   MethodChannel? _ch;
-  bool _ready = false, _gone = false;
+  bool _ready = false, _gone = false, _late = false;
+  final _since = Stopwatch()..start();
+  Timer? _wait;
+
+  @override
+  void initState() {
+    super.initState();
+    // A drill opens from black into the scene's first frame. When that takes long, its still picture comes in meanwhile.
+    if (!widget.showPoster) _wait = Timer(const Duration(seconds: 2), () => setState(() => _late = true));
+  }
+
+  @override
+  void dispose() {
+    _wait?.cancel();
+    super.dispose();
+  }
 
   void _created(int id) {
     _ch = MethodChannel('smriti/scene/$id')
       ..setMethodCallHandler((c) async {
         if (!mounted) return;
+        _wait?.cancel();
+        debugPrint('scene ${widget.scene.key}: ${c.method} after ${_since.elapsedMilliseconds} ms');
         if (c.method == 'ready') setState(() => _ready = true);
         if (c.method == 'fail') setState(() => _stillOnly.add(widget.scene.key));
       });
@@ -57,8 +74,10 @@ class _LiveSceneState extends State<LiveScene> {
       else
         AndroidView(viewType: 'smriti/scene', creationParams: args, creationParamsCodec: codec, onPlatformViewCreated: _created, hitTestBehavior: PlatformViewHitTestBehavior.transparent),
       if (!_gone)
-        IgnorePointer(child: AnimatedOpacity(opacity: _ready ? 0 : 1, duration: Duration(milliseconds: widget.showPoster ? 500 : 250), onEnd: () => setState(() => _gone = _ready),
-            child: widget.showPoster ? Image.asset(s.poster, fit: BoxFit.cover) : const ColoredBox(color: Colors.black))),
+        IgnorePointer(child: AnimatedOpacity(opacity: _ready ? 0 : 1, duration: Duration(milliseconds: widget.showPoster || _late ? 500 : 250), onEnd: () => setState(() => _gone = _ready),
+            child: widget.showPoster ? Image.asset(s.poster, fit: BoxFit.cover)
+                : ColoredBox(color: Colors.black, child: AnimatedOpacity(opacity: _late ? 1 : 0, duration: const Duration(milliseconds: 700),
+                    child: Image.asset(stillAt(s, (widget.timeMs?.call() ?? 0) ~/ 1000), fit: BoxFit.cover))))),
     ]));
   }
 }
