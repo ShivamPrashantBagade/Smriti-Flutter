@@ -7,6 +7,7 @@ import 'app.dart';
 import 'core/native.dart';
 import 'core/store.dart';
 import 'ui/drill.dart';
+import 'ui/scene.dart';
 
 Future<void> _start(Widget Function(Store) app) async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -31,4 +32,7 @@ void main() => _start((s) => SmritiApp(s));
 
 /// Android: the drill moment (reminder, session, completion) in a screen of its own, over the lock screen.
 @pragma('vm:entry-point')
-void drillMain() => _start((s) => SmritiApp(s, home: const DrillHost()));
+void drillMain() {
+  LiveScene.stage = true;
+  _start((s) => SmritiApp(s, home: const DrillHost()));
+}

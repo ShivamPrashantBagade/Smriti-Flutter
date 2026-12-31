@@ -159,7 +159,74 @@ void main() {
     LiveScene.posterOnly = true;
   });
 
+  // The Android drill screen: the scene lies under Flutter's see-through window.
+  testWidgets('the scene on its own layer: see-through when ready, a still while it loads again, stills when it fails', (t) async {
+    LiveScene.posterOnly = false;
+    LiveScene.stage = true;
+    const ch = MethodChannel('smriti/stage');
+    final sent = <MethodCall>[];
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(ch, (c) async { sent.add(c); return null; });
+    Future<void> native(String e, int token) async {
+      await t.binding.defaultBinaryMessenger.handlePlatformMessage('smriti/stage', const StandardMethodCodec().encodeMethodCall(MethodCall(e, token)), (_) {});
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 600));
+      await t.pump(const Duration(milliseconds: 600));
+    }
+    Widget scene(String key, {bool playing = true}) => Directionality(textDirection: TextDirection.ltr, child: LiveScene(sceneOf('paramdham'), key: ValueKey(key), playing: playing, showPoster: false, timeMs: () => 42000));
+    await t.pumpWidget(scene('reminder'));
+    final first = sent.single.arguments['token'] as int;
+    expect((sent.single.method, sent.single.arguments['id']), ('show', 'paramdham'));
+    expect(find.byType(Image), findsOneWidget);
+    await native('ready', first);
+    expect(find.byType(Image), findsNothing);
+    expect(find.byType(ColoredBox), findsNothing);   // nothing of Flutter's covers the scene
+
+    // Begin: the session's scene takes over; the reminder's goodbye names its own token, so it can't stop the new one
+    await t.pumpWidget(scene('session'));
+    expect([for (final c in sent) c.method], ['show', 'show', 'hide']);
+    final second = sent[1].arguments['token'] as int;
+    expect(sent[2].arguments['token'], first);
+    await native('ready', second);
+    await t.pumpWidget(scene('session', playing: false));
+    expect((sent.last.method, sent.last.arguments['on']), ('playing', false));
+
+    // Loaded again, lighter: a still picture meanwhile, then on from the drill's own moment
+    await native('reload', second);
+    expect(find.byType(Image), findsOneWidget);
+    await native('ready', second);
+    expect((sent.last.method, sent.last.arguments['ms']), ('seek', 42000));
+    expect(find.byType(Image), findsNothing);
+
+    await native('fail', second);
+    expect(find.byType(SceneStills), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+    LiveScene.stage = false;
+    LiveScene.posterOnly = true;
+  });
+
   // Drills
+  testWidgets('the time and length of a drill can be changed from its page and from its form', (t) async {
+    await shot(t, '05-time-changed', sample(), page: const DrillDetailScreen('seed-panch-am'), then: (t) async {
+      final before = store.s.drill('seed-panch-am')!;
+      await t.tap(find.text('Time'));
+      await t.pump();
+      await t.pump(const Duration(seconds: 1));
+      await t.tap(find.text('1:00 PM'));
+      await t.pump();
+      await t.tap(find.text('Save'));
+      await t.pump();
+      await t.pump(const Duration(seconds: 1));
+      expect(store.s.drill('seed-panch-am')!.minute, 780);
+      await t.tap(find.text('Duration'));
+      await t.pump();
+      await t.pump(const Duration(seconds: 1));
+      await t.tap(find.text('10 min'));
+      await t.pump();
+      await t.pump(const Duration(seconds: 1));
+      final d = store.s.drill('seed-panch-am')!;
+      expect((d.duration, d.minute, d.scheduled, d.name, d.music), (10, 780, true, before.name, before.music));
+    });
+  });
   screen('05-my-drills', sample, tab: 1);
   screen('05-my-drills-light', () => sample(prefs: light), tab: 1, scroll: 300);
   screen('05-discover', sample, tab: 1, then: tap(find.text('Discover')));
@@ -168,10 +235,13 @@ void main() {
   screen('05-collection-filter', sample, page: () => Builder(builder: (_) => CollectionScreen(col(), filter: 3)), scroll: 420);
   screen('05-collection-drill', sample, page: () => Builder(builder: (_) => DiscoverDetailScreen(col(), col().drills[2])), scroll: 200);
   screen('05-drill-detail', sample, page: () => const DrillDetailScreen('seed-panch-am'));
+  screen('05-drill-detail-light', () => sample(prefs: light), page: () => const DrillDetailScreen('seed-panch-am'));
+  screen('05-duration-sheet', sample, page: () => const DrillDetailScreen('seed-panch-am'), then: tap(find.text('Duration')));
   screen('05-schedule-sheet', sample, page: () => const DrillDetailScreen('seed-panch-am'), then: tap(find.text('Schedule')));
   screen('05-my-schedule', sample, page: () => const MyScheduleScreen());
   screen('05-new-drill', sample, page: () => const EditDrillScreen(null));
   screen('05-edit-drill', sample, page: () => const EditDrillScreen('seed-sakash'), scroll: 500);
+  screen('05-edit-drill-time', sample, page: () => const EditDrillScreen('seed-panch-am'), scroll: 1200);
 
   // Bells
   screen('06-bells', sample, tab: 2);

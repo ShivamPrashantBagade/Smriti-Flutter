@@ -1,18 +1,158 @@
 package app.smriti.ui.scene
 
+import android.app.Activity
 import android.content.Context
 import android.graphics.Color
+import android.util.Log
 import android.view.View
-import android.view.ViewGroup
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.FrameLayout
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.BinaryMessenger
+import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.StandardMessageCodec
 import io.flutter.plugin.platform.PlatformView
 import io.flutter.plugin.platform.PlatformViewFactory
 
-/** The live drill scenes as a Flutter platform view ("smriti/scene"): a WebView drawing the scene's own code. */
+/**
+ * Watches the frame rate of a scene: when it stays under half of what was asked for two 6-second spells
+ * in a row (not counting paused time or the first spell), the app is told.
+ */
+private const val WATCH = """(function(){if(window.__smritiWatch)return;window.__smritiWatch=1;
+var want=+new URLSearchParams(location.search).get('fps')||30,n=0,slow=0,t0=Date.now(),first=true,held=false,L=window.SmritiLive||{},p=L.pause,r=L.resume;
+if(p)L.pause=function(){held=true;return p.apply(L,arguments)};
+if(r)L.resume=function(){held=false;n=0;t0=Date.now();return r.apply(L,arguments)};
+(function f(){n++;requestAnimationFrame(f)})();
+setInterval(function(){var now=Date.now(),fps=n*1000/Math.max(1,now-t0);n=0;t0=now;
+if(held||document.hidden){slow=0;return}try{SmritiAndroid.onFps(fps)}catch(e){}if(first){first=false;return}
+if(fps<want*.5){if(++slow>=2){slow=0;try{SmritiAndroid.onSlow(fps)}catch(e){}}}else slow=0},6000)})()"""
+
+/**
+ * One scene in [box], from its loading to its end. It tells Flutter through [send]: "ready" (its first picture is on
+ * screen), "reload" (it is being loaded again and will be ready again soon) and "fail" (still pictures have to take over).
+ */
+class SceneHost(
+    private val ctx: Context, private val box: FrameLayout, private val id: String, private val still: Boolean,
+    private var playing: Boolean, private val drill: Activity?, private val send: (String) -> Unit,
+) {
+    private var scene: SceneView? = null
+    private var over = false
+    // A 15-second preview shares the screen with a page of the app, so it is drawn a step lighter, and never counts against the drill.
+    private var level = if (drill != null) ScenePool.level(id) else maxOf(1, ScenePool.level(id))
+
+    init {
+        if (ScenePool.stillOnly(id)) box.post { if (!over) send("fail") }
+        else show(ScenePool.take(ctx, url(), drill))
+    }
+
+    private fun url() = ScenePool.url(ctx, id, still, level)
+
+    private fun show(s: SceneView) {
+        scene = s
+        // A scene another screen has already shown starts again from its first frame.
+        if (s.shown && s.bridge.ready) js("window.SmritiLive && SmritiLive.restart && SmritiLive.restart()")
+        s.shown = true
+        s.bridge.listener = { if (scene === s) ready() }
+        s.bridge.onFail = { if (scene === s) fail() }
+        s.bridge.onSlow = { fps -> if (scene === s) slow(fps) }
+        s.bridge.onLost = { if (scene === s) again("graphics lost") }
+        if (s.view.parent !== box) {
+            (s.view.parent as? android.view.ViewGroup)?.removeView(s.view)
+            box.addView(s.view, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        }
+        if (s.bridge.failed || s.dead) box.post { if (scene === s) fail() } else if (s.bridge.ready) box.post { if (scene === s) ready() }
+    }
+
+    private fun js(code: String) { scene?.takeIf { !it.dead }?.view?.let { runCatching { it.evaluateJavascript(code, null) } } }
+
+    private fun apply() {
+        if (scene?.bridge?.ready == true && !still)
+            js(if (playing) "window.SmritiLive && SmritiLive.resume()" else "window.SmritiLive && SmritiLive.pause()")
+    }
+
+    fun play(on: Boolean) { playing = on; apply() }
+
+    /** Goes to a moment of the drill (after the scene was loaded again). */
+    fun seek(ms: Number) { if (!still) js("window.SmritiLive && SmritiLive.seek && SmritiLive.seek(${ms.toLong()})") }
+
+    private fun ready() {
+        if (!still) js(WATCH)
+        apply()
+        send("ready")
+    }
+
+    /** The phone can't keep the picture moving: draw it lighter; only when it hardly moves at its lightest, stop it. */
+    private fun slow(fps: Double) {
+        Log.i("SMRITI", "scene $id slow: %.1f fps at level $level".format(java.util.Locale.US, fps))
+        if (level < ScenePool.LIGHTEST) {
+            level++
+            if (drill != null) ScenePool.lighter(id)
+            again("lighter")
+        } else if (fps < 5) fail()
+    }
+
+    private fun again(why: String) {
+        val s = scene ?: return
+        Log.i("SMRITI", "scene $id loaded again ($why), level $level")
+        send("reload")
+        // Flutter fades the scene's still picture in first, so nothing goes black meanwhile.
+        box.postDelayed({ if (scene === s && !over) { box.removeAllViews(); show(ScenePool.reload(ctx, s, url())) } }, 700)
+    }
+
+    private fun fail() {
+        Log.i("SMRITI", "scene $id: still pictures")
+        scene?.let { ScenePool.giveUp(id, it, drill != null) }
+        scene = null
+        send("fail")
+    }
+
+    fun close() {
+        over = true
+        val s = scene ?: return
+        scene = null
+        s.bridge.listener = null; s.bridge.onFail = null; s.bridge.onSlow = null; s.bridge.onLost = null
+        // the drill screen's own scene lives on, held still, for its next screen; any other is let go now
+        if (s.owner == null) { box.removeAllViews(); s.destroy() }
+        else runCatching { s.view.evaluateJavascript("window.SmritiLive && SmritiLive.pause()", null) }
+    }
+}
+
+/**
+ * The drill's scene, full screen, straight on the phone's screen underneath the Flutter drawing (whose window is see-through
+ * there). Android puts the two together itself, so no frame of the scene passes through Flutter: it runs as in a native app.
+ */
+class SceneStage(private val activity: Activity, messenger: BinaryMessenger) : MethodChannel.MethodCallHandler {
+    val box = FrameLayout(activity).apply { setBackgroundColor(Color.BLACK) }
+    private val channel = MethodChannel(messenger, "smriti/stage").also { it.setMethodCallHandler(this) }
+    private var host: SceneHost? = null
+    private var token = -1
+
+    override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
+        val mine = call.argument<Int>("token") ?: -1
+        when (call.method) {
+            "show" -> {
+                host?.close()
+                token = mine
+                host = SceneHost(activity, box, call.argument<String>("id") ?: "supremesoul", call.argument<Boolean>("still") == true,
+                    call.argument<Boolean>("playing") != false, activity) { channel.invokeMethod(it, mine) }
+            }
+            // A screen that has given way to the next one no longer has a say.
+            "playing" -> if (mine == token) host?.play(call.argument<Boolean>("on") == true)
+            "seek" -> if (mine == token) host?.seek(call.argument<Number>("ms") ?: 0)
+            "hide" -> if (mine == token) { host?.close(); host = null }
+            else -> return result.notImplemented()
+        }
+        result.success(null)
+    }
+
+    fun dispose() {
+        channel.setMethodCallHandler(null)
+        host?.close(); host = null
+    }
+}
+
+/** A scene inside a page of the app (the 15-second preview), as a Flutter platform view ("smriti/scene"). */
 object SceneViews {
     fun register(engine: FlutterEngine) {
         engine.platformViewsController.registry.registerViewFactory("smriti/scene",
@@ -26,67 +166,16 @@ object SceneViews {
     }
 }
 
-/**
- * Watches the frame rate of a scene: when it stays under 8 frames a second for two 6-second spells
- * in a row (not counting paused time or the first spell), the app changes to still pictures.
- */
-private const val WATCH = """(function(){if(window.__smritiWatch)return;window.__smritiWatch=1;
-var n=0,slow=0,t0=Date.now(),first=true,held=false,L=window.SmritiLive||{},p=L.pause,r=L.resume;
-if(p)L.pause=function(){held=true;return p.apply(L,arguments)};
-if(r)L.resume=function(){held=false;n=0;t0=Date.now();return r.apply(L,arguments)};
-(function f(){n++;requestAnimationFrame(f)})();
-setInterval(function(){var now=Date.now(),fps=n*1000/Math.max(1,now-t0);n=0;t0=now;
-if(held||document.hidden){slow=0;return}if(first){first=false;return}
-if(fps<8){if(++slow>=2){slow=0;try{SmritiAndroid.onSlow(fps)}catch(e){}}}else slow=0},6000)})()"""
-
-private class LiveSceneView(
-    ctx: Context, messenger: BinaryMessenger, viewId: Int,
-    private val id: String, private val still: Boolean, private var playing: Boolean,
-) : PlatformView, MethodChannel.MethodCallHandler {
+private class LiveSceneView(ctx: Context, messenger: BinaryMessenger, viewId: Int, id: String, still: Boolean, playing: Boolean) :
+    PlatformView, MethodChannel.MethodCallHandler {
     private val box = FrameLayout(ctx).apply { setBackgroundColor(Color.BLACK) }
     private val channel = MethodChannel(messenger, "smriti/scene/$viewId").also { it.setMethodCallHandler(this) }
-    private var scene: SceneView? = null
-    private val onReady: () -> Unit = { ready() }
-    private val onFail: () -> Unit = { fail() }
+    private val host = SceneHost(ctx, box, id, still, playing, null) { channel.invokeMethod(it, null) }
 
-    init {
-        if (id in ScenePool.stillOnly || ScenePool.calm) box.post { channel.invokeMethod("fail", null) }
-        else {
-            val s = ScenePool.take(ctx, ScenePool.url(ctx, id, still)).also { scene = it }
-            // A scene another screen has already shown starts again from its first frame.
-            if (s.shown && s.bridge.ready) js("window.SmritiLive && SmritiLive.restart && SmritiLive.restart()")
-            s.shown = true
-            s.bridge.listener = onReady
-            s.bridge.onFail = onFail
-            (s.view.parent as? ViewGroup)?.removeView(s.view)
-            box.addView(s.view, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-            if (s.bridge.failed || s.dead) box.post { fail() } else if (s.bridge.ready) box.post { ready() }
-        }
-    }
-
-    private fun js(code: String) { scene?.takeIf { !it.dead }?.view?.let { runCatching { it.evaluateJavascript(code, null) } } }
-
-    private fun apply() {
-        if (scene?.bridge?.ready == true && !still)
-            js(if (playing) "window.SmritiLive && SmritiLive.resume()" else "window.SmritiLive && SmritiLive.pause()")
-    }
-
-    private fun ready() {
-        if (!still) js(WATCH)
-        apply()
-        channel.invokeMethod("ready", null)
-    }
-
-    /** The live picture can't go on: it is let go, and Flutter shows the scene's still pictures instead. */
-    private fun fail() {
-        scene?.let { ScenePool.giveUp(id, it) }
-        scene = null
-        channel.invokeMethod("fail", null)
-    }
-
-    override fun onMethodCall(call: io.flutter.plugin.common.MethodCall, result: MethodChannel.Result) {
+    override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
-            "playing" -> { playing = call.arguments == true; apply(); result.success(null) }
+            "playing" -> { host.play(call.arguments == true); result.success(null) }
+            "seek" -> { host.seek(call.arguments as? Number ?: 0); result.success(null) }
             else -> result.notImplemented()
         }
     }
@@ -95,13 +184,6 @@ private class LiveSceneView(
 
     override fun dispose() {
         channel.setMethodCallHandler(null)
-        val s = scene ?: return
-        scene = null
-        if (s.bridge.listener === onReady) s.bridge.listener = null
-        if (s.bridge.onFail === onFail) s.bridge.onFail = null
-        box.removeAllViews()
-        // the drill screen's own scene lives on, held still, for its next screen; any other is let go now
-        if (s.owner == null) s.destroy()
-        else runCatching { s.view.evaluateJavascript("window.SmritiLive && SmritiLive.pause()", null) }
+        host.close()
     }
 }

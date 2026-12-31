@@ -17,12 +17,12 @@
    the next is prepared out of sight and faded in. SmritiLive.pause()/resume() hold the pictures still. */
 const q = new URLSearchParams(location.search);
 const still = q.get('still') === '1' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-const DUR = 60, PRELOAD = 2, URLS = ['3swaroop/1.html', '3swaroop/2.html', '3swaroop/3.html'];
+const DUR = 60, PRELOAD = 6, URLS = ['3swaroop/1.html', '3swaroop/2.html', '3swaroop/3.html'];
 let cur = null, next = null, idx = 0, paused = false, start = 0, heldAt = 0, told = false;
 const clock = () => paused ? heldAt : performance.now();
 function make(i, extra) {
   const f = document.createElement('iframe'); f.setAttribute('aria-hidden', 'true');
-  f.onload = () => setTimeout(() => { f.ready = true; if (paused) call(f, '__pause'); }, 300);
+  f.onload = () => setTimeout(() => { f.ready = true; if (paused || f !== cur) call(f, '__pause'); }, 300);   // the next one waits, still, until its turn
   f.src = URLS[i] + (extra || ''); document.body.appendChild(f); return f;
 }
 function call(f, fn) { try { f.contentWindow[fn] && f.contentWindow[fn](); } catch (e) {} }
@@ -39,6 +39,7 @@ function tick() {
     if (t > DUR - .5 && cur.classList.contains('on')) cur.classList.remove('on');
     if (t >= DUR && next && next.ready) {
       const old = cur; cur = next; next = null; idx = (idx + 1) % 3; start = now;
+      call(cur, '__restart'); call(cur, '__resume');
       show(cur); setTimeout(() => old.remove(), 600);
     }
   }
@@ -54,6 +55,14 @@ window.SmritiLive = {
     if (next) { next.remove(); next = null; }
     if (idx === 0 && cur && cur.ready) { call(cur, '__restart'); cur.classList.add('on'); start = paused ? heldAt : performance.now(); return; }
     const old = cur; idx = 0; cur = make(0); cur.addEventListener('load', () => { show(cur); start = paused ? heldAt : performance.now(); if (old) setTimeout(() => old.remove(), 600); });
+  },
+  // to a moment of the drill (the app loads a scene again, lighter, when the phone struggles)
+  seek(ms) {
+    if (still) return;
+    const t = ms / 1000 % (3 * DUR), i = Math.floor(t / DUR), at = () => { start = (paused ? heldAt : performance.now()) - (t - i * DUR) * 1000; };
+    if (next) { next.remove(); next = null; }
+    at(); if (i === idx) return;
+    const old = cur; idx = i; cur = make(i); cur.addEventListener('load', () => { show(cur); if (old) setTimeout(() => old.remove(), 600); });
   },
   setFps() {}, stats() { return {}; },
 };

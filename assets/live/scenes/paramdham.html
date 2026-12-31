@@ -5,6 +5,8 @@
 /* SMRITI app: the painting's 1080×1920 layers are drawn at the size the phone shows them (res = that width / 1080, never above 1).
    The page keeps drawing in its 1080×1920 design coordinates; only the pixels behind each layer are fewer. */
 (function () {
+  // (SMRITI app) the phone took the graphics away (long in the background, memory low): the app loads the scene again
+  window.addEventListener('webglcontextlost', function () { try { window.top.SmritiAndroid.onLost(); } catch (e) {} }, true);
   var src = window;
   try { if (window.parent && window.parent !== window && window.parent.location.search) src = window.parent; } catch (e) {}
   var k = parseFloat(new URLSearchParams(src.location.search).get('res') || '1');
@@ -63,15 +65,14 @@
   try { Object.defineProperty(performance, 'now', { value: now, configurable: true }); } catch (e) { performance.now = now; }
 
   // requestAnimationFrame through the paused clock and the frame-rate cap; ids stay stable for cancelAnimationFrame
-  var ids = {}, nextId = 1, lastSlot = -1, batchTs = -1;
+  var ids = {}, nextId = 1, lastTs = -1e9, batchTs = -1;
   window.requestAnimationFrame = function (cb) {
     var id = nextId++;
     var step = function (ts) {
       if (paused) { ids[id] = raf(step); return; }
       if (ts !== batchTs) {
-        var slot = Math.floor(ts / interval);
-        if (slot === lastSlot) { ids[id] = raf(step); return; }
-        lastSlot = slot; batchTs = ts;
+        if (ts - lastTs < interval - 4) { ids[id] = raf(step); return; }   // evenly spaced frames: every 2nd at 60 Hz, 3rd at 90, 4th at 120
+        lastTs = batchTs = ts;
       }
       delete ids[id]; cb(now());
     };
@@ -84,7 +85,9 @@
   function resume() { if (paused && !still) { offset += realNow() - heldAt; paused = false; } }
   // back to the very first frame (the app reuses an already loaded scene when a drill begins)
   function restart() { if (readyAt >= 0) offset = (paused ? heldAt : realNow()) - readyAt; }
-  window.SmritiLive = { pause: pause, resume: resume, restart: restart, setFps: function (f) { fps = Math.max(1, Math.min(60, +f || 60)); interval = 1000 / fps; }, stats: function () { return {}; } };
+  // to a moment of the drill (the app loads a scene again, lighter, when the phone struggles)
+  function seek(ms) { if (readyAt >= 0) offset = (paused ? heldAt : realNow()) - readyAt - ms; }
+  window.SmritiLive = { pause: pause, resume: resume, restart: restart, seek: seek, setFps: function (f) { fps = Math.max(1, Math.min(60, +f || 60)); interval = 1000 / fps; }, stats: function () { return {}; } };
   window.__pause = pause; window.__resume = resume; window.__restart = restart;
 
   // ready when the scene has removed its "Loading…" message (or has none), plus two frames to draw
@@ -209,6 +212,52 @@
     c.globalAlpha = 1; c.fillStyle = g; c.beginPath(); c.moveTo(-len, 0); c.quadraticCurveTo(0, -th, len, 0); c.quadraticCurveTo(0, th, -len, 0); c.fill(); c.restore();
   }
 
+  /* (SMRITI app) the souls of the figure, about 9000 soft dots, drawn by the graphics chip in one go: stamping them one by one kept a phone's
+     processor so busy that the scene could not move. Same dots, same places, same light. Without WebGL they are stamped as before. */
+  const GX = 110, GY = 560, GW = 860, GH = 1000;
+  function gpuDots(k, edge, grow) {
+    const cv = document.createElement('canvas'); cv.width = Math.round(GW * k); cv.height = Math.round(GH * k);
+    const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false }); if (!gl) return null;
+    const VS = `attribute vec4 a, b; uniform float t, wy, ring, frot, k; varying float v;
+      void main() {
+        float th = a.x + frot, f = .5 + .5 * sin(th), tw = .5 + .5 * sin(6.2831853 * fract(t / b.x + b.y)), q = (a.y - wy) / .05, boost = exp(-q * q) * ring;
+        v = min(1., ((.22 + .78 * f) * (.45 + .55 * tw) + b.z * boost) * b.w);
+        vec2 p = vec2(${CX}. + a.z * ${FH}. * cos(th), ${TOP}. + a.y * ${FH}. + a.z * ${FH}. * sin(th) * ${TILT});
+        gl_Position = vec4((p.x - ${GX}.) / ${GW}. * 2. - 1., 1. - (p.y - ${GY}.) / ${GH}. * 2., 0., v > .003 ? 1. : 0.);
+        gl_PointSize = (4. + 4. * f) * a.w * (.85 + .3 * tw) * (1. + ${grow.toFixed(2)} * boost) * k;
+      }`;
+    const FS = `precision mediump float; varying float v;
+      void main() {
+        float d = length(gl_PointCoord - .5) * 2.; if (d >= 1.) discard;
+        vec4 c = d < .35 ? mix(vec4(1.), vec4(1., .9725, .9216, .75), d / .35) : mix(vec4(1., .9725, .9216, .75), vec4(1., .902, .7843, 0.), (d - .35) / .65);
+        gl_FragColor = vec4(c.rgb * c.a, c.a) * v;
+      }`;
+    const pr = gl.createProgram();
+    for (const [ty, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(pr, s); }
+    gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+    const n = DOTS.length, buf = new Float32Array(n * 8);
+    DOTS.forEach((d, i) => buf.set([d.th, d.y, d.r, d.s, d.p, d.ph, ...edge(d)], i * 8));
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, buf, gl.STATIC_DRAW);
+    ['a', 'b'].forEach((name, i) => { const l = gl.getAttribLocation(pr, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 32, i * 16); });
+    const U = {}; for (const u of ['t', 'wy', 'ring', 'frot', 'k']) U[u] = gl.getUniformLocation(pr, u);
+    gl.uniform1f(U.k, k); gl.viewport(0, 0, cv.width, cv.height); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(0, 0, 0, 0);
+    let ok = true; cv.addEventListener('webglcontextlost', () => { ok = false; try { window.top.SmritiAndroid.onLost(); } catch (e) {} });
+    return { draw(c, t, wy, ring, frot) {
+      if (!ok) return false;
+      gl.uniform1f(U.t, t); gl.uniform1f(U.wy, wy); gl.uniform1f(U.ring, ring); gl.uniform1f(U.frot, frot);
+      gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, n);
+      c.globalAlpha = 1; c.drawImage(cv, GX, GY, GW, GH); return true;
+    } };
+  }
+  let GPU, GLINTS;
+  // a thin glint, drawn once and stamped (its shape only stretches with its size)
+  let GLINT;
+  function glint(c, x, y, len, th, a) {
+    if (!GLINT) { GLINT = [[1, 0], [0, 1]].map(([h]) => { const s = document.createElement('canvas'); s.width = h ? 48 : 6; s.height = h ? 6 : 48; const g = s.getContext('2d'); if (h) streak(g, 24, 3, 0, 24, 6, 1); else streak(g, 3, 24, Math.PI / 2, 24, 6, 1); return s; }); }
+    c.globalAlpha = Math.min(1, a); c.drawImage(GLINT[0], x - len, y - th / 2, 2 * len, th); c.drawImage(GLINT[1], x - th / 2, y - len, th, 2 * len);
+  }
+
   function draw(c, t) {
     t = ((t % LOOP) + LOOP) % LOOP;
     const p = pulse(t);
@@ -242,13 +291,17 @@
     // the souls turn steadily around the body: half a turn each minute
     const frot = Math.PI * (t / LOOP);
     const proj = (d) => { const th = d.th + frot; return [CX + d.r * FH * Math.cos(th), TOP + d.y * FH + d.r * FH * Math.sin(th) * TILT, 0.5 + 0.5 * Math.sin(th)]; };
-    for (const d of DOTS) {
+    if (GPU === undefined) { GPU = gpuDots(c.canvas.__k || 1, (d) => [d.fill ? .15 : .35, (d.y > 0.9 ? 1 - (d.y - 0.9) * 6 : 1) * (d.fill ? .5 : 1) * (d.y < .32 ? Math.min(1, Math.max(.45, d.r / .11)) : 1)], .35); GLINTS = DOTS.filter((d) => d.glint); }
+    if (GPU && !GPU.draw(c, t, wy, ringA, frot)) GPU = null;
+    for (const d of GPU ? GLINTS : DOTS) {
       const [x, y, front] = proj(d);
       const tws = tw(t, d.p, d.ph);
-      const boost = Math.exp(-Math.pow((d.y - wy) / 0.05, 2)) * ringA;    // brightens as the wave of power passes
-      const a = ((0.22 + 0.78 * front) * (0.45 + 0.55 * tws) + (d.fill ? 0.15 : 0.35) * boost) * (d.y > 0.9 ? 1 - (d.y - 0.9) * 6 : 1);
-      blit(c, S.dot, x, y, (4 + 4 * front) * d.s * (0.85 + 0.3 * tws) * (1 + 0.35 * boost), (d.fill ? a * 0.5 : a) * (d.y < 0.32 ? Math.min(1, Math.max(0.45, d.r / 0.11)) : 1));   // the dense head/neck fill is dimmer, so it doesn't burn white
-      if (d.glint && front > 0.45) { const ga = Math.pow(tws, 6) * front; if (ga > 0.05) { streak(c, x, y, 0, 18 * d.s, 1.4, ga * 0.9); streak(c, x, y, Math.PI / 2, 18 * d.s, 1.4, ga * 0.9); } }
+      if (!GPU) {
+        const boost = Math.exp(-Math.pow((d.y - wy) / 0.05, 2)) * ringA;    // brightens as the wave of power passes
+        const a = ((0.22 + 0.78 * front) * (0.45 + 0.55 * tws) + (d.fill ? 0.15 : 0.35) * boost) * (d.y > 0.9 ? 1 - (d.y - 0.9) * 6 : 1);
+        blit(c, S.dot, x, y, (4 + 4 * front) * d.s * (0.85 + 0.3 * tws) * (1 + 0.35 * boost), (d.fill ? a * 0.5 : a) * (d.y < 0.32 ? Math.min(1, Math.max(0.45, d.r / 0.11)) : 1));   // the dense head/neck fill is dimmer, so it doesn't burn white
+      }
+      if (d.glint && front > 0.45) { const ga = Math.pow(tws, 6) * front; if (ga > 0.05) glint(c, x, y, 18 * d.s, 1.4, ga * 0.9); }
     }
 
     // a faint circular wave of golden light travels down from the Supreme with each wave of power (same 12 s rhythm)

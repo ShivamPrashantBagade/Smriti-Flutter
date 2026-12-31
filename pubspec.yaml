@@ -1,7 +1,7 @@
 name: smriti
 description: "SMRITI: a calm companion for the daily drills of remembrance (Android and iPhone)."
 publish_to: 'none'
-version: 5.0.1+1
+version: 5.0.2+1
 
 environment:
   sdk: ^3.13.0

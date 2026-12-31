@@ -22,10 +22,11 @@ import androidx.webkit.WebViewAssetLoader
  */
 private const val GAVE_UP = """(function(){var n=0,t=setInterval(function(){var m=document.getElementById('msg');
 if(!m){clearInterval(t);return}
-if(m.textContent.indexOf('Loading')!==0||++n>55){clearInterval(t);SmritiAndroid.onSlow(0)}},200)})()"""
+if(m.textContent.indexOf('Loading')!==0){clearInterval(t);SmritiAndroid.onCannot()}
+else if(++n>125){clearInterval(t);SmritiAndroid.onSlow(0)}},200)})()"""
 
 /** Receives onReady() from the scene (its runtime, or the app adapter added to imported scenes), and onSlow() from the watch. */
-class SceneBridge {
+class SceneBridge(private val name: String) {
     /** The scene has drawn its first picture. Main thread only. */
     var ready = false
         private set
@@ -38,7 +39,17 @@ class SceneBridge {
     @JavascriptInterface fun onReady() { main.post { if (!ready) { ready = true; listener?.invoke() } } }
     @JavascriptInterface fun onFinished() = Unit
     /** The watch saw the picture drawing far too few frames for a while. */
-    @JavascriptInterface fun onSlow(fps: Double) { main.post { fail() } }
+    @JavascriptInterface fun onSlow(fps: Double) { main.post { onSlow?.invoke(fps) } }
+    var onSlow: ((Double) -> Unit)? = null
+    /** The scene can't be drawn on this phone at all. */
+    @JavascriptInterface fun onCannot() { main.post { cannot = true; fail() } }
+    var cannot = false
+        private set
+    /** Android took the graphics away from the picture; it has to be loaded again. */
+    @JavascriptInterface fun onLost() { main.post { onLost?.invoke() } }
+    var onLost: (() -> Unit)? = null
+    /** Frames a second, every few seconds, for the log. */
+    @JavascriptInterface fun onFps(fps: Double) { android.util.Log.i("SMRITI", "scene $name %.1f fps".format(java.util.Locale.US, fps)) }
     fun fail() { if (!failed) { failed = true; onFail?.invoke() } }
 }
 
@@ -73,11 +84,29 @@ object ScenePool {
     private val shared = HashMap<Activity, SceneView>()
     private val main = Handler(Looper.getMainLooper())
 
+    /** Scenes this phone can't draw at all (no WebGL): always still pictures. */
+    private val never = HashSet<String>()
+
+    /** Scenes whose live picture had to stop during this drill. The next drill tries them again. */
+    private val stopped = HashSet<String>()
+
     /**
-     * Scenes that could not go on in this run of the app (the picture was stopped, or drew far too few frames):
-     * they show their still pictures from then on, so the phone is not asked to struggle again.
+     * How light each scene is drawn: 0 is full quality, up to [LIGHTEST]. When a phone can't keep a scene moving, the scene
+     * is loaded again one step lighter and goes on from the same moment; still pictures are only the last resort.
      */
-    val stillOnly = HashSet<String>()
+    private val level = HashMap<String, Int>()
+    const val LIGHTEST = 2
+
+    fun stillOnly(id: String) = id in never || id in stopped || calm
+    fun level(id: String) = level[id] ?: 0
+    fun lighter(id: String) { level[id] = minOf(LIGHTEST, level(id) + 1) }
+    fun fps(ctx: Context, level: Int): Int {
+        val am = ctx.getSystemService(ActivityManager::class.java)
+        return when { level >= 2 -> 20; level == 1 || am.isLowRamDevice -> 24; else -> 30 }
+    }
+
+    /** Each drill opens with a fresh chance for the live picture. */
+    fun newDrill() { calm = false; stopped.clear() }
 
     /** Android warned that memory is critically low: every scene shows its still pictures until the next drill. */
     @Volatile var calm = false
@@ -92,13 +121,12 @@ object ScenePool {
     }
 
     /** The address of a scene, with the frame rate and pixel density this phone can keep up comfortably. */
-    fun url(ctx: Context, id: String, still: Boolean): String {
+    fun url(ctx: Context, id: String, still: Boolean, level: Int = level(id)): String {
         val am = ctx.getSystemService(ActivityManager::class.java)
         val lowEnd = am.isLowRamDevice || am.memoryClass < 192
-        val heavy = id in setOf("paramdham", "sakash", "3swaroop", "panch", "panch2", "farishta")
-        val fps = if (heavy || lowEnd) 24 else 30
-        val dpr = when { lowEnd -> "1"; heavy -> "1.25"; else -> "1.5" }
-        val res = paintingScale(ctx)
+        val fps = fps(ctx, level)
+        val dpr = when { level >= 2 -> "0.8"; lowEnd || level == 1 -> "1"; else -> "1.5" }
+        val res = paintingScale(ctx) * when (level) { 0 -> 1f; 1 -> 0.75f; else -> 0.55f }
         return "https://appassets.androidplatform.net/assets/flutter_assets/assets/live/scenes/$id.html?fps=$fps&dpr=$dpr" +
             (if (res < 0.99f) "&res=" + String.format(java.util.Locale.US, "%.3f", res) else "") +
             if (still) "&still=1" else ""
@@ -155,9 +183,16 @@ object ScenePool {
         shared[activity] = load(activity, url, activity)
     }
 
+    /** Puts [activity]'s scene on screen in [box] while Flutter is still starting: covered, but already getting ready. */
+    fun warm(activity: Activity, box: ViewGroup) {
+        val s = shared[activity] ?: return
+        if (s.view.parent != null) return
+        s.shown = true
+        box.addView(s.view)
+    }
+
     /** The drill screen's own scene when it is this one, otherwise a new scene for this screen alone. */
-    fun take(ctx: Context, url: String): SceneView {
-        val activity = ctx.findActivity()
+    fun take(ctx: Context, url: String, activity: Activity? = null): SceneView {
         val s = activity?.let { shared[it] }
         if (s != null && s.url == url) return s
         return load(ctx, url, null)
@@ -166,11 +201,18 @@ object ScenePool {
     /** Lets go of [activity]'s scene (its onDestroy). */
     fun release(activity: Activity) { shared.remove(activity)?.destroy() }
 
-    /** The live picture of [scene] can't go on: it is let go, and its scene shows still pictures from now on. */
-    fun giveUp(id: String, scene: SceneView) {
-        stillOnly += id
+    /** The live picture of [scene] can't go on: it is let go. In a drill ([inDrill]) its scene shows still pictures until the next one. */
+    fun giveUp(id: String, scene: SceneView, inDrill: Boolean) {
+        if (scene.bridge.cannot) never += id else if (inDrill) stopped += id
         shared.entries.removeAll { it.value === scene }
         scene.destroy()
+    }
+
+    /** Loads the scene of [old] again at [url]. */
+    fun reload(ctx: Context, old: SceneView, url: String): SceneView {
+        shared.entries.removeAll { it.value === old }
+        old.destroy()
+        return load(ctx, url, old.owner).also { s -> old.owner?.let { shared[it] = s } }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -180,7 +222,7 @@ object ScenePool {
         val loader = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(ctx.applicationContext))
             .build()
-        val bridge = SceneBridge()
+        val bridge = SceneBridge(url.substringAfterLast("scenes/").substringBefore(".html"))
         wv.apply {
             layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
             setBackgroundColor(android.graphics.Color.BLACK)
@@ -215,13 +257,4 @@ object ScenePool {
         }
         return SceneView(url, wv, bridge, owner)
     }
-}
-
-internal fun Context.findActivity(): Activity? {
-    var c: Context? = this
-    while (c is android.content.ContextWrapper) {
-        if (c is Activity) return c
-        c = c.baseContext
-    }
-    return null
 }

@@ -153,7 +153,7 @@ class _DrillHostState extends State<DrillHost> with WidgetsBindingObserver {
         body = PopScope(canPop: false, onPopInvokedWithResult: (did, _) { if (!did) _close(main: true); },
             child: CompleteScreen(d, onBack: () => _close(main: true), onJourney: () => _close(main: true, route: 'journey')));
     }
-    return Bars(lightIcons: _stage != _Stage.complete || pal.dark, child: PaletteScope(palette: pal, lang: st.prefs.language, child: Theme(data: smritiTheme(pal), child: Scaffold(backgroundColor: Colors.black, body: body))));
+    return Bars(lightIcons: _stage != _Stage.complete || pal.dark, child: PaletteScope(palette: pal, lang: st.prefs.language, child: Theme(data: smritiTheme(pal), child: Scaffold(backgroundColor: LiveScene.stage ? Colors.transparent : Colors.black, body: body))));
   }
 }
 

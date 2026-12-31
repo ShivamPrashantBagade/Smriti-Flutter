@@ -7,11 +7,11 @@ import 'package:flutter/services.dart';
 
 import '../data/media.dart';
 
-/// Scenes whose live picture gave up on this phone since the app opened: they use still pictures from then on.
-final _stillOnly = <String>{};
-
 /// A scene drawn live by its own code, in the phone's web view. Until its first frame the poster shows, or black when
 /// [showPoster] is false. When the live picture can't go on, still pictures follow the drill's time ([timeMs]) instead.
+///
+/// In an Android drill ([stage]) the scene is not part of the Flutter picture at all: it lies underneath, straight on the
+/// phone's screen, and this widget leaves its place see-through. That way no frame of it passes through Flutter.
 class LiveScene extends StatefulWidget {
   const LiveScene(this.scene, {super.key, this.playing = true, this.still = false, this.showPoster = true, this.timeMs});
   final Scene scene;
@@ -20,13 +20,21 @@ class LiveScene extends StatefulWidget {
 
   /// Screenshots and tests have no web view: they show the poster.
   static bool posterOnly = false;
+
+  /// This engine draws the Android drill screen, above the scene's own layer.
+  static bool stage = false;
   @override
   State<LiveScene> createState() => _LiveSceneState();
 }
 
 class _LiveSceneState extends State<LiveScene> {
+  static const _stage = MethodChannel('smriti/stage');
+  static final _onStage = <int, _LiveSceneState>{};
+  static int _tokens = 0;
+
   MethodChannel? _ch;
-  bool _ready = false, _gone = false, _late = false;
+  int _token = -1;
+  bool _ready = false, _gone = false, _late = false, _failed = false, _again = false;
   final _since = Stopwatch()..start();
   Timer? _wait;
 
@@ -44,41 +52,67 @@ class _LiveSceneState extends State<LiveScene> {
     super.initState();
     // A drill opens from black into the scene's first frame. When that takes long, its still picture comes in meanwhile.
     if (!widget.showPoster) _wait = Timer(const Duration(seconds: 2), () => setState(() => _late = true));
+    if (!LiveScene.stage || LiveScene.posterOnly) return;
+    _onStage[_token = _tokens++] = this;
+    _stage.setMethodCallHandler((c) async => _onStage[c.arguments]?._event(c.method));
+    _tell('show', {'id': widget.scene.key, 'still': widget.still, 'playing': widget.playing});
   }
 
   @override
   void dispose() {
     _wait?.cancel();
+    if (_onStage.remove(_token) != null) _tell('hide');
     super.dispose();
   }
 
-  void _created(int id) {
-    _ch = MethodChannel('smriti/scene/$id')
-      ..setMethodCallHandler((c) async {
-        if (!mounted) return;
+  Future<void> _tell(String what, [Map<String, Object?> more = const {}]) async {
+    try {
+      await (LiveScene.stage ? _stage.invokeMethod(what, {'token': _token, ...more}) : _ch?.invokeMethod(what, more.values.firstOrNull));
+    } on MissingPluginException {
+      // the scene has just been closed
+    } on PlatformException {
+      // the scene has just been closed
+    }
+  }
+
+  void _event(String e) {
+    if (!mounted) return;
+    debugPrint('scene ${widget.scene.key}: $e after ${_since.elapsedMilliseconds} ms');
+    switch (e) {
+      case 'ready':
         _wait?.cancel();
-        debugPrint('scene ${widget.scene.key}: ${c.method} after ${_since.elapsedMilliseconds} ms');
-        if (c.method == 'ready') setState(() => _ready = true);
-        if (c.method == 'fail') setState(() => _stillOnly.add(widget.scene.key));
-      });
-    _ch!.invokeMethod('playing', widget.playing).catchError((_) => null);
+        // Loaded again: it goes on from the moment the drill has reached.
+        if (_again) _tell('seek', {'ms': widget.timeMs?.call() ?? 0});
+        setState(() { _ready = true; _again = false; });
+      case 'reload':
+        setState(() { _ready = _gone = false; _late = _again = true; });
+      case 'fail':
+        _wait?.cancel();
+        setState(() => _failed = true);
+    }
+  }
+
+  void _created(int id) {
+    _ch = MethodChannel('smriti/scene/$id')..setMethodCallHandler((c) async => _event(c.method));
+    _tell('playing', {'on': widget.playing});
   }
 
   @override
   void didUpdateWidget(LiveScene old) {
     super.didUpdateWidget(old);
-    if (old.playing != widget.playing) _ch?.invokeMethod('playing', widget.playing).catchError((_) => null);
+    if (old.playing != widget.playing) _tell('playing', {'on': widget.playing});
   }
 
   @override
   Widget build(BuildContext context) {
     final s = widget.scene;
     if (LiveScene.posterOnly) return SizedBox.expand(child: Image.asset(s.poster, fit: BoxFit.cover));
-    if (_stillOnly.contains(s.key)) return SceneStills(s, widget.timeMs);
+    if (_failed) return SceneStills(s, widget.timeMs);
     final args = {'id': s.key, 'still': widget.still, 'playing': widget.playing};
     const codec = StandardMessageCodec();
-    return ColoredBox(color: Colors.black, child: Stack(fit: StackFit.expand, children: [
-      if (defaultTargetPlatform == TargetPlatform.iOS)
+    final layers = Stack(fit: StackFit.expand, children: [
+      if (LiveScene.stage) const SizedBox.expand()
+      else if (defaultTargetPlatform == TargetPlatform.iOS)
         UiKitView(viewType: 'smriti/scene', creationParams: args, creationParamsCodec: codec, onPlatformViewCreated: _created, hitTestBehavior: PlatformViewHitTestBehavior.transparent)
       else
         AndroidView(viewType: 'smriti/scene', creationParams: args, creationParamsCodec: codec, onPlatformViewCreated: _created, hitTestBehavior: PlatformViewHitTestBehavior.transparent),
@@ -87,7 +121,8 @@ class _LiveSceneState extends State<LiveScene> {
             child: widget.showPoster ? Image.asset(s.poster, fit: BoxFit.cover)
                 : ColoredBox(color: Colors.black, child: AnimatedOpacity(opacity: _late ? 1 : 0, duration: const Duration(milliseconds: 700),
                     child: Image(image: _still, fit: BoxFit.cover, gaplessPlayback: true))))),
-    ]));
+    ]);
+    return LiveScene.stage ? layers : ColoredBox(color: Colors.black, child: layers);
   }
 }
 

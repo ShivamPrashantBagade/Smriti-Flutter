@@ -23,7 +23,7 @@ seed() {
 start; sleep 12; shot 00-first-start
 seed ""; start; sleep 10; shot 01-today
 adb shell am start -n $P/app.smriti.ui.MainActivity --es route bells; sleep 3; shot 02-bells
-for s in supremesoul paramdham panch panch2 3swaroop sakash farishta; do seed $s; start; sleep 16; shot "10-scene-$s"; done
+for s in supremesoul paramdham panch panch2 3swaroop sakash farishta; do seed $s; start; sleep 24; shot "10-scene-$s"; done
 adb shell dumpsys activity activities | grep -m3 -i resumed
 # A drill two minutes ahead: the app is left, the phone is locked, and the alarm must bring the drill up by itself.
 # (Taken from the start of a minute, so there is time to set it.)
@@ -33,12 +33,14 @@ adb shell dumpsys alarm | grep -A3 "$P" | head -30 > smoke/android-alarms.txt
 adb shell input keyevent POWER
 sleep 125; shot 20-alarm-locked
 adb shell dumpsys notification --noredact | grep -iE "pkg=$P|android.title" | head -20 > smoke/android-notifications.txt
-adb shell input keyevent BACK; sleep 3
+# Begin: the session must pick up the same scene and keep it moving (two pictures, a second and a half apart).
+adb shell input tap 540 2027; sleep 9; shot 21-begun-a; sleep 1.5; shot 21-begun-b; sleep 14; shot 22-later
+adb shell input keyevent BACK; sleep 3; shot 23-end-question
 grep -E "FATAL|AndroidRuntime|E/flutter|flutter *:|SMRITI|smriti.*(Exception|Error)" /tmp/logcat.txt | tail -80 > smoke/android-log.txt
 tail -400 /tmp/logcat.txt > smoke/android-tail.txt
 kill %1 %2
 cat smoke/android-log.txt
 grep -E "FATAL EXCEPTION|>>> $P|Fatal signal.*smriti" /tmp/logcat.txt && exit 1
-grep "flutter.*scene " /tmp/logcat.txt
+grep -E "SMRITI *: scene|flutter.*scene " /tmp/logcat.txt | cut -c7- | tee smoke/android-scenes.txt
 
 test -s smoke/android-10-scene-farishta.png && test -s smoke/android-20-alarm-locked.png

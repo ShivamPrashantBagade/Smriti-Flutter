@@ -5,6 +5,8 @@
 /* SMRITI app: the painting's 1080×1920 layers are drawn at the size the phone shows them (res = that width / 1080, never above 1).
    The page keeps drawing in its 1080×1920 design coordinates; only the pixels behind each layer are fewer. */
 (function () {
+  // (SMRITI app) the phone took the graphics away (long in the background, memory low): the app loads the scene again
+  window.addEventListener('webglcontextlost', function () { try { window.top.SmritiAndroid.onLost(); } catch (e) {} }, true);
   var src = window;
   try { if (window.parent && window.parent !== window && window.parent.location.search) src = window.parent; } catch (e) {}
   var k = parseFloat(new URLSearchParams(src.location.search).get('res') || '1');
@@ -52,7 +54,10 @@
   const real = performance.now.bind(performance); let off = 0, at = null, first = null;
   performance.now = () => { const v = at !== null ? at : real() - off; if (first === null) first = v; return v; };
   const raf = window.requestAnimationFrame.bind(window);
-  window.requestAnimationFrame = (cb) => raf(() => cb(performance.now()));
+  // (SMRITI app) drawn at the app's frame rate, not at the screen's 60, 90 or 120
+  let fps = 30; try { fps = Math.max(1, Math.min(60, +new URLSearchParams(window.parent.location.search).get('fps') || 30)); } catch (e) {}
+  let last = -1e9;
+  window.requestAnimationFrame = (cb) => { const step = (ts) => { if (ts - last < 1000 / fps - 4) return raf(step); last = ts; cb(performance.now()); }; return raf(step); };
   window.__pause = () => { if (at === null) at = performance.now(); };
   window.__resume = () => { if (at !== null) { off = real() - at; at = null; } };
   window.__restart = () => { if (first === null) return; if (at !== null) at = first; else off = real() - first; };   // back to the first frame
@@ -165,9 +170,12 @@ const WP = [WING_L, WING_R].map((pts, k) => { const r = rnd(70 + k); return Arra
   return { x: a[0] * q + b[0] * (1 - q), y: a[1] * q + b[1] * (1 - q) + OY, born: r() * DUR, life: 4 + r() * 3, vx: (k ? 1 : -1) * (8 + r() * 14), vy: -(4 + r() * 12), i };
 }); });
 const OUT = (() => { const r = rnd(9); return Array.from({ length: 130 }, (_, i) => ({ ang: r() * TAU, born: r() * DUR, life: 5 + r() * 3, spd: 30 + r() * 30, i })); })();
+// (SMRITI app) one soft dot, drawn once and stamped: making a new gradient for every particle in every frame was slow
+function softDot(c0, c1) { const s = document.createElement('canvas'); s.width = s.height = 32; const x = s.getContext('2d'), g = x.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, `rgba(${c0},1)`); g.addColorStop(1, `rgba(${c1},0)`); x.fillStyle = g; x.fillRect(0, 0, 32, 32); return s; }
+function stamp(c, s, x, y, r, a) { c.globalAlpha = Math.max(0, Math.min(1, a)); c.drawImage(s, x - r, y - r, 2 * r, 2 * r); c.globalAlpha = 1; }
+const DOT0 = softDot('255,238,190', '255,225,150');
 function dot(x, y, b, rad = 4.5) {
-  const g = fx.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, `rgba(255,238,190,${Math.min(1, b * 1.4)})`); g.addColorStop(1, 'rgba(255,225,150,0)');
-  fx.fillStyle = g; fx.beginPath(); fx.arc(x, y, rad, 0, TAU); fx.fill();
+  stamp(fx, DOT0, x, y, rad, Math.min(1, b * 1.4));
 }
 function particles(t) {
   fx.globalCompositeOperation = 'source-over'; fx.clearRect(0, 0, W, H);

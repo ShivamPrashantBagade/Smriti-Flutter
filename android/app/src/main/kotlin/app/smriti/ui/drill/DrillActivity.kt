@@ -5,6 +5,8 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
+import android.view.ViewGroup
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import app.smriti.CrashLog
 import app.smriti.alarm.Bells
 import app.smriti.data.Repo
@@ -12,8 +14,11 @@ import app.smriti.data.Scenes
 import app.smriti.data.findDrill
 import app.smriti.ui.Bridge
 import app.smriti.ui.scene.ScenePool
+import app.smriti.ui.scene.SceneStage
 import app.smriti.ui.scene.SceneViews
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.RenderMode
+import io.flutter.embedding.android.TransparencyMode
 import io.flutter.embedding.engine.FlutterEngine
 
 /**
@@ -23,16 +28,26 @@ import io.flutter.embedding.engine.FlutterEngine
 class DrillActivity : FlutterActivity() {
     private var bridge: Bridge? = null
 
+    private var stage: SceneStage? = null
+
     override fun getDartEntrypointFunctionName(): String = "drillMain"
+
+    // Flutter draws on a see-through surface above the scene (see SceneStage).
+    override fun getRenderMode(): RenderMode = RenderMode.surface
+    override fun getTransparencyMode(): TransparencyMode = TransparencyMode.transparent
 
     override fun onCreate(savedInstanceState: Bundle?) {
         CrashLog.screen = "drill"
         setShowWhenLocked(true)
         setTurnScreenOn(true)
-        ScenePool.calm = false   // each drill opens with a fresh chance for the live picture
+        ScenePool.newDrill()
         Bells.stopRinging(this)  // a drill always has the moment to itself
         preloadScene()
         super.onCreate(savedInstanceState)
+        stage?.let {
+            findViewById<ViewGroup>(android.R.id.content).addView(it.box, 0, ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+            ScenePool.warm(this, it.box)
+        }
     }
 
     /** Starts drawing the drill's scene now, so it is ready (or nearly) by the time the screen is shown. */
@@ -40,7 +55,7 @@ class DrillActivity : FlutterActivity() {
         val repo = Repo.get(this).value
         val id = intent?.getStringExtra(EXTRA_ID) ?: repo.active?.drillId ?: return
         val live = Scenes.of((repo.findDrill(this, id) ?: return).theme).live ?: return
-        if (live in ScenePool.stillOnly) return
+        if (ScenePool.stillOnly(live)) return
         val still = Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
         runCatching { ScenePool.preload(this, ScenePool.url(this, live, still)) }
     }
@@ -48,11 +63,13 @@ class DrillActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         SceneViews.register(flutterEngine)
+        stage = SceneStage(this, flutterEngine.dartExecutor.binaryMessenger)
         bridge = Bridge(this, flutterEngine).also { it.drill = args(intent) }
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         bridge?.dispose(); bridge = null
+        stage?.dispose(); stage = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 

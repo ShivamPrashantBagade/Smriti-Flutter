@@ -5,6 +5,8 @@
 /* SMRITI app: the painting's 1080×1920 layers are drawn at the size the phone shows them (res = that width / 1080, never above 1).
    The page keeps drawing in its 1080×1920 design coordinates; only the pixels behind each layer are fewer. */
 (function () {
+  // (SMRITI app) the phone took the graphics away (long in the background, memory low): the app loads the scene again
+  window.addEventListener('webglcontextlost', function () { try { window.top.SmritiAndroid.onLost(); } catch (e) {} }, true);
   var src = window;
   try { if (window.parent && window.parent !== window && window.parent.location.search) src = window.parent; } catch (e) {}
   var k = parseFloat(new URLSearchParams(src.location.search).get('res') || '1');
@@ -63,15 +65,14 @@
   try { Object.defineProperty(performance, 'now', { value: now, configurable: true }); } catch (e) { performance.now = now; }
 
   // requestAnimationFrame through the paused clock and the frame-rate cap; ids stay stable for cancelAnimationFrame
-  var ids = {}, nextId = 1, lastSlot = -1, batchTs = -1;
+  var ids = {}, nextId = 1, lastTs = -1e9, batchTs = -1;
   window.requestAnimationFrame = function (cb) {
     var id = nextId++;
     var step = function (ts) {
       if (paused) { ids[id] = raf(step); return; }
       if (ts !== batchTs) {
-        var slot = Math.floor(ts / interval);
-        if (slot === lastSlot) { ids[id] = raf(step); return; }
-        lastSlot = slot; batchTs = ts;
+        if (ts - lastTs < interval - 4) { ids[id] = raf(step); return; }   // evenly spaced frames: every 2nd at 60 Hz, 3rd at 90, 4th at 120
+        lastTs = batchTs = ts;
       }
       delete ids[id]; cb(now());
     };
@@ -84,7 +85,9 @@
   function resume() { if (paused && !still) { offset += realNow() - heldAt; paused = false; } }
   // back to the very first frame (the app reuses an already loaded scene when a drill begins)
   function restart() { if (readyAt >= 0) offset = (paused ? heldAt : realNow()) - readyAt; }
-  window.SmritiLive = { pause: pause, resume: resume, restart: restart, setFps: function (f) { fps = Math.max(1, Math.min(60, +f || 60)); interval = 1000 / fps; }, stats: function () { return {}; } };
+  // to a moment of the drill (the app loads a scene again, lighter, when the phone struggles)
+  function seek(ms) { if (readyAt >= 0) offset = (paused ? heldAt : realNow()) - readyAt - ms; }
+  window.SmritiLive = { pause: pause, resume: resume, restart: restart, seek: seek, setFps: function (f) { fps = Math.max(1, Math.min(60, +f || 60)); interval = 1000 / fps; }, stats: function () { return {}; } };
   window.__pause = pause; window.__resume = resume; window.__restart = restart;
 
   // ready when the scene has removed its "Loading…" message (or has none), plus two frames to draw

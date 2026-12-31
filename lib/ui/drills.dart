@@ -329,17 +329,57 @@ class DrillDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.c, d = context.store.s.drill(id);
     if (d == null) return Page1(bar: const TopBar(''), children: [T('This drill is no longer in My drills.', Ty.body, c.inkMuted)]);
-    final paused = !d.enabled, fg = paused ? c.inkMuted : c.onGoldContainer;
+    final paused = d.scheduled && !d.enabled;
     void edit() => showScheduleSheet(context, d);
     return _Detail(scene: sceneOf(d.theme), minutes: d.duration, topEnd: _GlassCircle(Icons.edit_outlined, 'Edit drill', () => openPage(context, EditDrillScreen(d.id))), buttons: [
       Expanded(child: SButton('Start drill', () => beginDrill(context, d.id), icon: Icons.play_arrow_rounded, large: true, fill: true)),
       Expanded(child: SButton('Schedule', edit, kind: Btn.outlined, large: true, fill: true)),
     ], children: [
       T(d.name, ts(32, 40, w6), c.ink), gapH(4), T('${d.duration} min · ${d.line.isNotEmpty ? d.line : sceneOf(d.theme).description}', Ty.body, c.inkMuted),
-      if (d.scheduled) ...[gapH(18), Tap(radius: 18, color: paused ? c.surfaceSunk : c.goldContainer, onTap: edit, child: Padding(padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14), child: Row(children: [
-        Icon(paused ? Icons.notifications_paused_rounded : Icons.notifications_active_rounded, size: 22, color: paused ? c.inkMuted : c.goldInk), gapW(12),
-        Expanded(child: T('${paused ? 'Paused' : 'Scheduled'} · ${scheduleChip(d, Clock.today())}', ts(15, 22, w6), fg)), T('Edit', Ty.labelBold, paused ? c.primary : c.goldInk)])))],
+      gapH(18),
+      _DetailRow(paused ? Icons.notifications_paused_rounded : d.scheduled ? Icons.notifications_active_rounded : Icons.schedule, 'Time',
+          d.scheduled ? '${paused ? 'Paused · ' : ''}${scheduleChip(d, Clock.today())}' : 'No time yet', d.scheduled ? 'Edit' : 'Set time', edit, gold: d.scheduled && !paused),
+      gapH(10),
+      _DetailRow(Icons.timer_outlined, 'Duration', '${d.duration} min', 'Edit', () => sheet(context, (_) => _DurationSheet(d.id), side: 20)),
       gapH(24),
+    ]);
+  }
+}
+
+/// One thing about the drill that can be changed right here: its name, its value and Edit.
+class _DetailRow extends StatelessWidget {
+  const _DetailRow(this.icon, this.label, this.value, this.action, this.onTap, {this.gold = false});
+  final IconData icon;
+  final String label, value, action;
+  final VoidCallback onTap;
+  final bool gold;
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return Tap(radius: 18, color: gold ? c.goldContainer : c.surfaceSunk, onTap: onTap, child: Padding(padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11), child: Row(children: [
+      Icon(icon, size: 22, color: gold ? c.goldInk : c.inkMuted), gapW(12),
+      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [T(label, Ty.label, gold ? c.onGoldContainer.withValues(alpha: .8) : c.inkMuted), T(value, ts(16, 23, w6), gold ? c.onGoldContainer : c.ink)])),
+      gapW(8), Icon(Icons.edit_outlined, size: 16, color: gold ? c.goldInk : c.primary), gapW(5), T(action, Ty.labelBold, gold ? c.goldInk : c.primary)])));
+  }
+}
+
+/// How long the drill runs.
+class _DurationSheet extends StatelessWidget {
+  const _DurationSheet(this.id);
+  final String id;
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c, store = context.readStore, d = context.store.s.drill(id);
+    if (d == null) return const SizedBox();
+    void set(int v) { store.saveDrill(store.s.drill(id)!.copyWith(duration: v)); Navigator.pop(context); }
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Row(children: [DrillThumb(d.theme, w: 76, h: 46, radius: 10), gapW(14), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [T('Duration', ts(24, 30, w6), c.ink), T(d.name, Ty.label, c.inkMuted, max: 1)])),
+        IconButton(onPressed: () => Navigator.pop(context), tooltip: tr('Close'), icon: Icon(Icons.close, color: c.ink))]),
+      gapH(16),
+      Wrap(spacing: 8, runSpacing: 8, children: [for (final v in durationPresets) SelectChip('$v min', d.duration == v, () => set(v)),
+        SelectChip(durationPresets.contains(d.duration) ? '+ Custom' : 'Custom · ${d.duration} min', !durationPresets.contains(d.duration),
+            () => showDialog(context: context, builder: (_) => _CustomMinutes(d.duration, (v) => WidgetsBinding.instance.addPostFrameCallback((_) { if (context.mounted) set(v); }))))]),
+      gapH(14), T('The video and music loop for the whole time.', Ty.label, c.inkSubtle),
     ]);
   }
 }
@@ -512,6 +552,8 @@ class _EditDrillScreenState extends State<EditDrillScreen> with WidgetsBindingOb
   late final _name = TextEditingController(text: _old?.name ?? '');
   late int _minute = _old?.minute ?? (Clock.now().hour + 1) % 24 * 60, _duration = _old?.duration ?? _store.s.prefs.defaultDuration, _days = _old?.days ?? allDays;
   late String _scene = sceneOf(_old?.theme ?? scenes.first.key).key, _music = _old == null ? musicTracks[1].key : musicOf(_old.music).key;
+  // A drill that has no time yet gets one only when it is chosen here.
+  late bool _timed = _old?.scheduled ?? true, _once = _old != null && _old.scheduled && _old.once != null;
   bool _touched = false;
   String? _playing;
   late final void Function() _off = Native.on('audioEnded', (k) { if (k == 'preview' && mounted) setState(() => _playing = null); });
@@ -541,8 +583,10 @@ class _EditDrillScreenState extends State<EditDrillScreen> with WidgetsBindingOb
 
   void _save() {
     final cat = _scene == 'sakash' ? Category.SAKAASH : _old != null && _old.category != Category.SAKAASH ? _old.category : Category.MEDITATION, name = _name.text.trim();
-    // Editing keeps the schedule and everything else the drill already had.
-    _store.saveDrill(_old?.copyWith(name: name, duration: _duration, category: cat, theme: _scene, music: _music) ??
+    // Editing keeps everything else the drill already had; a paused drill stays paused.
+    final once = _once ? onceDate(_minute, Clock.now()) : null, edited = _old?.copyWith(name: name, duration: _duration, category: cat, theme: _scene, music: _music);
+    _store.saveDrill((_timed ? edited?.copyWith(minute: _minute, days: _days == 0 ? allDays : _days, once: once, clearOnce: once == null, fullScreen: true, scheduled: true,
+        enabled: _old!.scheduled ? _old.enabled : true) : edited) ??
         Drill(id: newId(), name: name, minute: _minute, duration: _duration, category: cat, theme: _scene, music: _music, days: _days == 0 ? allDays : _days));
     Navigator.pop(context);
   }
@@ -582,13 +626,13 @@ class _EditDrillScreenState extends State<EditDrillScreen> with WidgetsBindingOb
       pad(Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         label('Music'), T('Loops for the whole drill in Home mode. In Office mode the drill plays without sound.', Ty.label, c.inkMuted), gapH(10),
         SCard(pad: const EdgeInsets.symmetric(horizontal: 6, vertical: 4), child: Column(children: [for (final t in musicTracks) _track(context, t)])),
-        if (_old == null) ...[label('Time'), PickerField(fmtTime(_minute), () async { final m = await pickTime(context, _minute); if (m != null) setState(() => _minute = m); }, icon: Icons.schedule)],
+        label('Time'), PickerField(_timed ? fmtTime(_minute) : 'No time yet — tap to choose one', () async { final m = await pickTime(context, _minute); if (m != null && mounted) setState(() { _minute = m; _timed = true; }); }, icon: Icons.schedule),
         label('Duration'),
         Wrap(spacing: 8, runSpacing: 8, children: [for (final d in durationPresets) SelectChip('$d min', _duration == d, () => setState(() => _duration = d)),
           SelectChip(durationPresets.contains(_duration) ? '+ Custom' : 'Custom · $_duration min', !durationPresets.contains(_duration), _custom)]), gapH(6),
         T('Marked complete at 80% · $_completeAt', Ty.label, c.inkSubtle),
-        if (_old == null) ...[label('Repeat'), DayCircles(_days, (i) => setState(() => _days ^= 1 << i), size: 42), gapH(6), T(daysSummary(_days), Ty.label, c.inkMuted)]
-        else ...[gapH(18), T(_old.scheduled ? 'Its time and days are set from Schedule on the drill.' : 'Not scheduled yet. Tap Schedule on the drill to pick a time.', Ty.label, c.inkMuted)],
+        if (_timed) ...[label('Repeat'), DayCircles(_once ? 0 : _days, (i) => setState(() { _days = _once ? 1 << i : _days ^ 1 << i; _once = false; }), size: 42), gapH(6),
+          T(_once ? 'Rings once, ${dayWord(onceDate(_minute, Clock.now()), Clock.today())} at ${fmtTime(_minute)}.' : daysSummary(_days), Ty.label, c.inkMuted)],
         gapH(24),
       ])),
     ]);

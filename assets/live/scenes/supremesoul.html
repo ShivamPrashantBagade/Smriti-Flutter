@@ -120,6 +120,7 @@
     // used by the performance test: draw one frame at time t
     renderAt(t) { render(t); },
     // back to the very first frame (the app reuses an already loaded scene when a drill begins)
+    seek(ms) { state.elapsed = ms / 1000; state.last = 0; if (!state.running) render(timeNow()); },
     restart() { state.elapsed = 0; state.last = 0; if (!state.running) render(0); },
   };
   window.SmritiLive = api;
