@@ -38,6 +38,7 @@ class SceneHost(
 ) {
     private var scene: SceneView? = null
     private var over = false
+    private var stops = 0
     // A 15-second preview shares the screen with a page of the app, so it is drawn a step lighter, and never counts against the drill.
     private var level = if (drill != null) ScenePool.level(id) else maxOf(1, ScenePool.level(id))
 
@@ -56,6 +57,7 @@ class SceneHost(
         s.bridge.listener = { if (scene === s) ready() }
         s.bridge.onFail = { if (scene === s) fail() }
         s.bridge.onSlow = { fps -> if (scene === s) slow(fps) }
+        s.bridge.onGone = { if (scene === s) gone() }
         s.bridge.onLost = { if (scene === s) again("graphics lost") }
         if (s.view.parent !== box) {
             (s.view.parent as? android.view.ViewGroup)?.removeView(s.view)
@@ -92,6 +94,14 @@ class SceneHost(
         } else if (fps < 5) fail()
     }
 
+    /** Memory ran out: one more try, drawn lighter; the drill, its timer and its music go on meanwhile. */
+    private fun gone() {
+        if (stops++ > 0) return fail()
+        level = minOf(ScenePool.LIGHTEST, level + 1)
+        if (drill != null) ScenePool.lighter(id)
+        again("stopped by Android")
+    }
+
     private fun again(why: String) {
         val s = scene ?: return
         Log.i("SMRITI", "scene $id loaded again ($why), level $level")
@@ -111,7 +121,7 @@ class SceneHost(
         over = true
         val s = scene ?: return
         scene = null
-        s.bridge.listener = null; s.bridge.onFail = null; s.bridge.onSlow = null; s.bridge.onLost = null
+        s.bridge.listener = null; s.bridge.onFail = null; s.bridge.onSlow = null; s.bridge.onLost = null; s.bridge.onGone = null
         // the drill screen's own scene lives on, held still, for its next screen; any other is let go now
         if (s.owner == null) { box.removeAllViews(); s.destroy() }
         else runCatching { s.view.evaluateJavascript("window.SmritiLive && SmritiLive.pause()", null) }

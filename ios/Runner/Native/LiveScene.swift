@@ -45,7 +45,7 @@ private final class LiveSceneView: NSObject, FlutterPlatformView, WKScriptMessag
   private let box = UIView()
   private let channel: FlutterMethodChannel
   private var web: WKWebView?
-  private var playing: Bool, ready = false, reloading = false
+  private var playing: Bool, ready = false, reloading = false, stops = 0
   private let still: Bool, id: String
 
   /// How light each scene is drawn, 0 (full quality) to 2. When the phone can't keep a scene moving, it is loaded again one step
@@ -144,7 +144,11 @@ private final class LiveSceneView: NSObject, FlutterPlatformView, WKScriptMessag
     web = nil
     channel.invokeMethod("fail", arguments: nil)
   }
-  func webViewWebContentProcessDidTerminate(_ w: WKWebView) { fail() }
+  /// iOS stops the picture's own process now and then, mostly while the app is in the background: it is started again, twice at most.
+  func webViewWebContentProcessDidTerminate(_ w: WKWebView) {
+    stops += 1
+    stops <= 2 ? again() : fail()
+  }
   func webView(_ w: WKWebView, didFailProvisionalNavigation n: WKNavigation!, withError e: Error) { fail() }
 
   /// The web view keeps its message handler alive, so it gets a weak one.

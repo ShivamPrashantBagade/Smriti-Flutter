@@ -194,7 +194,41 @@
       c.globalAlpha = 1; c.drawImage(cv, GX, GY, GW, GH); return true;
     } };
   }
-  let GPU, GLINTS;
+  /* (SMRITI app) the sunburst, 90 long soft rays over the whole screen, the same way: at half size, which soft light does not show. */
+  function gpuRays(k) {
+    const cv = document.createElement('canvas'); cv.width = Math.round(W * k / 2); cv.height = Math.round(H * k / 2);
+    const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false }); if (!gl) return null;
+    const VS = `attribute vec4 a, b; uniform float t, rot, px; varying vec2 d, dir; varying vec3 m;
+      void main() {
+        float an = a.x + rot; dir = vec2(cos(an), sin(an)); m = vec3(tan(a.y), a.z, b.x * (.45 + .55 * (.5 + .5 * sin(6.2831853 * fract(t / b.y + b.z)))));
+        float side = a.w > 1.5 ? a.w - 3. : a.w, far = a.w > 1.5 ? 1. : 0.;      // a.w: -1, 1 near the light; 2, 4 at the far end
+        d = dir * a.z * far + vec2(-dir.y, dir.x) * side * (a.z * m.x * far + 2. / px);
+        gl_Position = vec4((${CX}. + d.x) / ${W}. * 2. - 1., 1. - (${PY}. + d.y) / ${H}. * 2., 0., 1.);
+      }`;
+    const FS = `precision highp float; uniform float px; varying vec2 d, dir; varying vec3 m;
+      void main() {
+        float al = dot(d, dir), q = abs(dot(d, vec2(-dir.y, dir.x))) * px, h = max(0., al) * m.x * px, u = length(d) / m.y; if (al < 0. || u >= 1.) discard;
+        float cover = clamp(h - q + .5, 0., 1.) - clamp(-h - q + .5, 0., 1.);
+        vec4 c = u < .4 ? mix(vec4(1., .9412, .8824, 1.), vec4(1., .8039, .6667, .5), u / .4) : mix(vec4(1., .8039, .6667, .5), vec4(1., .7059, .549, 0.), (u - .4) / .6);
+        gl_FragColor = vec4(c.rgb * c.a, c.a) * m.z * cover;
+      }`;
+    const pr = gl.createProgram();
+    for (const [ty, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(pr, s); }
+    gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+    const buf = []; for (const r of RAYS) for (const v of [-1, 1, 2, 2, 1, 4]) buf.push(r.a, r.w, r.l, v, r.al, r.p, r.ph, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(buf), gl.STATIC_DRAW);
+    ['a', 'b'].forEach((name, i) => { const l = gl.getAttribLocation(pr, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 32, i * 16); });
+    const uT = gl.getUniformLocation(pr, 't'), uR = gl.getUniformLocation(pr, 'rot');
+    gl.uniform1f(gl.getUniformLocation(pr, 'px'), k / 2); gl.viewport(0, 0, cv.width, cv.height); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(0, 0, 0, 0);
+    let ok = true; cv.addEventListener('webglcontextlost', () => { ok = false; try { window.top.SmritiAndroid.onLost(); } catch (e) {} });
+    return { draw(c, t, rot) {
+      if (!ok) return false;
+      gl.uniform1f(uT, t); gl.uniform1f(uR, rot); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, RAYS.length * 6);
+      c.globalAlpha = 1; c.drawImage(cv, 0, 0, W, H); return true;
+    } };
+  }
+  let GPU, GLINTS, BURST;
   // a thin glint, drawn once and stamped (its shape only stretches with its size)
   let GLINT;
   function glint(c, x, y, len, th, a) {
@@ -217,7 +251,9 @@
 
     // sunburst from the point of light, swaying a little and returning to its start
     const rot = 0.035 * Math.sin((TAU * t) / LOOP);
-    for (const r of RAYS) {
+    if (BURST === undefined) BURST = gpuRays(c.canvas.__k || 1);
+    if (BURST && !BURST.draw(c, t, rot)) BURST = null;
+    if (!BURST) for (const r of RAYS) {
       const a = r.a + rot, al = r.al * (0.45 + 0.55 * tw(t, r.p, r.ph));
       if (!r.g) { r.g = c.createRadialGradient(CX, PY, 0, CX, PY, r.l); r.g.addColorStop(0, 'rgba(255,240,225,1)'); r.g.addColorStop(0.4, 'rgba(255,205,170,0.5)'); r.g.addColorStop(1, 'rgba(255,180,140,0)'); }
       c.fillStyle = r.g; c.globalAlpha = al;

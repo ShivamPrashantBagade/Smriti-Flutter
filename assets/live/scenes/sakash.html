@@ -367,10 +367,12 @@ window.EARTH_TEXTURE = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     return { cv, R, draw(a) { if (!ok) return false; gl.uniform1f(rot, a); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); return true; } };
   }
   function drawEarth(c, t, cx, cy, R) {
-    if (EARTH.gpu === undefined) EARTH.gpu = gpuEarth(EARTH.image, Math.round(R * EARTH.scale), Math.ceil((H - (cy - R - 1)) * Math.round(R * EARTH.scale) / R));
+    if (EARTH.gpu === undefined) {   // exactly as many points as the screen shows
+      const r = Math.round(R * Math.min(1.25, c.getTransform().a || 1)); EARTH.gpu = gpuEarth(EARTH.image, r, Math.ceil((H - (cy - R - 1)) * r / R));
+    }
     if (EARTH.gpu && !EARTH.gpu.draw(TAU * (t / LOOP))) EARTH.gpu = null;
     if (EARTH.gpu) {
-      const k = EARTH.gpu.R / R, e = EARTH.gpu.cv; norm(c); c.imageSmoothingQuality = 'high';
+      const k = EARTH.gpu.R / R, e = EARTH.gpu.cv; norm(c);
       c.drawImage(e, cx - R - 1 / k, cy - R - 1 / k, e.width / k, e.height / k); return;
     }
     const Rd = R; R = Math.round(R * EARTH.scale); const k = R / Rd;                  // internal radius
@@ -456,12 +458,18 @@ window.EARTH_TEXTURE = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
   }
 
   /* ================= 2. SAKAASH ================= */
+  let SKY;
   const SK_STARS = makeStars(21, 160, 0, 1150, 6);
   const SK_FALL = (() => { const r = rng(23), out = []; for (let i = 0; i < 70; i++) out.push({ k: Math.floor(r() * 28), off: r(), p: [4, 5, 6][i % 3], s: 6 + r() * 10 }); return out; })();
   function sakaash(c, t) {
     const b = breath(t), BY = 330, cx = 540, cy = 1600, R = 450; norm(c);
-    fillV(c, [[0, '#0a1840'], [0.35, '#081336'], [0.7, '#050d28'], [1, '#02081a']]);   // deep dark-blue space
-    add(c); fillR(c, FX, BY, 1000, [[0, 'rgba(190,215,255,0.14)'], [1, 'rgba(190,215,255,0)']]); fillR(c, FX, FY, 600, [[0, 'rgba(255,170,90,0.1)'], [1, 'rgba(255,170,90,0)']]);
+    // (SMRITI app) the sky never changes: painted once, then laid down in one go
+    if (!SKY) {
+      SKY = document.createElement('canvas'); SKY.width = W; SKY.height = H; const c = SKY.getContext('2d');
+      fillV(c, [[0, '#0a1840'], [0.35, '#081336'], [0.7, '#050d28'], [1, '#02081a']]);   // deep dark-blue space
+      add(c); fillR(c, FX, BY, 1000, [[0, 'rgba(190,215,255,0.14)'], [1, 'rgba(190,215,255,0)']]); fillR(c, FX, FY, 600, [[0, 'rgba(255,170,90,0.1)'], [1, 'rgba(255,170,90,0)']]);
+    }
+    c.drawImage(SKY, 0, 0);
     drawStars(c, t, SK_STARS, SPR.wstar, 0.55, 6);
     // the current from the Supreme to the soul
     add(c);

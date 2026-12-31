@@ -50,6 +50,9 @@ class SceneBridge(private val name: String) {
     var onLost: (() -> Unit)? = null
     /** Frames a second, every few seconds, for the log. */
     @JavascriptInterface fun onFps(fps: Double) { android.util.Log.i("SMRITI", "scene $name %.1f fps".format(java.util.Locale.US, fps)) }
+    /** Android stopped the picture's own process. */
+    fun gone() { onGone?.invoke() ?: fail() }
+    var onGone: (() -> Unit)? = null
     fun fail() { if (!failed) { failed = true; onFail?.invoke() } }
 }
 
@@ -248,7 +251,7 @@ object ScenePool {
                 // the drill, its timer and music go on with still pictures (unhandled, Android would close the app).
                 override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
                     runCatching { (view.parent as? ViewGroup)?.removeView(view) }
-                    bridge.fail()
+                    bridge.gone()
                     return true
                 }
             }
