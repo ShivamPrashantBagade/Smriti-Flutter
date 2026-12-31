@@ -1,0 +1,6 @@
+12-31 01:49:06.671  2838  2838 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 01:49:06.672  2838  2838 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 01:49:06.672  2838  2838 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-31 01:49:06.673  2838  2838 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 01:49:08.112  2838  2838 W .smriti.flutter: type=1400 audit(0.0:24): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=19217 scontext=u:r:untrusted_app:s0:c209,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 01:49:08.582  2838  2899 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).

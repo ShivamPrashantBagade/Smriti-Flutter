@@ -1,0 +1,400 @@
+12-31 01:49:14.175  1174  1174 E SmsApplication: com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+12-31 01:49:14.175   583   670 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10134, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-31 01:49:14.179  1306  1913 I TapAndPay: Disabling TapAndPay HCE service [CONTEXT service_id=79 ]
+12-31 01:49:14.180  1174  1174 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-31 01:49:14.180   583  2210 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-31 01:49:14.182   583  2210 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-31 01:49:14.182   583   670 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-31 01:49:14.183   583  2236 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-31 01:49:14.183   583  2090 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-31 01:49:14.184  1642  3003 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-31 01:49:14.185  1642  3003 I Pay     : PendingSeProvisioningTaskOperation: Active account not found! [CONTEXT service_id=198 ]
+12-31 01:49:14.185   583  2278 D ShortcutService: rescanPackageIfNeeded 0@com.google.android.as, forceRescan=false , isNewApp=false
+12-31 01:49:14.186   583  2278 D ShortcutService: Package com.google.android.as has 0 manifest shortcut(s), and 0 share target(s)
+12-31 01:49:14.187   583  2278 D ShortcutService: Package com.google.android.as updated, version -1 -> 12692945
+12-31 01:49:14.189   583  2278 D ShortcutService: Package com.google.android.as: publishing manifest shortcuts
+12-31 01:49:14.190  1174  1394 D ImsResolver: maybeAddedImsService, packageName: com.android.nfc
+12-31 01:49:14.197   583  2278 D ShortcutService: rescanPackageIfNeeded 0@com.google.android.as, forceRescan=false , isNewApp=false
+12-31 01:49:14.197   583  2278 D ShortcutService: com.google.android.as: last reset=0, now=1798681754197, last=1798681727167: resetting
+12-31 01:49:14.200  1306  1913 I TapAndPay: Disabling TapAndPay HCE service [CONTEXT service_id=79 ]
+12-31 01:49:14.202  1642  3003 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-31 01:49:14.202  1642  3003 W Pay     : [eMoney txn sync] exiting without init: active tapandpay account not found! [CONTEXT service_id=198 ]
+12-31 01:49:14.203  1642  3003 W Pay     : Mdoc not supported. Not triggering periodic MSO refresh task. [CONTEXT service_id=198 ]
+12-31 01:49:14.203  1642  3003 I Pay     : Requested immediate check to see whether to show pay module downloading complete notification. [CONTEXT service_id=198 ]
+12-31 01:49:14.214  1306  2274 I TrustedTime: Initializing single user components. [CONTEXT service_id=326 ]
+12-31 01:49:14.215  1306  1913 I TapAndPay: Disabling TapAndPay HCE service [CONTEXT service_id=79 ]
+12-31 01:49:14.219  1306  2274 I NewModuleComplete: Received com.google.android.chimera.IntentOperation.NEW_MODULE(com.google.android.gms.chimera.PersistentIntentOperationService,1,true)
+12-31 01:49:14.219  1642  3003 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-31 01:49:14.219  1642  3003 W Pay     : [eMoney card recovery task] exiting without init: active tapandpay account not found! [CONTEXT service_id=198 ]
+12-31 01:49:14.222  1452  1538 W FenceManagerImpl: <DWB> Register all active fences - start 4 registration.
+12-31 01:49:14.225  1306  2276 W .gms.persistent: Long monitor contention with owner [com.google.android.gms.chimera.container.intentoperation.PersistentIntentOperationChimeraService-Executor] processing com.google.android.gms.time.trustedtime.intentops.PersistentSingleUserModuleInitIntentOperation for action com.google.android.chimera.IntentOperation.NEW_MODULE (2274) at void pkf.run()(:com.google.android.gms@242335041@24.23.35 (190800-646585959):73) waiters=0 in void pkf.run() for 14.092s
+12-31 01:49:14.229  1306  2980 W .gms.persistent: Long monitor contention with owner [com.google.android.gms.chimera.container.intentoperation.PersistentIntentOperationChimeraService-Executor] idle (2274) at void pkf.run()(:com.google.android.gms@242335041@24.23.35 (190800-646585959):73) waiters=1 in void pkf.run() for 581ms
+12-31 01:49:14.232  1642  1993 I NewModuleHelper: Received com.google.android.chimera.container.NEW_MODULE_FINALIZE(1/0): com.google.android.gms.chimera.PersistentIntentOperationService,1,true
+12-31 01:49:14.235  1859  1859 I BootCompletedBroadcastReceiver: Received intent: android.intent.action.BOOT_COMPLETED
+12-31 01:49:14.237  1642  3003 W Pay     : Mdl not supported. Not triggering periodic MSO refresh task. [CONTEXT service_id=198 ]
+12-31 01:49:14.237   583   622 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10136, packageName = null, attributionTag = null, token = android.os.Binder@2ce5a0f, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-31 01:49:14.239   583   622 D CompatChangeReporter: Compat change id reported: 135754954; UID 10136; state: ENABLED
+12-31 01:49:14.241   583   623 D CompatChangeReporter: Compat change id reported: 143937733; UID 10136; state: ENABLED
+12-31 01:49:14.241  1174  1174 W FeatureConnection: getRegistrationTech: ImsRegistration is null
+12-31 01:49:14.241  1174  1174 V SimultaneousCallingTracker: Received EVENT 101
+12-31 01:49:14.241  1174  1174 D SimultaneousCallingTracker: Ignoring updatePhoneMapAndSimultaneousCallSupportMap since device is not DSDA capable.
+12-31 01:49:14.242  1174  1174 I ImsExternalCallTracker: handleVideoCapabilitiesChanged : isVideoCapable = false
+12-31 01:49:14.242  1174  1174 D ImsExternalCallTracker: refreshCallPullState
+12-31 01:49:14.242  1174  1174 I Telephony: handleVideoCapabilitesChanged. Video capability - false
+12-31 01:49:14.244  1642  3003 I Pay     : Requested check of feature migrations. [CONTEXT service_id=198 ]
+12-31 01:49:14.248  1174  1174 I ImsExternalCallTracker: handleVideoCapabilitiesChanged : isVideoCapable = false
+12-31 01:49:14.248  1174  1174 D ImsExternalCallTracker: refreshCallPullState
+12-31 01:49:14.248  1174  1174 I Telephony: handleVideoCapabilitesChanged. Video capability - false
+12-31 01:49:14.250   382   382 D Zygote  : Forked child process 3163
+12-31 01:49:14.254  1306  1914 W GetConfigSnapshotOp: Succeeded but not registered: com.google.android.libraries.search.rendering.xuikit.device#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+12-31 01:49:14.255  1306  1913 I TapAndPay: Disabling TapAndPay HCE service [CONTEXT service_id=79 ]
+12-31 01:49:14.256  1174  1174 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-31 01:49:14.256  1174  1174 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-31 01:49:14.256  1174  1174 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-31 01:49:14.257  1174  1174 I Telephony: isRttCurrentlySupported -- regular acct, hasVoiceAvailability: false
+12-31 01:49:14.257  1174  1174 I Telephony:  isRttSupported: false
+12-31 01:49:14.257  1174  1174 I Telephony:  alwaysAllowWhileRoaming: false
+12-31 01:49:14.257  1174  1174 I Telephony:  isRoaming: false
+12-31 01:49:14.257  1174  1174 I Telephony:  isOnWfc: false
+12-31 01:49:14.267   583   611 D ColorDisplayService: Setting saturation level: 100
+12-31 01:49:14.267   583   623 I ActivityManager: Start proc 3163:com.google.android.configupdater/u0a136 for broadcast {com.google.android.configupdater/com.google.android.configupdater.MainReceiver}
+12-31 01:49:14.274  1642  3003 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-31 01:49:14.275   583  2278 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 01:49:14.275   583  2278 D PackageManager: Clear ephemeral installer activity
+12-31 01:49:14.279   583  2210 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 01:49:14.279   583  2210 D PackageManager: Clear ephemeral installer activity
+12-31 01:49:14.282   583  2278 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 01:49:14.282   583  2278 D PackageManager: Clear ephemeral installer activity
+12-31 01:49:14.285   583  2278 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 01:49:14.285   583  2278 D PackageManager: Clear ephemeral installer activity
+12-31 01:49:14.295  1642  2791 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-31 01:49:14.299   583   952 D ShortcutService: Saving package item com.google.android.as to /data/system_ce/0/shortcut_service/packages/com.google.android.as.xml
+12-31 01:49:14.299   583   621 D ShortcutService: Getting shortcuts for launcher= com.google.android.apps.nexuslauncheruser=0 pkg=com.google.android.as
+12-31 01:49:14.300  3163  3163 I d.configupdater: Using CollectorTypeCMC GC.
+12-31 01:49:14.300  3163  3163 W d.configupdater: Unexpected CPU variant for x86: x86_64.
+12-31 01:49:14.300  3163  3163 W d.configupdater: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-31 01:49:14.303  3163  3163 E d.configupdater: Not starting debugger since process cannot load the jdwp agent.
+12-31 01:49:14.305  1642  1648 I gle.android.gms: Background concurrent mark compact GC freed 11MB AllocSpace bytes, 64(2916KB) LOS objects, 49% free, 13MB/26MB, paused 698us,615us total 116.593ms
+12-31 01:49:14.306  1642  3003 W PeoplePU: getServiceInfo failed.
+12-31 01:49:14.306  1642  3003 W PeoplePU: android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.gms/com.google.android.gms.people.sync.focus.ContactsSyncAdapterService}
+12-31 01:49:14.306  1642  3003 W PeoplePU: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:633)
+12-31 01:49:14.306  1642  3003 W PeoplePU: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:616)
+12-31 01:49:14.306  1642  3003 W PeoplePU: 	at cywf.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):34)
+12-31 01:49:14.306  1642  3003 W PeoplePU: 	at cyoi.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):27)
+12-31 01:49:14.306  1642  3003 W PeoplePU: 	at com.google.android.gms.people.api.init.PeopleModuleInitIntentOperation.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):84)
+12-31 01:49:14.306  1642  3003 W PeoplePU: 	at ajjh.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):129)
+12-31 01:49:14.306  1642  3003 W PeoplePU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 01:49:14.306  1642  3003 W PeoplePU: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-31 01:49:14.306  1642  3003 W PeoplePU: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-31 01:49:14.306  1642  3003 W PeoplePU: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-31 01:49:14.306  1642  3003 W PeoplePU: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-31 01:49:14.306  1642  3003 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 01:49:14.306  1642  3003 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 01:49:14.306  1642  3003 W PeoplePU: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 01:49:14.310  1642  3003 W PeoplePU: getComponentEnabledSetting failed.
+12-31 01:49:14.310  1642  3003 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3246)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3226)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3209)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3151)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6361)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3191)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at cywf.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):4)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at cyoi.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):34)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at com.google.android.gms.people.api.init.PeopleModuleInitIntentOperation.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):84)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at ajjh.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):129)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 01:49:14.310  1642  3003 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at com.android.server.pm.ComputerEngine.getComponentEnabledSettingInternal(ComputerEngine.java:5265)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at com.android.server.pm.ComputerEngine.getComponentEnabledSetting(ComputerEngine.java:5247)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at com.android.server.pm.IPackageManagerBase.getComponentEnabledSetting(IPackageManagerBase.java:385)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:3160)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6545)
+12-31 01:49:14.310  1642  3003 W PeoplePU: 
+12-31 01:49:14.311  3163  3163 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-31 01:49:14.312  1642  3003 I FsaEntryPointSwitcher: setting component enabled=1 for com.google.android.gms.people.sync.focus.ContactsSyncAdapterService
+12-31 01:49:14.318   583   670 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 01:49:14.318   583   670 D PackageManager: Clear ephemeral installer activity
+12-31 01:49:14.319  1642  3003 I FsaEntryPointSwitcher: Setting component enabled succeeds.
+12-31 01:49:14.319  1642  3003 W PeoplePU: getComponentEnabledSetting failed.
+12-31 01:49:14.319  1642  3003 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-31 01:49:14.319  1642  3003 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3246)
+12-31 01:49:14.319  1642  3003 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3226)
+12-31 01:49:14.319  1642  3003 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3209)
+12-31 01:49:14.319  1642  3003 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3151)
+12-31 01:49:14.319  1642  3003 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6361)
+12-31 01:49:14.319  1642  3003 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3191)
+12-31 01:49:14.319  1642  3003 W PeoplePU: 	at cywf.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):4)
+12-31 01:49:14.319  1642  3003 W PeoplePU: 	at cyoi.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):208)
+12-31 01:49:14.319  1642  3003 W PeoplePU: 	at com.google.android.gms.people.api.init.PeopleModuleInitIntentOperation.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):84)
+12-31 01:49:14.319  1642  3003 W PeoplePU: 	at ajjh.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):129)
+12-31 01:49:14.319  1642  3003 W PeoplePU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 01:49:14.319  1642  3003 W PeoplePU: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-31 01:49:14.319  1642  3003 W PeoplePU: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-31 01:49:14.319  1642  3003 W PeoplePU: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-31 01:49:14.319  1642  3003 W PeoplePU: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-31 01:49:14.319  1642  3003 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 01:49:14.319  1642  3003 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 01:49:14.319  1642  3003 W PeoplePU: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 01:49:14.323  1642  3003 W PeoplePU: getComponentEnabledSetting failed.
+12-31 01:49:14.323  1642  3003 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+12-31 01:49:14.323  1642  3003 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3246)
+12-31 01:49:14.323  1642  3003 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3226)
+12-31 01:49:14.323  1642  3003 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3209)
+12-31 01:49:14.323  1642  3003 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3151)
+12-31 01:49:14.323  1642  3003 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6361)
+12-31 01:49:14.323  1642  3003 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3191)
+12-31 01:49:14.323  1642  3003 W PeoplePU: 	at cywf.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):4)
+12-31 01:49:14.323  1642  3003 W PeoplePU: 	at cxyx.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):11)
+12-31 01:49:14.323  1642  3003 W PeoplePU: 	at com.google.android.gms.people.api.init.PeopleModuleInitIntentOperation.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):93)
+12-31 01:49:14.323  1642  3003 W PeoplePU: 	at ajjh.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):129)
+12-31 01:49:14.323  1642  3003 W PeoplePU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+12-31 01:49:14.323  1642  3003 W PeoplePU: 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-31 01:49:14.323  1642  3003 W PeoplePU: 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-31 01:49:14.323  1642  3003 W PeoplePU: 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+12-31 01:49:14.323  1642  3003 W PeoplePU: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-31 01:49:14.323  1642  3003 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 01:49:14.323  1642  3003 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 01:49:14.323  1642  3003 W PeoplePU: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 01:49:14.336  1174  1181 W System  : A resource failed to call AbstractCursor.close. 
+12-31 01:49:14.336  1174  1181 W System  : A resource failed to call AbstractCursor.close. 
+12-31 01:49:14.336  1174  1181 W System  : A resource failed to call AbstractCursor.close. 
+12-31 01:49:14.337  1306  1893 I RegisterSyncOperation: Register sync called by com.google.android.googlequicksearchbox, syncing since something changed [CONTEXT service_id=51 ]
+12-31 01:49:14.337  1306  1893 I HeterodyneSyncer: Removed 0 invalid users [CONTEXT service_id=51 ]
+12-31 01:49:14.344  1174  1174 I Telephony: TelecomAccountRegistry$AccountEntry: registerPstnPhoneAccount: Registering account=[[ ] PhoneAccount: ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} Capabilities: CallProvider MultiUser PlaceEmerg SimSub  Audio Routes: BESW Schemes: tel voicemail  Extras: Bundle[{android.telecom.extra.SUPPORTS_VIDEO_CALLING_FALLBACK=true}] GroupId: *** SC Restrictions: [ ]] with Telecom. subId=1
+12-31 01:49:14.347   583   671 I Telecom : TelecomServiceImpl$1: registerPhoneAccount: account=[[ ] PhoneAccount: ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} Capabilities: CallProvider MultiUser PlaceEmerg SimSub  Audio Routes: BESW Schemes: tel voicemail  Extras: Bundle[{android.telecom.extra.SUPPORTS_VIDEO_CALLING_FALLBACK=true}] GroupId: *** SC Restrictions: [ ]]: TSI.rPA(cap)@AK8🔒
+12-31 01:49:14.348  1642  1650 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Drive/Drive.apk' with 1 weak references
+12-31 01:49:14.349  1642  1650 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Maps/Maps.apk' with 1 weak references
+12-31 01:49:14.350  1642  1650 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PrebuiltBugle/PrebuiltBugle.apk' with 1 weak references
+12-31 01:49:14.351  1642  1650 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Photos/Photos.apk' with 1 weak references
+12-31 01:49:14.352  1642  1650 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTubeMusicPrebuilt/YouTubeMusicPrebuilt.apk' with 1 weak references
+12-31 01:49:14.352  1642  1650 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/CalendarGooglePrebuilt/CalendarGooglePrebuilt.apk' with 1 weak references
+12-31 01:49:14.352  1642  1650 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleContacts/GoogleContacts.apk' with 1 weak references
+12-31 01:49:14.353  1642  1650 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltDeskClockGoogle/PrebuiltDeskClockGoogle.apk' with 1 weak references
+12-31 01:49:14.353  1642  1650 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleDialer/GoogleDialer.apk' with 1 weak references
+12-31 01:49:14.353  1642  1650 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGmail/PrebuiltGmail.apk' with 1 weak references
+12-31 01:49:14.355  1642  1650 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTube/YouTube.apk' with 1 weak references
+12-31 01:49:14.356  1642  1650 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/Stk/Stk.apk' with 1 weak references
+12-31 01:49:14.358   583   671 I Telecom : PhoneAccountRegistrar: Modify account: [ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0}]: TSI.rPA(cap)@AK8🔒
+12-31 01:49:14.359  1642  1650 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/SafetyHubPrebuilt/SafetyHubPrebuilt.apk' with 1 weak references
+12-31 01:49:14.360  1642  1650 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle.apk' with 1 weak references
+12-31 01:49:14.360  1642  1650 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/Velvet/Velvet.apk' with 1 weak references
+12-31 01:49:14.360  1642  1650 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~g_PR-OkyO7I20NYtw27-Lg==/app.smriti.flutter-4I91YJLCPuLcMAuOFGzwVw==/base.apk' with 1 weak references
+12-31 01:49:14.360   381  3174 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-31 01:49:14.361   381  3175 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 01:49:14.361   381  3175 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-31 01:49:14.361   381  3175 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-31 01:49:14.361   381  3175 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-31 01:49:14.362   381  3175 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-31 01:49:14.362  1642  1650 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SettingsGoogle/SettingsGoogle.apk' with 1 weak references
+12-31 01:49:14.362   381  3176 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-31 01:49:14.363   381  3177 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 01:49:14.363   381  3177 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-31 01:49:14.363   381  3177 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-31 01:49:14.363   381  3177 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-31 01:49:14.363   381  3177 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-31 01:49:14.363  1642  1650 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: Sync failed [CONTEXT service_id=51 ]
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: czue: 29504: Network error
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at czzb.N(:com.google.android.gms@242335041@24.23.35 (190800-646585959):296)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at czzb.q(:com.google.android.gms@242335041@24.23.35 (190800-646585959):109)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at czzb.B(:com.google.android.gms@242335041@24.23.35 (190800-646585959):10)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at czzb.r(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at czxj.i(:com.google.android.gms@242335041@24.23.35 (190800-646585959):187)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at czvx.h(:com.google.android.gms@242335041@24.23.35 (190800-646585959):18)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at czvx.f(:com.google.android.gms@242335041@24.23.35 (190800-646585959):11)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at boey.hj(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at bofh.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):97)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):97)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at anmg.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: Caused by: java.io.IOException: request causes GmsNetworkException without UrlResponseInfo at execution
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at czzh.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):424)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at czzb.N(:com.google.android.gms@242335041@24.23.35 (190800-646585959):17)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	... 15 more
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: Caused by: bpcw: Failed to process request
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at bpgb.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):19)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at bpgp.onFailed(:com.google.android.gms@242335041@24.23.35 (190800-646585959):13)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at m.mw.onFailed(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):3)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at m.lw.run(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):9)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):76)
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	... 4 more
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: Caused by: m.mg: Exception in CronetUrlRequest: net::ERR_NAME_NOT_RESOLVED, ErrorCode=1, InternalErrorCode=-105, Retryable=false
+12-31 01:49:14.368  1306  1893 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):4)
+12-31 01:49:14.370  1306  1893 E czvx    : Phenotype API error. Event: # fozr@a56708d9, EventCode: REGISTER_SYNC [CONTEXT service_id=51 ]
+12-31 01:49:14.370  1306  1893 E czvx    : czue: 29504: Network error
+12-31 01:49:14.370  1306  1893 E czvx    : 	at czzb.N(:com.google.android.gms@242335041@24.23.35 (190800-646585959):296)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at czzb.q(:com.google.android.gms@242335041@24.23.35 (190800-646585959):109)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at czzb.B(:com.google.android.gms@242335041@24.23.35 (190800-646585959):10)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at czzb.r(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at czxj.i(:com.google.android.gms@242335041@24.23.35 (190800-646585959):187)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at czvx.h(:com.google.android.gms@242335041@24.23.35 (190800-646585959):18)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at czvx.f(:com.google.android.gms@242335041@24.23.35 (190800-646585959):11)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at boey.hj(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at bofh.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):97)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):97)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at anmg.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at java.lang.Thread.run(Thread.java:1012)
+12-31 01:49:14.370  1306  1893 E czvx    : Caused by: java.io.IOException: request causes GmsNetworkException without UrlResponseInfo at execution
+12-31 01:49:14.370  1306  1893 E czvx    : 	at czzh.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):424)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at czzb.N(:com.google.android.gms@242335041@24.23.35 (190800-646585959):17)
+12-31 01:49:14.370  1306  1893 E czvx    : 	... 15 more
+12-31 01:49:14.370  1306  1893 E czvx    : Caused by: bpcw: Failed to process request
+12-31 01:49:14.370  1306  1893 E czvx    : 	at bpgb.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):19)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at bpgp.onFailed(:com.google.android.gms@242335041@24.23.35 (190800-646585959):13)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at m.mw.onFailed(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):3)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at m.lw.run(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):9)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-31 01:49:14.370  1306  1893 E czvx    : 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):76)
+12-31 01:49:14.370  1306  1893 E czvx    : 	... 4 more
+12-31 01:49:14.370  1306  1893 E czvx    : Caused by: m.mg: Exception in CronetUrlRequest: net::ERR_NAME_NOT_RESOLVED, ErrorCode=1, InternalErrorCode=-105, Retryable=false
+12-31 01:49:14.370  1306  1893 E czvx    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):4)
+12-31 01:49:14.371  1306  1893 W AsyncOperation: operation=RegisterSyncOperationCall, opStatusCode=29504 [CONTEXT service_id=51 ]
+12-31 01:49:14.371  1306  1893 W AsyncOperation: OperationException[Status{statusCode=Network error, resolution=null}]
+12-31 01:49:14.371  1306  1893 W AsyncOperation: 	at czvx.h(:com.google.android.gms@242335041@24.23.35 (190800-646585959):48)
+12-31 01:49:14.371  1306  1893 W AsyncOperation: 	at czvx.f(:com.google.android.gms@242335041@24.23.35 (190800-646585959):11)
+12-31 01:49:14.371  1306  1893 W AsyncOperation: 	at boey.hj(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1)
+12-31 01:49:14.371  1306  1893 W AsyncOperation: 	at bofh.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):97)
+12-31 01:49:14.371  1306  1893 W AsyncOperation: 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-31 01:49:14.371  1306  1893 W AsyncOperation: 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-31 01:49:14.371  1306  1893 W AsyncOperation: 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):97)
+12-31 01:49:14.371  1306  1893 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 01:49:14.371  1306  1893 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 01:49:14.371  1306  1893 W AsyncOperation: 	at anmg.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-31 01:49:14.371  1306  1893 W AsyncOperation: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 01:49:14.381  1630  2402 W A       : Calling registerSyncInternal api failed.
+12-31 01:49:14.384   583  1695 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_IGNORE_REQUESTED_ORIENTATION
+12-31 01:49:14.384   583  1695 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_IGNORING_ORIENTATION_REQUEST_WHEN_LOOP_DETECTED
+12-31 01:49:14.385   583   671 I Telecom : CallsManager: handlePhoneAccountChanged: phoneAccount=[[X] PhoneAccount: ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} Capabilities: CallProvider MultiUser PlaceEmerg SimSub  Audio Routes: BESW Schemes: tel voicemail  Extras: Bundle[{android.telecom.extra.SUPPORTS_VIDEO_CALLING_FALLBACK=true}] GroupId: *** SC Restrictions: [ ]]: TSI.rPA(cap)@AK8🔒
+12-31 01:49:14.387  2838  2838 I Choreographer: Skipped 183 frames!  The application may be doing too much work on its main thread.
+12-31 01:49:14.388  1630  2261 W SearchServiceCore: Abort, client detached.
+12-31 01:49:14.390  1642  3003 I PeopleGalProvider: Gal directories started.
+12-31 01:49:14.391  1642  3003 I PeopleGalProvider: Method 1 completed.
+12-31 01:49:14.391  1642  3003 I PeopleGalProvider: Method 1 finished successfully.
+12-31 01:49:14.393   583   671 I Telecom : PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null: TSI.rPA(cap)@AK8🔒
+12-31 01:49:14.394   583   671 I Telecom : PhoneAccountRegistrar: Notifying telephony of voice service override change for 1 SIMs, hasService = false: TSI.rPA(cap)@AK8🔒
+12-31 01:49:14.394  1174  1174 I PhoneInterfaceManager: setVoiceServiceStateOverride: subId=1, phone=Handler (com.android.internal.telephony.GsmCdmaPhone) {49d276f}, hasService=false, callingPackage=com.android.server.telecom
+12-31 01:49:14.394  1787  1818 W d.process.media: ApkAssets: Deleting an ApkAssets object '/data/resource-cache/com.android.systemui-neutral-04VO.frro' with 3 weak references
+12-31 01:49:14.395  1787  1818 W d.process.media: ApkAssets: Deleting an ApkAssets object '/data/resource-cache/com.android.systemui-accent-jmtt.frro' with 3 weak references
+12-31 01:49:14.395  1787  1818 W d.process.media: ApkAssets: Deleting an ApkAssets object '/data/resource-cache/com.android.systemui-dynamic-RkYw.frro' with 3 weak references
+12-31 01:49:14.401  3163  3163 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvendorsupport.so:libvndksupport.so:libvulkan.so
+12-31 01:49:14.401  3163  3163 D nativeloader: Configuring product-clns-7 for unbundled product apk /product/priv-app/ConfigUpdater/ConfigUpdater.apk. target_sdk_version=30, uses_libraries=, library_path=/product/priv-app/ConfigUpdater/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.configupdater:/product/lib64:/system/product/lib64
+12-31 01:49:14.404  3163  3163 D nativeloader: InitVndkspLibrariesProduct: VNDK is deprecated with product
+12-31 01:49:14.405  1642  3003 I GalProviderController: setting component enabled=1 for com.google.android.gms.people.service.galprovider.PeopleGalProvider
+12-31 01:49:14.406   583   621 D ShortcutService: Getting shortcuts for launcher= com.google.android.asuser=0 pkg=com.google.android.as
+12-31 01:49:14.408  1642  2791 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-31 01:49:14.409   583   895 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 01:49:14.409   583   895 D PackageManager: Clear ephemeral installer activity
+12-31 01:49:14.413   583   621 D ShortcutService: Getting shortcuts for launcher= com.android.systemuiuser=0 pkg=com.google.android.as
+12-31 01:49:14.418  3163  3163 V GraphicsEnvironment: Currently set values for:
+12-31 01:49:14.418  3163  3163 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-31 01:49:14.418  3163  3163 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-31 01:49:14.418  3163  3163 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+12-31 01:49:14.419  3163  3163 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-31 01:49:14.426  1630  2334 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-31 01:49:14.426   583  2278 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-31 01:49:14.427   583  2281 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-31 01:49:14.427   583  1695 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-31 01:49:14.428  1642  3003 I GalProviderController: Setting component enabled succeeds.
+12-31 01:49:14.430  2838  3180 D ProfileInstaller: Installing profile for app.smriti.flutter
+12-31 01:49:14.433  2299  2299 I CheckInBootCompletedReceiver: Received boot completed intent
+12-31 01:49:14.434  2299  3181 I DeviceLockControllerSchedulerImpl: Scheduling initial check-in work
+12-31 01:49:14.437   583   647 I AppsFilter: interaction: PackageSetting{e065a6e com.android.microdroid.empty_payload/10190} -> PackageSetting{6b37459 com.google.android.googlequicksearchbox/10144} BLOCKED
+12-31 01:49:14.437   583   647 I AppsFilter: interaction: PackageSetting{e065a6e com.android.microdroid.empty_payload/10190} -> PackageSetting{db1d81e com.android.camera2/10157} BLOCKED
+12-31 01:49:14.437   583   647 I AppsFilter: interaction: PackageSetting{e065a6e com.android.microdroid.empty_payload/10190} -> PackageSetting{9c658ff com.google.android.rkpdapp/10200} BLOCKED
+12-31 01:49:14.437   583   647 I AppsFilter: interaction: PackageSetting{e065a6e com.android.microdroid.empty_payload/10190} -> PackageSetting{ccbc6cc com.google.android.partnersetup/10132} BLOCKED
+12-31 01:49:14.437   583   647 I AppsFilter: interaction: PackageSetting{e065a6e com.android.microdroid.empty_payload/10190} -> PackageSetting{71dfd15 com.google.android.settings.intelligence/10140} BLOCKED
+12-31 01:49:14.448  1174  1174 W FeatureConnection: getRegistrationTech: ImsRegistration is null
+12-31 01:49:14.451   583   895 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 01:49:14.451   583   895 D PackageManager: Clear ephemeral installer activity
+12-31 01:49:14.460  2299  3181 D WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+12-31 01:49:14.460  2299  3181 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+12-31 01:49:14.462  1174  1174 D CompatChangeReporter: Compat change id reported: 330902016; UID 1001; state: ENABLED
+12-31 01:49:14.465  2299  3185 D WM-ForceStopRunnable: The default process name was not specified.
+12-31 01:49:14.465  2299  3185 D WM-ForceStopRunnable: Performing cleanup operations.
+12-31 01:49:14.467  1642  3003 I PeopleGalProvider: Gal directories started.
+12-31 01:49:14.468  1642  3003 I PeopleGalProvider: Method 1 completed.
+12-31 01:49:14.468  1642  3003 I PeopleGalProvider: Method 1 finished successfully.
+12-31 01:49:14.473  2299  3185 D CompatChangeReporter: Compat change id reported: 312399441; UID 10196; state: ENABLED
+12-31 01:49:14.478  3163  3163 E ConfigUpdater: ignoring update request
+12-31 01:49:14.479   583  1250 D ConnectivityService: registerNetworkAgent NetworkAgentInfo{network{101}  handle{437197393933}  ni{MOBILE[HSPA] CONNECTING extra: fast.t-mobile.com} created=2026-12-31T01:49:14.479Z Score(Policies :  ; KeepConnected : 0)   lp{{LinkAddresses: [ ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ ]}}  nc{[ Transports: CELLULAR Capabilities: MMS&SUPL&IA&XCAP&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=14Kbps LinkDnBandwidth>=14Kbps Specifier: <TelephonyNetworkSpecifier [mSubId = 1]> SubscriptionIds: {1} UnderlyingNetworks: Null]}  factorySerialNumber=4}
+12-31 01:49:14.483  1642  3003 I DeletedNullContactsCleanup: Scheduling the service.
+12-31 01:49:14.485  3163  3163 E ConfigUpdater: ignoring update request
+12-31 01:49:14.486  3163  3163 E ConfigUpdater: ignoring update request
+12-31 01:49:14.489  3163  3163 E ConfigUpdater: ignoring update request
+12-31 01:49:14.489  3163  3163 E ConfigUpdater: ignoring update request
+12-31 01:49:14.491  3163  3163 E ConfigUpdater: ignoring update request
+12-31 01:49:14.492   381   436 I netd    : getFwmarkForNetwork(101) -> {MarkMaskParcel{mark: 101, mask: 65535}} <0.00ms>
+12-31 01:49:14.493  3163  3163 E ConfigUpdater: ignoring update request
+12-31 01:49:14.494  3163  3163 E ConfigUpdater: ignoring update request
+12-31 01:49:14.497  3163  3163 E ConfigUpdater: ignoring update request
+12-31 01:49:14.501   583  2278 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 android.content.Context.sendBroadcastMultiplePermissions:2468 android.content.Context.sendBroadcastMultiplePermissions:2456 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3916 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2228 
+12-31 01:49:14.502  3163  3163 E ConfigUpdater: ignoring update request
+12-31 01:49:14.502   381  3189 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-31 01:49:14.502   381  3190 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 01:49:14.503  3163  3163 E ConfigUpdater: ignoring update request
+12-31 01:49:14.504   381  3190 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-31 01:49:14.504   381  3190 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-31 01:49:14.504   381  3190 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-31 01:49:14.504   381  3190 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-31 01:49:14.504  1306  3035 W gclk    : [{0}] Failed to resolve name. status={1}
+12-31 01:49:14.505  3163  3163 E ConfigUpdater: ignoring update request
+12-31 01:49:14.505  3163  3163 E ConfigUpdater: ignoring update request
+12-31 01:49:14.703     0     0 I init    : starting service 'idmap2d'...
+12-31 01:49:14.513  1642  3003 I BackupAndSyncValidation: Scheduling the service.
+12-31 01:49:14.517  1630  2404 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-31 01:49:14.708     0     0 I init    : ... started service 'idmap2d' has pid 3191
+12-31 01:49:14.709     0     0 I init    : Control message: Processed ctl.start for 'idmap2d' from pid: 583 (system_server)
+12-31 01:49:14.522   583   902 E WifiDataStall: onDataConnectionStateChanged unexpected State: 1
+12-31 01:49:14.523   583   902 E MboOceController: onDataConnectionStateChanged unexpected State: 1
+12-31 01:49:14.526   583   895 D FileUtils: Rounded bytes from 4110262272 to 8000000000
+12-31 01:49:14.528   583   909 D ConnectivityService: [101 CELLULAR] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTING
+12-31 01:49:14.532  3191  3191 I idmap2d : Starting
+12-31 01:49:14.546  1436  1436 I extservices: AdServices files cleanup receiver received BOOT_COMPLETED broadcast for user 0
+12-31 01:49:14.547  1436  1436 D extservices: AdServices files cleanup receiver data deletion success: true
+12-31 01:49:14.547  1436  1436 D extservices: Scheduling AdServicesAppsearchDeleteJobService ...
+12-31 01:49:14.548  1248  1282 W PackageManager: Failure retrieving resources for com.android.systemui: Drawable com.android.systemui:drawable/ic_bubbles_shortcut_widget with resource ID #0x7f080709
+12-31 01:49:14.549  1248  1282 W PackageManager: Failure retrieving resources for com.android.systemui: Drawable com.android.systemui:drawable/android15_patch_adaptive with resource ID #0x7f080609
+12-31 01:49:14.551  1436  1436 W JobInfo : Requested flex +15m0s0ms for job 27 is too small; raising to +8h24m0s0ms
+12-31 01:49:14.551  1436  1436 D CompatChangeReporter: Compat change id reported: 311402873; UID 10187; state: ENABLED
+12-31 01:49:14.551  1436  1436 D CompatChangeReporter: Compat change id reported: 323349338; UID 10187; state: ENABLED
+12-31 01:49:14.552   583   936 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-31 01:49:14.553   583   936 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-31 01:49:14.562   583   936 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-31 01:49:14.562   583   936 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-31 01:49:14.563   583   895 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 01:49:14.564   583   895 D PackageManager: Clear ephemeral installer activity
+12-31 01:49:14.587   583  2278 D CompatChangeReporter: Compat change id reported: 311402873; UID 10187; state: ENABLED
+12-31 01:49:14.590   583  2236 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-31 01:49:14.595   583  2278 D CompatChangeReporter: Compat change id reported: 323349338; UID 10187; state: ENABLED
+12-31 01:49:14.597  1100  3188 D NetworkMonitor/101: checkAndRenewResourceConfig: update captive portal https urls to [https://www.google.com/generate_204]
+12-31 01:49:14.597  1100  3188 D NetworkMonitor/101: checkAndRenewResourceConfig: update captive portal http urls to [http://connectivitycheck.gstatic.com/generate_204]
+12-31 01:49:14.597  1100  3188 D NetworkMonitor/101: checkAndRenewResourceConfig: update captive portal fallback urls to[http://www.google.com/gen_204, http://play.googleapis.com/generate_204]
+12-31 01:49:14.597  1100  3188 D NetworkMonitor: Starting on network 101 with capport HTTPS URL [https://www.google.com/generate_204] and HTTP URL [http://connectivitycheck.gstatic.com/generate_204]
+12-31 01:49:14.598   583  2278 D ConnectivityService: requestNetwork for uid/pid:1000/583 asUid: 10187 activeRequest: null callbackRequest: 87 [NetworkRequest [ REQUEST id=88, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10187 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false
+12-31 01:49:14.599   991  1027 I PermissionControllerServiceImpl: Updating user sensitive for uid 10144
+12-31 01:49:14.607  1436  1436 D extservices: Scheduled AdServicesAppsearchDeleteJobService with job id: 27
+12-31 01:49:14.610   583   895 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 01:49:14.611   583   895 D PackageManager: Clear ephemeral installer activity
+12-31 01:49:14.613   583   909 D ConnectivityService: NetReassign [88 : null → 100] [c 0] [a 1] [i 0]
+12-31 01:49:14.615   583   902 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=88, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10187 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-31 01:49:14.615   583   902 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=88, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10187 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-31 01:49:14.615   583   902 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=88, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10187 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-31 01:49:14.615   583   902 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=88, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10187 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-31 01:49:14.619  1306  1914 W GetConfigSnapshotOp: Succeeded but not registered: com.google.android.libraries.consentverifier#com.google.android.gms [CONTEXT service_id=51 ]
