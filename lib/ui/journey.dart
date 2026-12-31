@@ -81,7 +81,7 @@ class _DrillRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.c, g = _Gold(c);
     return Padding(padding: const EdgeInsets.symmetric(vertical: 7), child: Row(children: [
-      Opacity(opacity: r.done ? 1 : .5, child: Thumb(r.theme, w: 34, h: 34, radius: 17)), gapW(12),
+      Opacity(opacity: r.done ? 1 : .5, child: DrillThumb(r.theme, w: 34, h: 34, radius: 17)), gapW(12),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [T(r.name, ts(15, 22, w6), r.done ? c.ink : c.inkMuted, max: 1), T('${fmtTime(r.minute)} · ${r.minutes} min', Ty.label, c.inkMuted)])),
       if (r.done && !today) Icon(Icons.check_rounded, size: 20, color: g.green) else T(r.done ? 'Done' : today && !past ? fmtTime(r.minute) : 'Not done', Ty.labelBold, r.done ? g.green : c.inkMuted)]));
   }
@@ -95,7 +95,8 @@ class JourneyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => NowBuilder(builder: (context, now) {
         final c = context.c, g = _Gold(c), store = context.store, st = store.s, today = dayOf(now), start = store.start, all = store.allDaysWithToday, td = all[today]!;
-        final (streak, _) = streaks(all, start, today), point = Content.forDay(today);
+        final (streak, _) = streaks(all, start, today);
+        final point = Content.forDay(today);
         void open(DateTime d) { Native.tick(); openPage(context, DayScreen(d)); }
         final week = [for (var i = 6; i >= 0; i--) plusDays(today, -i)], sums = [for (final d in week) d.isBefore(start) ? null : store.day(d)], top = sums.fold(10, (n, d) => math.max(n, d?.minutes ?? 0));
         return ColoredBox(color: c.canvas, child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 24), child: SafeArea(bottom: false, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 12, children: [
@@ -134,7 +135,8 @@ class TotalScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c, g = _Gold(c), store = context.store, st = store.s, today = Clock.today(), start = store.start, all = store.allDaysWithToday, n = dayNumber(start, today), sec = totalSeconds(st);
-    final (cur, best) = streaks(all, start, today), full = all.values.where((d) => d.complete && !d.date.isBefore(start)).length, weeks = weeklyMinutes(all, start, today), top = weeks.fold(10, (a, w) => math.max(a, w.$2));
+    final (cur, best) = streaks(all, start, today);
+    final full = all.values.where((d) => d.complete && !d.date.isBefore(start)).length, weeks = weeklyMinutes(all, start, today), top = weeks.fold(10, (a, w) => math.max(a, w.$2));
     Widget tile(IconData i, String v, String l) => Expanded(child: SCard(radius: 18, pad: const EdgeInsets.symmetric(horizontal: 14, vertical: 10), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Row(children: [Icon(i, size: 17, color: g.gold), gapW(6), Expanded(child: T(l, ts(12, 18, w5), c.inkMuted, max: 1))]), T(v, ts(22, 28, w6), c.ink, max: 1)])));
     var month = 0;
     return Page1(pad: _pad, bar: const TopBar('Purusharth Journey', sub: 'Purusharth done till date'), children: [
@@ -194,7 +196,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
       final s = store.day(d);
       if (s != null) days[d] = s;
     }
-    final (_, best) = streaks(days, from, to), full = days.values.where((d) => d.complete).length, sec = days.values.fold(0, (n, d) => n + d.seconds);
+    final (_, best) = streaks(days, from, to);
+    final full = days.values.where((d) => d.complete).length, sec = days.values.fold(0, (n, d) => n + d.seconds);
     Widget key(String t, {Color? fill, Color? line}) => Row(mainAxisSize: MainAxisSize.min, children: [Container(width: 10, height: 10, decoration: BoxDecoration(shape: BoxShape.circle, color: fill, border: line == null ? null : Border.all(width: 1.5, color: line))), gapW(5), T(t, ts(11.5, 16, w5), c.inkMuted)]);
     return Page1(pad: _pad, bar: const TopBar('History', sub: 'Tap a day to open its purusharth'), children: [
       SCard(radius: 22, pad: const EdgeInsets.symmetric(horizontal: 10, vertical: 12), child: Column(children: [

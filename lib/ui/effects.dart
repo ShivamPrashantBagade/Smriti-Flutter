@@ -9,7 +9,8 @@ class _Piece {
     double f() => r.nextDouble();
     px = .02 + f() * .96;
     py = .02 + f() * .40;
-    (ox, oy) = px < .34 ? (0, .40) : px > .66 ? (1, .40) : (.5, .46);
+    ox = px < .34 ? 0 : px > .66 ? 1 : .5;
+    oy = ox == .5 ? .46 : .40;
     delay = (i % 3) * .28 + f() * .12;
     rise = .9 + f() * .5;
     fall = 3.6 + f() * 1.6;

@@ -21,8 +21,8 @@ const durationPresets = [1, 3, 5, 7, 10, 15];
 const maxCustomMin = 180;
 
 /// A frame of the drill's scene, cropped to the given box.
-class Thumb extends StatelessWidget {
-  const Thumb(this.theme, {super.key, this.w, this.h, this.radius = 0});
+class DrillThumb extends StatelessWidget {
+  const DrillThumb(this.theme, {super.key, this.w, this.h, this.radius = 0});
   final String theme;
   final double? w, h;
   final double radius;
@@ -115,7 +115,8 @@ class _DrillsScreenState extends State<DrillsScreen> {
   static const _filterNames = ['All', 'Under 2 min', '3–5 min'];
 
   List<Widget> _discover(BuildContext context, AppState st, String q) {
-    final c = context.c, (lo, hi) = _filters[_length];
+    final c = context.c;
+    final (lo, hi) = _filters[_length];
     bool keep(CatalogueDrill d) => (_length == 0 || (_length == 1 ? d.minutes < 2 : d.minutes >= lo && d.minutes <= hi)) &&
         (q.isEmpty || d.name.toLowerCase().contains(q) || tr(d.name).toLowerCase().contains(q) || d.hindi.contains(q));
     final shelves = [for (final x in Content.collections) (x, [for (final d in x.drills) if (keep(d)) d])].where((x) => x.$2.isNotEmpty).toList();
@@ -138,7 +139,7 @@ class _MyRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.c, chip = tr(scheduleChip(d, today)), time = tr(fmtTime(d.minute)), i = chip.indexOf(time);
     return InkWell(onTap: () { Native.tick(); openPage(context, DrillDetailScreen(d.id)); }, child: Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: Row(children: [
-      Opacity(opacity: d.enabled ? 1 : .5, child: Thumb(d.theme, w: 84, h: 84, radius: 16)), gapW(14),
+      Opacity(opacity: d.enabled ? 1 : .5, child: DrillThumb(d.theme, w: 84, h: 84, radius: 16)), gapW(14),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         T(d.name, ts(17, 23, w6), c.ink, max: 2), gapH(2),
         if (!d.scheduled) T('${d.duration} min', Ty.label, c.inkMuted)
@@ -163,7 +164,7 @@ class _CollectionCard extends StatelessWidget {
     Widget chip(String t) => Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4), decoration: BoxDecoration(color: c.surfaceSunk, borderRadius: BorderRadius.circular(20)), child: T(t, ts(12, 17, w5), c.inkMuted));
     return SCard(radius: 22, pad: EdgeInsets.zero, onTap: () { Native.tick(); openPage(context, CollectionScreen(x)); }, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       SizedBox(height: 150, child: Stack(fit: StackFit.expand, children: [
-        if (x.id == 'bapdada') const CustomPaint(painter: _Glow()) else Thumb(x.drills.first.scene),
+        if (x.id == 'bapdada') const CustomPaint(painter: _Glow()) else DrillThumb(x.drills.first.scene),
         Positioned(top: 12, left: 12, child: x.isNew ? const GoldTag('NEW') : const SizedBox()),
         Positioned(right: 10, bottom: 10, child: GlassPill(Icons.auto_awesome_motion_outlined, '${x.drills.length} drills')),
       ])),
@@ -209,7 +210,7 @@ class DrillStar extends StatelessWidget {
   final CatalogueDrill d;
   final double size;
   @override
-  Widget build(BuildContext context) => _looks[d.look] == null ? Thumb(d.scene, w: size, h: size, radius: 14)
+  Widget build(BuildContext context) => _looks[d.look] == null ? DrillThumb(d.scene, w: size, h: size, radius: 14)
       : ClipRRect(borderRadius: BorderRadius.circular(14), child: CustomPaint(size: Size.square(size), painter: _Glow(colors: _looks[d.look]!, rings: 2)));
 }
 
@@ -232,7 +233,7 @@ class _CollectionScreenState extends State<CollectionScreen> {
     Widget tile(String t) => Expanded(child: Container(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12), decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: c.hairline)), child: T(t, ts(16, 22, w6), c.ink, align: TextAlign.center)));
     return Bars(lightIcons: true, child: SingleChildScrollView(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       SizedBox(height: 300, child: Stack(fit: StackFit.expand, children: [
-        if (x.id == 'bapdada') const CustomPaint(painter: _Glow(y: .46)) else Thumb(x.drills.first.scene),
+        if (x.id == 'bapdada') const CustomPaint(painter: _Glow(y: .46)) else DrillThumb(x.drills.first.scene),
         Align(alignment: Alignment.topLeft, child: SafeArea(child: Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 0), child: _GlassCircle(Icons.arrow_back, 'Back', () => Navigator.pop(context))))),
         Positioned(right: 16, bottom: 40, child: GlassPill(Icons.schedule, '${x.minutes} min')),
       ])),
@@ -403,7 +404,7 @@ class _ScheduleSheetState extends State<_ScheduleSheet> {
     final c = context.c, d = widget.d, store = context.readStore, adding = widget.adding;
     Widget label(String t) => Padding(padding: const EdgeInsets.only(top: 20, bottom: 8), child: Eyebrow(t, style: ts(11, 14, w6, 1.3), color: c.inkSubtle));
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Row(children: [Thumb(d.theme, w: 76, h: 46, radius: 10), gapW(14), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [T('Schedule drill', ts(24, 30, w6), c.ink), T('${d.name} · ${d.duration} min', Ty.label, c.inkMuted, max: 1)])),
+      Row(children: [DrillThumb(d.theme, w: 76, h: 46, radius: 10), gapW(14), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [T('Schedule drill', ts(24, 30, w6), c.ink), T('${d.name} · ${d.duration} min', Ty.label, c.inkMuted, max: 1)])),
         IconButton(onPressed: () => Navigator.pop(context), tooltip: tr('Close'), icon: Icon(Icons.close, color: c.ink))]),
       if (adding != null) Padding(padding: const EdgeInsets.only(top: 12), child: T('When should it come to you? You can change this any time.', Ty.body, c.inkMuted)),
       gapH(16), PickerField(fmtTime(_minute), () async { final m = await pickTime(context, _minute); if (m != null) setState(() => _minute = m); }, icon: Icons.schedule), gapH(12),
@@ -456,7 +457,7 @@ class MyScheduleScreen extends StatelessWidget {
     return Dismissible(key: ValueKey(d.id), background: bin(Alignment.centerLeft), secondaryBackground: bin(Alignment.centerRight),
         onDismissed: (_) { store.unschedule(d.id); toast(context, tr('${d.name} removed from your schedule')); },
         child: InkWell(onTap: () => showScheduleSheet(context, d), child: Padding(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12), child: Row(children: [
-          Expanded(child: Opacity(opacity: d.enabled ? 1 : .5, child: Row(children: [Thumb(d.theme, w: 64, h: 44, radius: 10), gapW(14), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(child: Opacity(opacity: d.enabled ? 1 : .5, child: Row(children: [DrillThumb(d.theme, w: 64, h: 44, radius: 10), gapW(14), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text.rich(TextSpan(text: t[0], children: [TextSpan(text: '  ${t[1]}', style: ts(13, 18, w5))]), style: ts(24, 30, w6).copyWith(color: c.ink)), T('${d.name} · ${repeatText(d, Clock.today())}', Ty.label, c.inkMuted, max: 1)]))]))),
           gapW(8), SSwitch(d.enabled, (on) => store.setEnabled(d.id, on))]))));
   }
@@ -471,7 +472,7 @@ class _PickDrill extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       T('Schedule a drill', ts(24, 30, w6), c.ink), T('Choose from My drills', Ty.label, c.inkMuted), gapH(10),
       for (final d in l) InkWell(borderRadius: BorderRadius.circular(14), onTap: () { Navigator.pop(context); showScheduleSheet(page, d); }, child: Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Row(children: [
-        Thumb(d.theme, w: 64, h: 40, radius: 9), gapW(12), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [T(d.name, ts(15, 22, w6), c.ink, max: 1), T('${d.duration} min · ${d.scheduled ? scheduleChip(d, Clock.today()) : 'not scheduled'}', Ty.label, c.inkMuted)]))]))),
+        DrillThumb(d.theme, w: 64, h: 40, radius: 9), gapW(12), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [T(d.name, ts(15, 22, w6), c.ink, max: 1), T('${d.duration} min · ${d.scheduled ? scheduleChip(d, Clock.today()) : 'not scheduled'}', Ty.label, c.inkMuted)]))]))),
       gapH(8), const RowLine(),
       InkWell(onTap: () { Navigator.pop(context); openPage(page, const EditDrillScreen(null)); }, child: Padding(padding: const EdgeInsets.symmetric(vertical: 14), child: Row(children: [Icon(Icons.add_circle_outline, color: c.primary), gapW(12), T('Create a custom drill', ts(15, 22, w6), c.primary)]))),
     ]);
@@ -510,7 +511,7 @@ class _EditDrillScreenState extends State<EditDrillScreen> with WidgetsBindingOb
   late final Drill? _old = widget.id == null ? null : _store.s.drill(widget.id);
   late final _name = TextEditingController(text: _old?.name ?? '');
   late int _minute = _old?.minute ?? (Clock.now().hour + 1) % 24 * 60, _duration = _old?.duration ?? _store.s.prefs.defaultDuration, _days = _old?.days ?? allDays;
-  late String _scene = sceneOf(_old?.theme ?? scenes.first.key).key, _music = _old == null ? musicTracks[1].key : musicOf(_old!.music).key;
+  late String _scene = sceneOf(_old?.theme ?? scenes.first.key).key, _music = _old == null ? musicTracks[1].key : musicOf(_old.music).key;
   bool _touched = false;
   String? _playing;
   late final void Function() _off = Native.on('audioEnded', (k) { if (k == 'preview' && mounted) setState(() => _playing = null); });
@@ -539,7 +540,7 @@ class _EditDrillScreenState extends State<EditDrillScreen> with WidgetsBindingOb
   }
 
   void _save() {
-    final cat = _scene == 'sakash' ? Category.SAKAASH : _old != null && _old!.category != Category.SAKAASH ? _old!.category : Category.MEDITATION, name = _name.text.trim();
+    final cat = _scene == 'sakash' ? Category.SAKAASH : _old != null && _old.category != Category.SAKAASH ? _old.category : Category.MEDITATION, name = _name.text.trim();
     // Editing keeps the schedule and everything else the drill already had.
     _store.saveDrill(_old?.copyWith(name: name, duration: _duration, category: cat, theme: _scene, music: _music) ??
         Drill(id: newId(), name: name, minute: _minute, duration: _duration, category: cat, theme: _scene, music: _music, days: _days == 0 ? allDays : _days));
@@ -562,7 +563,7 @@ class _EditDrillScreenState extends State<EditDrillScreen> with WidgetsBindingOb
 
   void _delete() => dialog(context, title: 'Delete this drill?', body: (x) => T('The remembrance it already gave stays in your journey.', Ty.body, x.c.inkMuted), actions: (x) => [
         SButton('Keep it', () => Navigator.pop(x), kind: Btn.outlined, compact: true),
-        textButton(x, 'Delete drill', () { _store.deleteDrill(_old!.id); Navigator.pop(x); Navigator.of(context).popUntil((r) => r.isFirst); }, color: x.c.error)]);
+        textButton(x, 'Delete drill', () { _store.deleteDrill(_old.id); Navigator.pop(x); Navigator.of(context).popUntil((r) => r.isFirst); }, color: x.c.error)]);
 
   @override
   Widget build(BuildContext context) {
@@ -587,7 +588,7 @@ class _EditDrillScreenState extends State<EditDrillScreen> with WidgetsBindingOb
           SelectChip(durationPresets.contains(_duration) ? '+ Custom' : 'Custom · $_duration min', !durationPresets.contains(_duration), _custom)]), gapH(6),
         T('Marked complete at 80% · $_completeAt', Ty.label, c.inkSubtle),
         if (_old == null) ...[label('Repeat'), DayCircles(_days, (i) => setState(() => _days ^= 1 << i), size: 42), gapH(6), T(daysSummary(_days), Ty.label, c.inkMuted)]
-        else ...[gapH(18), T(_old!.scheduled ? 'Its time and days are set from Schedule on the drill.' : 'Not scheduled yet. Tap Schedule on the drill to pick a time.', Ty.label, c.inkMuted)],
+        else ...[gapH(18), T(_old.scheduled ? 'Its time and days are set from Schedule on the drill.' : 'Not scheduled yet. Tap Schedule on the drill to pick a time.', Ty.label, c.inkMuted)],
         gapH(24),
       ])),
     ]);
