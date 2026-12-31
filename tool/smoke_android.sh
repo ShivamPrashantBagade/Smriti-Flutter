@@ -6,12 +6,14 @@ adb() { timeout 60 "$ADB" "$@"; }
 P=app.smriti.flutter; D=/data/data/$P/files; mkdir -p smoke
 shot() { adb exec-out screencap -p > "smoke/android-$1.png"; }
 adb root; adb wait-for-device; sleep 3; adb shell getprop ro.build.version.sdk
+[ -n "$2" ] && adb shell "echo 'webview $2' > /data/local/tmp/webview-command-line && chmod 644 /data/local/tmp/webview-command-line"
 adb install -r "$1" || exit 1
 adb shell pm grant $P android.permission.POST_NOTIFICATIONS
 adb shell appops set $P SYSTEM_ALERT_WINDOW allow
 adb shell appops set $P SCHEDULE_EXACT_ALARM allow
 "$ADB" logcat -c
 "$ADB" logcat > /tmp/logcat.txt &
+(while sleep 5; do echo "$(date +%T) $(pgrep -c qemu-system) $(free -m | awk '/Mem/{print $7}')"; done > smoke/android-host.txt) &
 start() { adb shell am start -n $P/app.smriti.ui.MainActivity; }
 seed() {
   adb shell am force-stop $P; python3 tool/smoke_state.py /tmp/s.json "$1"
@@ -33,7 +35,7 @@ adb shell dumpsys notification --noredact | grep -iE "pkg=$P|android.title" | he
 adb shell input keyevent BACK; sleep 3
 grep -E "FATAL|AndroidRuntime|E/flutter|flutter *:|SMRITI|smriti.*(Exception|Error)" /tmp/logcat.txt | tail -80 > smoke/android-log.txt
 tail -400 /tmp/logcat.txt > smoke/android-tail.txt
-kill %1
+kill %1 %2
 cat smoke/android-log.txt
 grep -q "FATAL EXCEPTION" smoke/android-log.txt && exit 1
 

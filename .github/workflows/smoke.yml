@@ -16,6 +16,13 @@ env:
 jobs:
   android:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: a, api: 35, gpu: swiftshader_indirect, flags: '--disable-gpu --disable-gpu-compositing' }
+          - { name: b, api: 36, gpu: swiftshader_indirect, flags: '' }
+          - { name: c, api: 35, gpu: guest, flags: '' }
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +38,7 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         timeout-minutes: 25
         with:
-          api-level: 35
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_7
@@ -39,10 +46,10 @@ jobs:
           disable-animations: false
           cores: 4
           # The software Vulkan driver takes the whole emulator down when a drill's web picture is drawn; OpenGL is steady.
-          emulator-options: -no-window -gpu swiftshader_indirect -feature -Vulkan -no-snapshot -noaudio -no-boot-anim
-          script: tool/smoke_android.sh build/app/outputs/flutter-apk/app-release.apk
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -feature -Vulkan -no-snapshot -noaudio -no-boot-anim
+          script: tool/smoke_android.sh build/app/outputs/flutter-apk/app-release.apk "${{ matrix.flags }}"
       - if: always()
-        run: tool/publish_smoke.sh android "${{ github.token }}"
+        run: tool/publish_smoke.sh android-${{ matrix.name }} "${{ github.token }}"
 
   ios:
     runs-on: macos-15
