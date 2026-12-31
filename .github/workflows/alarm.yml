@@ -1,0 +1,45 @@
+name: Alarm test (Android)
+
+# The drill alarm on a locked phone, again and again. "apk" is a release tag to test instead of the current code.
+on:
+  workflow_dispatch:
+    inputs:
+      api: { type: string, default: '35' }
+      apk: { type: string, default: '' }
+
+permissions:
+  contents: write
+
+jobs:
+  alarm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - if: inputs.apk != ''
+        env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.apk }}' }
+        run: mkdir -p apk && gh release download "$TAG" -p '*.apk' -O apk/app.apk
+      - if: inputs.apk == ''
+        uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      - if: inputs.apk == ''
+        uses: subosito/flutter-action@v2
+        with: { flutter-version: 3.47.9, channel: stable, cache: true }
+      - if: inputs.apk == ''
+        run: flutter build apk --release && mkdir -p apk && cp build/app/outputs/flutter-apk/app-release.apk apk/app.apk
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ inputs.api }}
+          target: ${{ inputs.api == '26' && 'google_apis' || 'default' }}
+          arch: x86_64
+          profile: pixel_7
+          ram-size: 4096M
+          disable-animations: false
+          cores: 4
+          emulator-options: -no-window -gpu swiftshader_indirect -feature -Vulkan -no-snapshot -noaudio -no-boot-anim
+          script: tool/alarm_android.sh apk/app.apk
+      - if: always()
+        run: tool/publish_smoke.sh "alarm${{ inputs.apk != '' && '-old' || '' }}" "${{ github.token }}"
