@@ -9,6 +9,7 @@ adb root; adb wait-for-device; sleep 3; adb shell getprop ro.build.version.sdk
 adb install -r "$1" || exit 1
 adb shell pm grant $P android.permission.POST_NOTIFICATIONS
 adb shell appops set $P SYSTEM_ALERT_WINDOW allow
+adb shell settings put global hide_error_dialogs 1
 adb shell appops set $P SCHEDULE_EXACT_ALARM allow
 "$ADB" logcat -c
 "$ADB" logcat > /tmp/logcat.txt &

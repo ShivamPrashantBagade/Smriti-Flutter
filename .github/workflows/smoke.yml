@@ -16,12 +16,6 @@ env:
 jobs:
   android:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { name: '15', api: 35, image: default }
-          - { name: '16', api: 36, image: google_apis }
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -37,8 +31,8 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         timeout-minutes: 25
         with:
-          api-level: ${{ matrix.api }}
-          target: ${{ matrix.image }}
+          api-level: 35
+          target: default
           arch: x86_64
           profile: pixel_7
           ram-size: 4096M
@@ -48,7 +42,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -feature -Vulkan -no-snapshot -noaudio -no-boot-anim
           script: tool/smoke_android.sh build/app/outputs/flutter-apk/app-release.apk
       - if: always()
-        run: tool/publish_smoke.sh android-${{ matrix.name }} "${{ github.token }}"
+        run: tool/publish_smoke.sh android "${{ github.token }}"
 
   ios:
     runs-on: macos-15

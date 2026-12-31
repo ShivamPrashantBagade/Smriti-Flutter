@@ -30,6 +30,15 @@ class _LiveSceneState extends State<LiveScene> {
   final _since = Stopwatch()..start();
   Timer? _wait;
 
+  AssetImage get _still => AssetImage(stillAt(widget.scene, (widget.timeMs?.call() ?? 0) ~/ 1000));
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Read now, before the live picture keeps the phone busy.
+    if (!widget.showPoster && !LiveScene.posterOnly) precacheImage(_still, context);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -77,7 +86,7 @@ class _LiveSceneState extends State<LiveScene> {
         IgnorePointer(child: AnimatedOpacity(opacity: _ready ? 0 : 1, duration: Duration(milliseconds: widget.showPoster || _late ? 500 : 250), onEnd: () => setState(() => _gone = _ready),
             child: widget.showPoster ? Image.asset(s.poster, fit: BoxFit.cover)
                 : ColoredBox(color: Colors.black, child: AnimatedOpacity(opacity: _late ? 1 : 0, duration: const Duration(milliseconds: 700),
-                    child: Image.asset(stillAt(s, (widget.timeMs?.call() ?? 0) ~/ 1000), fit: BoxFit.cover))))),
+                    child: Image(image: _still, fit: BoxFit.cover, gaplessPlayback: true))))),
     ]));
   }
 }
