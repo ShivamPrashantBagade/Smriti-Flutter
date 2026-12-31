@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.PowerManager
 import android.provider.Settings
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -43,8 +44,14 @@ class DrillActivity : FlutterActivity() {
         if (Build.VERSION.SDK_INT >= 27) {
             setShowWhenLocked(true)
             setTurnScreenOn(true)
-        } else @Suppress("DEPRECATION") window.addFlags(
-            WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
+        } else @Suppress("DEPRECATION") {
+            window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
+            // Android 8.0 leaves the screen dark with the window flag alone, so it is woken by hand.
+            runCatching {
+                getSystemService(PowerManager::class.java).newWakeLock(
+                    PowerManager.SCREEN_BRIGHT_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP, "smriti:drill").acquire(5_000L)
+            }
+        }
         ScenePool.newDrill()
         Bells.stopRinging(this)  // a drill always has the moment to itself
         preloadScene()
