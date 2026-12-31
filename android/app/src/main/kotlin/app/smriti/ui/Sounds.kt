@@ -116,8 +116,10 @@ class Sounds(private val ctx: Context, private val onEnded: (kind: String) -> Un
         runCatching {
             when (kind) {
                 "tick" -> view?.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_PRESS)
-                "click" -> v?.vibrate(VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK))
-                "heavy" -> v?.vibrate(VibrationEffect.createPredefined(VibrationEffect.EFFECT_HEAVY_CLICK))
+                "click" -> v?.vibrate(if (Build.VERSION.SDK_INT >= 29) VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK)
+                    else VibrationEffect.createOneShot(20L, VibrationEffect.DEFAULT_AMPLITUDE))
+                "heavy" -> v?.vibrate(if (Build.VERSION.SDK_INT >= 29) VibrationEffect.createPredefined(VibrationEffect.EFFECT_HEAVY_CLICK)
+                    else VibrationEffect.createOneShot(40L, VibrationEffect.DEFAULT_AMPLITUDE))
                 "taps" -> v?.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 40, 120, 40), -1))
                 "pulse", "pulseLong" -> v?.vibrate(VibrationEffect.createOneShot(if (kind == "pulse") 180L else 400L,
                     if (v.hasAmplitudeControl()) 90 else VibrationEffect.DEFAULT_AMPLITUDE))
