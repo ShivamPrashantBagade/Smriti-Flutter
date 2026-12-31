@@ -1,0 +1,80 @@
+12-31 02:01:37.551  2618  2618 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 02:01:37.985  2679  2679 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 02:01:37.988  2679  2679 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 02:01:37.988  2679  2679 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-31 02:01:37.989  2679  2679 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 02:01:38.437  2679  2679 W .smriti.flutter: type=1400 audit(0.0:27): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=14319 scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 02:01:39.113  2679  2699 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:01:40.093  2679  2748 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:01:42.569  2679  2679 I flutter : scene supremesoul: ready after 1165 ms
+12-31 02:01:48.613  2679  2685 W .smriti.flutter: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/webview/webview.apk' with 2 weak references
+12-31 02:01:55.386  2714  2714 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 02:01:55.906  2826  2826 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 02:01:55.907  2826  2826 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 02:01:55.907  2826  2826 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-31 02:01:55.909  2826  2826 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 02:01:56.381  2826  2826 W .smriti.flutter: type=1400 audit(0.0:28): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=14319 scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 02:01:56.924  2826  2846 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:01:57.926  2826  2895 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:02:02.103  2826  2826 I flutter : scene paramdham: ready after 2773 ms
+12-31 02:02:06.121  2826  2831 I .smriti.flutter: NativeAlloc concurrent mark compact GC freed 4512KB AllocSpace bytes, 37(936KB) LOS objects, 49% free, 4825KB/9651KB, paused 101us,1.330ms total 101.238ms
+12-31 02:02:06.227  2826  2833 W .smriti.flutter: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/webview/webview.apk' with 2 weak references
+12-31 02:02:13.936  2965  2965 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 02:02:13.941  2965  2965 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 02:02:13.941  2965  2965 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-31 02:02:13.943  2965  2965 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 02:02:14.233  2965  2965 W .smriti.flutter: type=1400 audit(0.0:29): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=14319 scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 02:02:14.763  2965  2986 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:02:15.841  2965  3034 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:02:19.323  2965  2965 I flutter : scene panch: ready after 2143 ms
+12-31 02:02:24.038  2965  2971 W .smriti.flutter: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/webview/webview.apk' with 2 weak references
+12-31 02:02:31.478  2999  2999 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 02:02:32.168  3110  3110 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 02:02:32.169  3110  3110 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 02:02:32.169  3110  3110 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-31 02:02:32.181  3110  3110 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 02:02:32.985  3110  3110 W .smriti.flutter: type=1400 audit(0.0:30): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=14319 scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 02:02:33.238  3110  3130 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:02:34.521  3110  3177 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:02:38.035  3110  3110 I flutter : scene panch2: ready after 2169 ms
+12-31 02:02:42.445  3110  3116 W .smriti.flutter: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/webview/webview.apk' with 2 weak references
+12-31 02:02:50.365  3248  3248 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 02:02:50.366  3248  3248 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 02:02:50.366  3248  3248 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-31 02:02:50.369  3248  3248 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 02:02:50.569  3248  3248 W .smriti.flutter: type=1400 audit(0.0:31): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=14319 scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 02:02:51.157  3248  3267 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:02:52.156  3248  3312 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:02:54.792  3248  3248 I flutter : scene 3swaroop: ready after 1217 ms
+12-31 02:03:00.533  3248  3254 W .smriti.flutter: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/webview/webview.apk' with 2 weak references
+12-31 02:03:08.030  3280  3280 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 02:03:08.764  3388  3388 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 02:03:08.766  3388  3388 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 02:03:08.766  3388  3388 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-31 02:03:08.768  3388  3388 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 02:03:09.061  3388  3388 W .smriti.flutter: type=1400 audit(0.0:32): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=14319 scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 02:03:09.560  3388  3407 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:03:10.583  3388  3453 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:03:14.183  3388  3388 I flutter : scene sakash: ready after 2203 ms
+12-31 02:03:19.506  3388  3394 W .smriti.flutter: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/webview/webview.apk' with 2 weak references
+12-31 02:03:27.204  3529  3529 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 02:03:27.205  3529  3529 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 02:03:27.205  3529  3529 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-31 02:03:27.207  3529  3529 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 02:03:27.565  3529  3529 W .smriti.flutter: type=1400 audit(0.0:33): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=14319 scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 02:03:28.053  3529  3550 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:03:29.374  3529  3596 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:03:37.377  3529  3535 W .smriti.flutter: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/webview/webview.apk' with 2 weak references
+12-31 02:03:41.839  3529  3529 I flutter : scene farishta: ready after 11120 ms
+12-31 02:04:00.697  3563  3563 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 02:04:01.530  3673  3673 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 02:04:01.531  3673  3673 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 02:04:01.531  3673  3673 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-31 02:04:01.532  3673  3673 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 02:04:01.681  3673  3673 W .smriti.flutter: type=1400 audit(0.0:34): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=14319 scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 02:04:02.252  3673  3693 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:04:24.812  3673  3680 W .smriti.flutter: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/webview/webview.apk' with 2 weak references
+12-31 02:06:00.098  3673  3817 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:06:03.939  3673  3673 I flutter : scene paramdham: ready after 2351 ms
+12-31 02:06:03.951   560   678 I ImeTracker: app.smriti.flutter:e9feacc4: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-31 02:06:03.951   560   678 I ImeTracker: app.smriti.flutter:e9feacc4: onCancelled at PHASE_SERVER_SHOULD_HIDE
