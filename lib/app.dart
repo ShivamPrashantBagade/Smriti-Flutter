@@ -57,7 +57,7 @@ class Bars extends StatelessWidget {
 }
 
 /// Opens a page inside the app. While Smriti is off (Master Off) every page is greyed a little.
-Future<T?> openPage<T>(BuildContext context, Widget page) => Navigator.of(context).push<T>(MaterialPageRoute(builder: (_) => Shell(page)));
+Future<void> openPage(BuildContext context, Widget page) => Navigator.of(context).push<void>(MaterialPageRoute(builder: (_) => Shell(page)));
 
 class Shell extends StatelessWidget {
   const Shell(this.page, {super.key});

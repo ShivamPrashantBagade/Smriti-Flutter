@@ -1,4 +1,4 @@
-/// What plays when a drill begins. Scenes are drawn live by their own code (assets/live/scenes/<key>.html).
+/// What plays when a drill begins. Scenes are drawn live by their own code (`assets/live/scenes/key.html`).
 class Scene {
   const Scene(this.key, this.label, this.description, {this.focus = 0, this.stills = const [], this.loopSec = 60});
   final String key, label, description;

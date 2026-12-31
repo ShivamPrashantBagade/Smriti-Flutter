@@ -563,7 +563,7 @@ class _EditDrillScreenState extends State<EditDrillScreen> with WidgetsBindingOb
 
   void _delete() => dialog(context, title: 'Delete this drill?', body: (x) => T('The remembrance it already gave stays in your journey.', Ty.body, x.c.inkMuted), actions: (x) => [
         SButton('Keep it', () => Navigator.pop(x), kind: Btn.outlined, compact: true),
-        textButton(x, 'Delete drill', () { _store.deleteDrill(_old.id); Navigator.pop(x); Navigator.of(context).popUntil((r) => r.isFirst); }, color: x.c.error)]);
+        textButton(x, 'Delete drill', () { _store.deleteDrill(widget.id!); Navigator.pop(x); Navigator.of(context).popUntil((r) => r.isFirst); }, color: x.c.error)]);
 
   @override
   Widget build(BuildContext context) {
