@@ -1,0 +1,400 @@
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.a.a.Z(PG:11)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.b.a(PG:15)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.opa.an.c.b.i.run(PG:62)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.libraries.gsa.h.a.l.run(PG:9)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.shared.util.c.a.cc.b(PG:3)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.shared.util.c.a.cf.run(PG:1)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.common.util.concurrent.dk.run(PG:3)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.common.util.concurrent.dl.run(PG:76)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.libraries.k.x.run(PG:3)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.common.n.c.c.run(PG:50)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.libraries.k.e.run(PG:8)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.libraries.k.d.b.run(PG:74)
+12-31 01:53:07.917  1525  1835 D StrictMode: # via Binder call with stack:
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at android.os.StrictMode.readAndHandleBinderCallViolations(StrictMode.java:2588)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at android.os.Parcel.readExceptionCode(Parcel.java:3187)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at android.os.Parcel.readException(Parcel.java:3148)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.a.a.Z(PG:11)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.gms.common.aa.g(PG:99)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.gms.common.aa.c(PG:1)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.l.test(PG:5)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at j$.util.stream.A0.accept(Unknown Source:6)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at j$.util.q0.tryAdvance(Unknown Source:19)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at j$.util.stream.s2.y(SourceFile:1)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at j$.util.stream.b.p(SourceFile:16)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at j$.util.stream.b.m(SourceFile:28)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at j$.util.stream.b.N(SourceFile:8)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at j$.util.stream.F0.a(SourceFile:9)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at j$.util.stream.b.u(SourceFile:35)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at j$.util.stream.s2.allMatch(Unknown Source:6)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.b(PG:42)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.a(PG:49)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.dispatchTransaction(PG:28)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.a.b.onTransact(PG:13)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at android.os.Binder.execTransactInternal(Binder.java:1500)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at android.os.Binder.execTransact(Binder.java:1444)
+12-31 01:53:07.917  1525  1835 D StrictMode: # via Binder call with stack:
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at android.os.StrictMode.readAndHandleBinderCallViolations(StrictMode.java:2588)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at android.os.Parcel.readExceptionCode(Parcel.java:3187)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at android.os.Parcel.readException(Parcel.java:3148)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.a.a.Z(PG:11)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.gms.common.aa.g(PG:38)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.gms.common.aa.c(PG:1)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.l.test(PG:5)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at j$.util.stream.A0.accept(Unknown Source:6)
+12-31 01:53:07.917  1525  1835 D StrictMode: 	at j$.util.q0.tryAdvance(Unknown Source:19)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.s2.y(SourceFile:1)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.p(SourceFile:16)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.m(SourceFile:28)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.N(SourceFile:8)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.F0.a(SourceFile:9)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.u(SourceFile:35)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.s2.allMatch(Unknown Source:6)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.b(PG:42)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.a(PG:49)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.dispatchTransaction(PG:28)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.a.b.onTransact(PG:13)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Binder.execTransactInternal(Binder.java:1500)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Binder.execTransact(Binder.java:1444)
+12-31 01:53:07.918  1525  1835 D StrictMode: # via Binder call with stack:
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.StrictMode.readAndHandleBinderCallViolations(StrictMode.java:2588)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Parcel.readExceptionCode(Parcel.java:3187)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Parcel.readException(Parcel.java:3148)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.a.a.Z(PG:11)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.dynamite.DynamiteModule.d(PG:277)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.common.q.b(PG:24)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.common.aa.g(PG:28)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.common.aa.c(PG:1)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.l.test(PG:5)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.A0.accept(Unknown Source:6)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.q0.tryAdvance(Unknown Source:19)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.s2.y(SourceFile:1)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.p(SourceFile:16)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.m(SourceFile:28)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.N(SourceFile:8)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.F0.a(SourceFile:9)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.u(SourceFile:35)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.s2.allMatch(Unknown Source:6)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.b(PG:42)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.a(PG:49)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.dispatchTransaction(PG:28)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.a.b.onTransact(PG:13)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Binder.execTransactInternal(Binder.java:1500)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Binder.execTransact(Binder.java:1444)
+12-31 01:53:07.918  1525  1835 D StrictMode: # via Binder call with stack:
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.StrictMode.readAndHandleBinderCallViolations(StrictMode.java:2588)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Parcel.readExceptionCode(Parcel.java:3187)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:152)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.content.ContentProviderProxy.query(ContentProviderNative.java:495)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1229)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1161)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1117)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.dynamite.DynamiteModule.e(PG:69)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.dynamite.DynamiteModule.b(PG:87)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.dynamite.e.b(PG:1)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.dynamite.h.a(PG:23)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.dynamite.DynamiteModule.d(PG:58)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.common.q.b(PG:24)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.common.aa.g(PG:28)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.common.aa.c(PG:1)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.l.test(PG:5)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.A0.accept(Unknown Source:6)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.q0.tryAdvance(Unknown Source:19)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.s2.y(SourceFile:1)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.p(SourceFile:16)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.m(SourceFile:28)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.N(SourceFile:8)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.F0.a(SourceFile:9)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.u(SourceFile:35)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.s2.allMatch(Unknown Source:6)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.b(PG:42)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.a(PG:49)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.dispatchTransaction(PG:28)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.a.b.onTransact(PG:13)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Binder.execTransactInternal(Binder.java:1500)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Binder.execTransact(Binder.java:1444)
+12-31 01:53:07.918  1525  1835 D StrictMode: StrictMode policy violation: android.os.strictmode.CustomViolation: gcore.dynamite
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onCustomSlowCall(StrictMode.java:1650)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.StrictMode.noteSlowCall(StrictMode.java:2785)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.dynamiteloader.DynamiteLoaderV2.loadModule2NoCrashUtils(:com.google.android.gms.dynamite_dynamiteloader@242335041@24.23.35 (190800-0):35)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at m.cj.a(:com.google.android.gms.dynamite_dynamiteloader@242335041@24.23.35 (190800-0):73)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at m.j.onTransact(:com.google.android.gms.dynamite_dynamiteloader@242335041@24.23.35 (190800-0):21)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Binder.transact(Binder.java:1345)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.a.a.Z(PG:8)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.dynamite.DynamiteModule.d(PG:277)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.common.q.b(PG:24)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.common.aa.g(PG:28)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.common.aa.c(PG:1)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.l.test(PG:5)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.A0.accept(Unknown Source:6)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.q0.tryAdvance(Unknown Source:19)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.s2.y(SourceFile:1)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.p(SourceFile:16)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.m(SourceFile:28)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.N(SourceFile:8)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.F0.a(SourceFile:9)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.u(SourceFile:35)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.s2.allMatch(Unknown Source:6)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.b(PG:42)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.a(PG:49)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.dispatchTransaction(PG:28)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.a.b.onTransact(PG:13)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Binder.execTransactInternal(Binder.java:1500)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Binder.execTransact(Binder.java:1444)
+12-31 01:53:07.918  1525  1835 D StrictMode: # via Binder call with stack:
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.StrictMode.readAndHandleBinderCallViolations(StrictMode.java:2588)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Parcel.readExceptionCode(Parcel.java:3187)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Parcel.readException(Parcel.java:3148)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.a.a.Z(PG:11)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.b.a(PG:15)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.opa.an.c.b.i.run(PG:62)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.libraries.gsa.h.a.l.run(PG:9)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.shared.util.c.a.cc.b(PG:3)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.shared.util.c.a.cf.run(PG:1)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.common.util.concurrent.dk.run(PG:3)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.common.util.concurrent.dl.run(PG:76)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.libraries.k.x.run(PG:3)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.common.n.c.c.run(PG:50)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.libraries.k.e.run(PG:8)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.libraries.k.d.b.run(PG:74)
+12-31 01:53:07.918  1525  1835 D StrictMode: # via Binder call with stack:
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.StrictMode.readAndHandleBinderCallViolations(StrictMode.java:2588)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Parcel.readExceptionCode(Parcel.java:3187)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Parcel.readException(Parcel.java:3148)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.a.a.Z(PG:11)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.common.aa.g(PG:99)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.common.aa.c(PG:1)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.l.test(PG:5)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.A0.accept(Unknown Source:6)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.q0.tryAdvance(Unknown Source:19)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.s2.y(SourceFile:1)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.p(SourceFile:16)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.m(SourceFile:28)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.N(SourceFile:8)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.F0.a(SourceFile:9)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.u(SourceFile:35)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.s2.allMatch(Unknown Source:6)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.b(PG:42)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.a(PG:49)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.dispatchTransaction(PG:28)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.a.b.onTransact(PG:13)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Binder.execTransactInternal(Binder.java:1500)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Binder.execTransact(Binder.java:1444)
+12-31 01:53:07.918  1525  1835 D StrictMode: # via Binder call with stack:
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.StrictMode.readAndHandleBinderCallViolations(StrictMode.java:2588)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Parcel.readExceptionCode(Parcel.java:3187)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Parcel.readException(Parcel.java:3148)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.a.a.Z(PG:11)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.common.aa.g(PG:38)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.common.aa.c(PG:1)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.l.test(PG:5)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.A0.accept(Unknown Source:6)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.q0.tryAdvance(Unknown Source:19)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.s2.y(SourceFile:1)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.p(SourceFile:16)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.m(SourceFile:28)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.N(SourceFile:8)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.F0.a(SourceFile:9)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.u(SourceFile:35)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.s2.allMatch(Unknown Source:6)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.b(PG:42)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.a(PG:49)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.dispatchTransaction(PG:28)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.a.b.onTransact(PG:13)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Binder.execTransactInternal(Binder.java:1500)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Binder.execTransact(Binder.java:1444)
+12-31 01:53:07.918  1525  1835 D StrictMode: # via Binder call with stack:
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.StrictMode.readAndHandleBinderCallViolations(StrictMode.java:2588)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Parcel.readExceptionCode(Parcel.java:3187)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Parcel.readException(Parcel.java:3148)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.a.a.Z(PG:11)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.dynamite.DynamiteModule.d(PG:277)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.common.q.b(PG:24)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.common.aa.g(PG:28)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.gms.common.aa.c(PG:1)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.l.test(PG:5)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.A0.accept(Unknown Source:6)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.q0.tryAdvance(Unknown Source:19)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.s2.y(SourceFile:1)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.p(SourceFile:16)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.m(SourceFile:28)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.N(SourceFile:8)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.F0.a(SourceFile:9)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.b.u(SourceFile:35)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at j$.util.stream.s2.allMatch(Unknown Source:6)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.b(PG:42)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.a(PG:49)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.apps.gsa.publicsearch.c.dispatchTransaction(PG:28)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at com.google.android.a.b.onTransact(PG:13)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Binder.execTransactInternal(Binder.java:1500)
+12-31 01:53:07.918  1525  1835 D StrictMode: 	at android.os.Binder.execTransact(Binder.java:1444)
+12-31 01:53:07.918  1525  1835 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+12-31 01:53:07.932  6743  6774 W A       : No value provided for the places model index flag.
+12-31 01:53:07.934  6743  6774 W A       : No value provided for the places model index flag.
+12-31 01:53:07.946  6743  6770 I SRMClientSgtnModule: SRMc: Instantiating SodaResourceManagerClient with non-account-scope.
+12-31 01:53:07.946  6743  6774 I A       : getLocaleToModelSpecsMap
+12-31 01:53:07.947  6743  6774 I A       : Fetching latest config from MDD...
+12-31 01:53:07.947  6743  6770 I SRMClientSgtnModule: SRMc: Instantiating SodaResourceManagerClient with non-account-scope.
+12-31 01:53:07.948  6743  6774 I A       : (REDACTED) Found map of size: %d
+12-31 01:53:07.955  1525  1835 I A       : (REDACTED) on opa visibility changed %s
+12-31 01:53:07.960  1525  1835 I A       : (REDACTED) on opa visibility changed %s
+12-31 01:53:07.963  6743  6775 D StrictMode: StrictMode policy violation: android.os.strictmode.DiskReadViolation
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1683)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:269)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8591)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at java.io.FileInputStream.<init>(FileInputStream.java:179)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at java.io.FileInputStream.<init>(FileInputStream.java:133)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.speech.e.b.a.b(PG:17)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.languagepack.as.<init>(PG:1)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.arq.g(PG:1)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.arq.b(PG:48)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at e.c.d.b(PG:14)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.bh.b(PG:506)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.actions.b.b.a(PG:208)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.tu.a(PG:1)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.tu.b(PG:52)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.search.core.service.f.a.d.a(PG:15)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at com.google.android.libraries.gsa.h.a.f.a(PG:9)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at com.google.common.util.concurrent.ds.a(PG:3)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at com.google.common.util.concurrent.cu.run(PG:21)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at com.google.common.util.concurrent.du.run(PG:5)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at com.google.android.libraries.k.x.run(PG:3)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at com.google.common.n.c.c.run(PG:50)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at com.google.android.libraries.k.e.run(PG:8)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 01:53:07.963  6743  6775 D StrictMode: 	at com.google.android.libraries.k.d.b.run(PG:74)
+12-31 01:53:07.965  6743  6775 D StrictMode: StrictMode policy violation: android.os.strictmode.DiskReadViolation
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1683)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at libcore.io.BlockGuardOs.fstat(BlockGuardOs.java:194)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at libcore.io.ForwardingOs.fstat(ForwardingOs.java:261)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at libcore.io.IoBridge.open(IoBridge.java:563)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at java.io.FileInputStream.<init>(FileInputStream.java:179)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at java.io.FileInputStream.<init>(FileInputStream.java:133)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.speech.e.b.a.b(PG:17)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.languagepack.as.<init>(PG:1)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.arq.g(PG:1)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.arq.b(PG:48)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at e.c.d.b(PG:14)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.bh.b(PG:506)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.actions.b.b.a(PG:208)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.tu.a(PG:1)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.tu.b(PG:52)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.search.core.service.f.a.d.a(PG:15)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at com.google.android.libraries.gsa.h.a.f.a(PG:9)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at com.google.common.util.concurrent.ds.a(PG:3)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at com.google.common.util.concurrent.cu.run(PG:21)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at com.google.common.util.concurrent.du.run(PG:5)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at com.google.android.libraries.k.x.run(PG:3)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at com.google.common.n.c.c.run(PG:50)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at com.google.android.libraries.k.e.run(PG:8)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 01:53:07.965  6743  6775 D StrictMode: 	at com.google.android.libraries.k.d.b.run(PG:74)
+12-31 01:53:07.968  6743  6775 D StrictMode: StrictMode policy violation: android.os.strictmode.DiskReadViolation
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1683)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at libcore.io.BlockGuardOs.read(BlockGuardOs.java:324)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at libcore.io.IoBridge.read(IoBridge.java:604)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at java.io.FileInputStream.read(FileInputStream.java:353)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at sun.nio.cs.StreamDecoder.readBytes(StreamDecoder.java:291)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at sun.nio.cs.StreamDecoder.implRead(StreamDecoder.java:355)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at sun.nio.cs.StreamDecoder.read(StreamDecoder.java:181)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at java.io.InputStreamReader.read(InputStreamReader.java:177)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at java.io.BufferedReader.fill(BufferedReader.java:172)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at java.io.BufferedReader.readLine(BufferedReader.java:337)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at java.io.BufferedReader.readLine(BufferedReader.java:403)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.speech.e.b.a.b(PG:26)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.languagepack.as.<init>(PG:1)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.arq.g(PG:1)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.arq.b(PG:48)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at e.c.d.b(PG:14)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.bh.b(PG:506)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.actions.b.b.a(PG:208)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.tu.a(PG:1)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.binaries.velvet.app.tu.b(PG:52)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at com.google.android.apps.gsa.search.core.service.f.a.d.a(PG:15)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at com.google.android.libraries.gsa.h.a.f.a(PG:9)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at com.google.common.util.concurrent.ds.a(PG:3)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at com.google.common.util.concurrent.cu.run(PG:21)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at com.google.common.util.concurrent.du.run(PG:5)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at com.google.android.libraries.k.x.run(PG:3)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at com.google.common.n.c.c.run(PG:50)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at com.google.android.libraries.k.e.run(PG:8)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 01:53:07.968  6743  6775 D StrictMode: 	at com.google.android.libraries.k.d.b.run(PG:74)
+12-31 01:53:07.969   579  1299 D FileUtils: Rounded bytes from 4110258176 to 8000000000
+12-31 01:53:07.974  1525  1832 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-31 01:53:07.978  6743  6774 I MicroDetectionWorker: (REDACTED) Initializing MicroDataManager InitializeType-%d, isForced-%b, isActivePhoneEnrollment-%b isActiveGoogleHomeEnrollment-%b
+12-31 01:53:07.979  6743  6762 W A       : (REDACTED) Queue length for executor %s is now %d. Perhaps some tasks are too long, or the pool is too small.
+12-31 01:53:07.981  6743  6767 I A       : getLocaleToModelSpecsMap
+12-31 01:53:07.982  6743  6774 I MicroDetectionState: (REDACTED) #takeChangeMicroDetectorMode [mIsBargeInEnabled: %b, mCurrentDetectionMode: %s]
+12-31 01:53:07.982  6743  6774 I MicroDetectionState: (REDACTED) Should stop hotword detection immediately - %b
+12-31 01:53:07.982  6743  6767 I A       : Fetching latest config from MDD...
+12-31 01:53:07.982  6743  6767 I A       : (REDACTED) Found map of size: %d
+12-31 01:53:07.983  6743  6767 I MicroDataManager: (REDACTED) Location for model with model type: %s and locale: %s, is : %s
+12-31 01:53:07.983  6743  6767 I MicroModelsUtil: (REDACTED) #getHotwordModel [locale: %s, modelType: %s]
+12-31 01:53:07.988  1610  3164 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=null serviceId=36
+12-31 01:53:07.989  6743  6774 I MicroDetectionState: (REDACTED) #takeChangeMicroDetectorMode [mIsBargeInEnabled: %b, mCurrentDetectionMode: %s]
+12-31 01:53:07.990  6743  6774 I MicroDetectionState: (REDACTED) Should stop hotword detection immediately - %b
+12-31 01:53:07.993  6743  6766 I MicroModelsUtil: (REDACTED) #getHotwordModelFromMobstore [mobstoreUri: %s]
+12-31 01:53:07.993  1610  1610 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-31 01:53:07.993  1610  1610 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-31 01:53:08.000  1610  3108 I Icing   : Usage reports ok 1, Failed Usage reports 0, indexed 0, rejected 0
+12-31 01:53:08.002  6743  6762 I MicroDataManager: (REDACTED) MicroDataManager InitializationTask. googleHotwordData is null: true, hotwordModel is null: %b , sourceLocationOfCurrentHotwordModel %s
+12-31 01:53:08.003  1610  3168 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-31 01:53:08.005  1525  1835 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s (%s)
+12-31 01:53:08.006  6743  6774 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-31 01:53:08.006  6743  6774 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-31 01:53:08.008  6743  6793 I PBSessionCacheImpl: (REDACTED) Deleted sessionId[%d] from persistence.
+12-31 01:53:08.009   579  1299 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-31 01:53:08.009  6743  6774 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-31 01:53:08.010  6743  6774 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-31 01:53:08.010  6743  6774 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-31 01:53:08.011  1610  3108 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-31 01:53:08.014  6743  6774 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-31 01:53:08.014  6743  6774 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-31 01:53:08.017  6743  6774 W SearchServiceCore: Abort, client detached.
+12-31 01:53:08.018  6743  6774 I A       : getLocaleToModelSpecsMap
+12-31 01:53:08.018  6743  6774 I A       : Fetching latest config from MDD...
+12-31 01:53:08.019  6743  6774 I A       : (REDACTED) Found map of size: %d
+12-31 01:53:08.021  6743  6774 I MicroDetectionState: (REDACTED) #takeChangeMicroDetectorMode [mIsBargeInEnabled: %b, mCurrentDetectionMode: %s]
+12-31 01:53:08.022  6743  6774 I MicroDetectionState: (REDACTED) Should stop hotword detection immediately - %b
+12-31 01:53:08.023  6743  6774 I MicroDetectionState: (REDACTED) #takeChangeMicroDetectorMode [mIsBargeInEnabled: %b, mCurrentDetectionMode: %s]
+12-31 01:53:08.023  6743  6774 I MicroDetectionState: (REDACTED) Should stop hotword detection immediately - %b
+12-31 01:53:09.044  1244  1692 D EGL_emulation: app_time_stats: avg=146.41ms min=31.21ms max=1318.16ms count=14
+12-31 01:53:09.934   500   979 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+12-31 01:53:09.962   496  6676 D BufferPoolAccessor2.0: bufferpool2 0x7f8db2056848 : 0(0 size) total buffers - 0(0 size) used buffers - 13/21 (recycle/alloc) - 11/36 (fetch/transfer)
+12-31 01:53:09.962   496  6676 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-31 01:53:11.210  1244  1692 D EGL_emulation: app_time_stats: avg=124.11ms min=26.00ms max=1311.56ms count=17
+12-31 01:53:11.516  6743  6770 I A       : (REDACTED) Assistant special experience changed to %s.
+12-31 01:53:12.185   579   685 D ActivityManager: freezing 3478 com.google.android.googlequicksearchbox:primes_lifeboat
+12-31 01:53:12.244   579   902 W IPCThreadState: Sending oneway calls to frozen process.
+12-31 01:53:12.244   579   902 W IPCThreadState: Sending oneway calls to frozen process.
+12-31 01:53:12.244  1290  2948 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-31 01:53:12.244  1290  2948 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-31 01:53:12.246  3908  4015 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=61 ]
+12-31 01:53:12.246  3908  4014 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[567ed7b9-676c]>Handler" thread_id=60 ]
+12-31 01:53:12.247   579  1875 D OomAdjuster: Not killing cached processes
+12-31 01:53:12.249  3908  4014 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=60 ]
+12-31 01:53:13.374  1244  1692 D EGL_emulation: app_time_stats: avg=116.25ms min=16.08ms max=1301.08ms count=18
+12-31 01:53:13.545  6743  6751 V ClearcutMetricXmitter: Transmission is done.
+12-31 01:53:13.549  6743  6769 V ClearcutMetricXmitter: Transmission is done.
+12-31 01:53:14.824  1244  1692 D EGL_emulation: app_time_stats: avg=79.62ms min=26.59ms max=593.33ms count=17
+12-31 01:53:15.655  1610  1610 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.auth.cryptauth.cryptauthservice.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-31 01:53:15.767  1610  1610 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-31 01:53:17.082  6800  6800 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 01:53:17.082  6800  6800 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 01:53:17.091   166   166 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 01:53:17.092  6800  6801 I Gralloc4: mapper 4.x is not supported
+12-31 01:53:17.247     0     0 I servicemanager: Caller(pid=6800,uid=0,sid=u:r:su:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-31 01:53:17.806   579   601 D AutofillManagerService: onBackKeyPressed()
+12-31 01:53:17.833   579  1875 D OomAdjuster: Not killing cached processes
+12-31 01:53:18.218     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-31 01:53:20.155   579   579 I ResourceTimer: GetResourceValue count=8668 pvalues=1000,8000,11000,28000
+12-31 01:53:20.155   579   579 I ResourceTimer: RetrieveAttributes count=20344 pvalues=1000,1000,2000,11000
+12-31 01:53:20.254   579  1875 D WifiNl80211Manager: Scan result ready event
+12-31 01:53:20.254   579  1875 D WifiNative: Scan result ready event
+12-31 01:53:20.257   579   895 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]

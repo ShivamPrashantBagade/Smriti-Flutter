@@ -1,0 +1,80 @@
+12-31 01:49:19.052  4223  4223 W .smriti.flutter: type=1400 audit(0.0:60): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=20683 scontext=u:r:untrusted_app:s0:c209,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 01:49:19.716  4223  4262 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 01:49:22.466  4223  4223 W .smriti.flutter: Entry not found
+12-31 01:49:23.114  4384  4384 F DEBUG   :       #36 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
+12-31 01:49:23.485  4422  4422 F DEBUG   :       #62 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
+12-31 01:49:23.611  4402  4402 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 01:49:28.582  4639  4639 F DEBUG   :       #36 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
+12-31 01:49:34.250  4730  4730 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 01:49:34.254  4730  4730 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 01:49:34.254  4730  4730 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-31 01:49:34.257  4730  4730 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 01:49:35.300  4730  4730 W .smriti.flutter: type=1400 audit(0.0:87): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=20683 scontext=u:r:untrusted_app:s0:c209,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 01:49:35.623  4730  4753 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 01:49:37.878  4730  4730 W .smriti.flutter: Entry not found
+12-31 01:49:38.654  4844  4844 F DEBUG   :       #62 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
+12-31 01:49:42.390  4988  4988 F DEBUG   :       #36 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
+12-31 01:49:49.178  5103  5103 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 01:49:49.181  5103  5103 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 01:49:49.181  5103  5103 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-31 01:49:49.202  5103  5103 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 01:49:49.508  5103  5103 W .smriti.flutter: type=1400 audit(0.0:99): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=20683 scontext=u:r:untrusted_app:s0:c209,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 01:49:49.867  5103  5122 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 01:49:50.993  5103  5103 W .smriti.flutter: Entry not found
+12-31 01:49:51.345  5166  5166 F DEBUG   :       #62 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
+12-31 01:49:53.664  5226  5226 F DEBUG   :       #36 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
+12-31 01:50:04.123  5468  5468 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 01:50:04.123  5468  5468 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 01:50:04.123  5468  5468 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-31 01:50:04.140  5468  5468 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 01:50:04.424  5468  5468 W .smriti.flutter: type=1400 audit(0.0:115): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=20683 scontext=u:r:untrusted_app:s0:c209,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 01:50:04.861  5468  5486 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 01:50:05.839  5468  5468 W .smriti.flutter: Entry not found
+12-31 01:50:06.146  5523  5523 F DEBUG   :       #62 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
+12-31 01:50:07.638  5567  5567 F DEBUG   :       #36 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
+12-31 01:50:19.175  5658  5658 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 01:50:19.176  5658  5658 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 01:50:19.176  5658  5658 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-31 01:50:19.182  5658  5658 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 01:50:19.500  5658  5658 W .smriti.flutter: type=1400 audit(0.0:127): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=20683 scontext=u:r:untrusted_app:s0:c209,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 01:50:19.888  5658  5676 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 01:50:20.959  5658  5658 W .smriti.flutter: Entry not found
+12-31 01:50:21.287  5715  5715 F DEBUG   :       #62 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
+12-31 01:50:23.061  5765  5765 F DEBUG   :       #36 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
+12-31 01:50:34.020  5852  5852 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 01:50:34.020  5852  5852 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 01:50:34.020  5852  5852 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-31 01:50:34.024  5852  5852 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 01:50:34.216  5852  5852 W .smriti.flutter: type=1400 audit(0.0:139): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=20683 scontext=u:r:untrusted_app:s0:c209,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 01:50:34.822  5852  5871 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 01:50:35.704  5852  5852 W .smriti.flutter: Entry not found
+12-31 01:50:36.041  5909  5909 F DEBUG   :       #62 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
+12-31 01:50:37.784  5956  5956 F DEBUG   :       #36 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
+12-31 01:50:48.921  6016  6016 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 01:50:48.921  6016  6016 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 01:50:48.921  6016  6016 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-31 01:50:48.925  6016  6016 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 01:50:49.484  6016  6016 W .smriti.flutter: type=1400 audit(0.0:151): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=20683 scontext=u:r:untrusted_app:s0:c209,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 01:50:49.808  6016  6056 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 01:50:50.929  6016  6016 W .smriti.flutter: Entry not found
+12-31 01:50:51.260  6096  6096 F DEBUG   :       #62 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
+12-31 01:50:53.104  6168  6168 F DEBUG   :       #36 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
+12-31 01:51:03.853  6236  6236 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 01:51:03.854  6236  6236 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 01:51:03.854  6236  6236 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-31 01:51:03.855  6236  6236 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 01:51:04.180  6236  6236 W .smriti.flutter: type=1400 audit(0.0:167): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=20683 scontext=u:r:untrusted_app:s0:c209,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 01:51:04.630  6236  6255 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 01:51:06.372  6236  6236 W .smriti.flutter: Entry not found
+12-31 01:51:07.400  6326  6326 F DEBUG   :       #46 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
+12-31 01:51:07.652   579   604 W ActivityTaskManager: Unable to send transaction to client proc app.smriti.flutter: no app thread
+12-31 01:51:09.473  6374  6374 F DEBUG   :       #36 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
+12-31 01:51:11.051  6473  6473 F DEBUG   :       #36 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
+12-31 01:53:00.031  6566  6566 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 01:53:00.032  6566  6566 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 01:53:00.032  6566  6566 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-31 01:53:00.033  6566  6566 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 01:53:00.096  6566  6566 W .smriti.flutter: Entry not found
+12-31 01:53:00.808  6650  6650 F DEBUG   :       #62 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
+12-31 01:53:00.845  6596  6596 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 01:53:03.193  6732  6732 F DEBUG   :       #36 pc 00000000000f2fb0  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+928) (BuildId: 74e467b22a4c3107eac51948743c9977)
