@@ -41,6 +41,7 @@ String history() => historyToJson({for (var i = 1; i <= 40; i++) plusDays(today,
     [for (final (k, d) in starterDrills().indexed) DayDrill(d.name, d.minute, d.duration, i % 5 != 3 || k < 5, d.theme)])});
 
 Future<void> shot(WidgetTester t, String name, AppState s, {Widget? home, Widget? page, int tab = 0, bool ios = false, Future<void> Function(WidgetTester)? then, double scroll = 0, Size size = const Size(393, 852)}) async {
+  debugDisableShadows = false;
   t.view.physicalSize = size * 2;
   t.view.devicePixelRatio = 2;
   t.view.padding = const FakeViewPadding(top: 80, bottom: 48);
@@ -81,7 +82,7 @@ Future<void> shot(WidgetTester t, String name, AppState s, {Widget? home, Widget
     await settle();
   }
   await t.runAsync(() async {
-    final img = await (key.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 2);
+    final img = await (key.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 1.5);
     final png = await img.toByteData(format: ui.ImageByteFormat.png);
     File('build/screens/$name.png')
       ..createSync(recursive: true)
@@ -89,6 +90,7 @@ Future<void> shot(WidgetTester t, String name, AppState s, {Widget? home, Widget
   });
   await t.pumpWidget(const SizedBox());
   store.dispose();
+  debugDisableShadows = true;
 }
 
 void main() {
@@ -96,7 +98,6 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
     Clock.fixed = now;
     LiveScene.posterOnly = true;
-    debugDisableShadows = false;
     Future<void> font(String family, List<String> files) async {
       final l = FontLoader(family);
       for (final f in files) {
@@ -108,7 +109,6 @@ void main() {
     await font('Tiro', ['assets/fonts/tiro_devanagari_hindi.ttf', 'assets/fonts/tiro_devanagari_hindi_italic.ttf']);
     await font('MaterialIcons', ['fonts/MaterialIcons-Regular.otf']);
   });
-  tearDownAll(() => debugDisableShadows = true);
 
   const light = Prefs(onboarded: true, appearance: Appearance.LIGHT);
   final off = MasterOff(start: now.millisecondsSinceEpoch - 1000, end: DateTime(2027, 1, 10, 21, 30).millisecondsSinceEpoch, reason: 'madhuban', handled: 1);
