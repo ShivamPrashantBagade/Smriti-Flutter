@@ -18,12 +18,25 @@ adb shell appops set $P SCHEDULE_EXACT_ALARM allow
 start() { adb shell am start -n $P/app.smriti.ui.MainActivity; }
 seed() {
   adb shell am force-stop $P; python3 tool/smoke_state.py /tmp/s.json "$1"
-  U=$(adb shell stat -c %u /data/data/$P | tr -d '\r'); adb shell mkdir -p $D; adb push /tmp/s.json $D/smriti.json; adb shell "chown -R $U:$U $D && restorecon -R $D"
+  U=$(adb shell stat -c %u /data/data/$P | tr -d '\r'); adb shell mkdir -p $D; 
+  for i in 1 2 3; do
+    adb push /tmp/s.json $D/smriti.json && adb shell "chown -R $U:$U $D && restorecon -R $D"
+    [ "$(adb shell cat $D/smriti.json | md5sum)" = "$(md5sum < /tmp/s.json)" ] && return; sleep 3
+  done; echo "the state could not be written"
+}
+# A start that shows nothing is a failure: the main thread's trace says where it is stuck.
+HUNG=0
+check() {
+  sleep "$2"; grep -q "scene $1: \(ready\|fail\)" <(tail -c +$FROM /tmp/logcat.txt) && return
+  HUNG=$((HUNG+1)); echo "HUNG: $1 (start $HUNG)"; adb shell 'kill -3 $(pidof app.smriti.flutter)'; sleep 4
+  adb shell 'cat /data/anr/* | head -c 400000' > "smoke/android-hang-$HUNG-$1.txt"; adb shell dumpsys activity top | head -c 20000 > "smoke/android-hang-$HUNG-top.txt"
 }
 start; sleep 12; shot 00-first-start
 seed ""; start; sleep 10; shot 01-today
 adb shell am start -n $P/app.smriti.ui.MainActivity --es route bells; sleep 3; shot 02-bells
-for s in supremesoul paramdham panch panch2 3swaroop sakash farishta; do seed $s; start; sleep 24; shot "10-scene-$s"; done
+for s in supremesoul paramdham panch panch2 3swaroop sakash farishta; do seed $s; FROM=$(stat -c %s /tmp/logcat.txt); start; check $s 20; shot "10-scene-$s"; done
+# Starting again and again: every start must reach its scene.
+for n in 1 2 3 4 5 6 7 8 9 10; do for s in farishta paramdham; do seed $s; FROM=$(stat -c %s /tmp/logcat.txt); start; check $s 7; done; done
 adb shell dumpsys activity activities | grep -m3 -i resumed
 # A drill two minutes ahead: the app is left, the phone is locked, and the alarm must bring the drill up by itself.
 # (Taken from the start of a minute, so there is time to set it.)
@@ -43,4 +56,6 @@ cat smoke/android-log.txt
 grep -E "FATAL EXCEPTION|>>> $P|Fatal signal.*smriti" /tmp/logcat.txt && exit 1
 grep -E "SMRITI *: scene|flutter.*scene " /tmp/logcat.txt | cut -c7- | tee smoke/android-scenes.txt
 
+gzip -c /tmp/logcat.txt > smoke/android-logcat.txt.gz
+[ $HUNG = 0 ] || { echo "$HUNG starts hung"; exit 1; }
 test -s smoke/android-10-scene-farishta.png && test -s smoke/android-20-alarm-locked.png

@@ -3,6 +3,8 @@ name: Smoke test on devices
 # Runs the real app on Android 8, 10 and 15 emulators and an iPhone simulator. Start it by hand before a release.
 on:
   workflow_dispatch:
+    inputs:
+      ios: { type: boolean, default: true }
   push:
     branches: [main]
     paths: ['.github/workflows/smoke.yml', 'tool/smoke*']
@@ -33,10 +35,10 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
-        timeout-minutes: 25
+        timeout-minutes: 35
         with:
           api-level: ${{ matrix.api }}
-          target: default
+          target: ${{ matrix.api == 26 && 'google_apis' || 'default' }}   # Android 8's plain image has no web view
           arch: x86_64
           profile: pixel_7
           ram-size: 4096M
@@ -60,6 +62,7 @@ jobs:
       - run: tool/publish_smoke.sh android "${{ github.token }}"
 
   ios:
+    if: github.event_name != 'workflow_dispatch' || inputs.ios
     runs-on: macos-15
     timeout-minutes: 60
     steps:
