@@ -17,6 +17,7 @@ adb shell appops set $P SCHEDULE_EXACT_ALARM allow
 (while sleep 5; do echo "$(date +%T) $(pgrep -c qemu-system) $(free -m | awk '/Mem/{print $7}')"; done > smoke/android-host.txt) &
 start() { adb shell am start -n $P/app.smriti.ui.MainActivity; }
 seed() {
+  adb shell input keyevent HOME; sleep 1   # Android 8 reopens an app that is stopped while on screen
   adb shell am force-stop $P; python3 tool/smoke_state.py /tmp/s.json "$1"
   U=$(adb shell stat -c %u /data/data/$P | tr -d '\r'); adb shell mkdir -p $D; 
   for i in 1 2 3; do
@@ -34,7 +35,7 @@ go() {   # scene, seconds to stay on it afterwards
   while [ "$(seen $1)" -le "$before" ]; do
     if [ $((SECONDS-t0)) -gt 90 ]; then
       TRIES=$((TRIES+1)); T="smoke/android-hang-$TRIES-$1.txt"
-      adb shell rm -f '/data/anr/*'; adb shell 'kill -3 $(pidof app.smriti.flutter)'; sleep 5; adb shell 'cat /data/anr/* | tail -c 400000' > "$T"
+      adb shell rm -f '/data/anr/*'; adb shell 'kill -3 $(pidof app.smriti.flutter)'; for w in 1 2 3 4 5 6; do sleep 5; [ -n "$(adb shell ls -s /data/anr | grep -v '^total' | grep -v '^ *0 ')" ] && break; done; sleep 3; adb shell 'cat /data/anr/* | tail -c 400000' > "$T"
       # The emulator's own graphics driver (no phone has it) sometimes locks up for good on the older images.
       if grep -q "libOpenglSystemCommon\|gralloc.ranchu" "$T"; then echo "$1: emulator driver locked up" | tee -a smoke/android-starts.txt
       else HUNG=$((HUNG+1)); echo "NEVER ARRIVED: $1" | tee -a smoke/android-starts.txt; fi; return
@@ -45,6 +46,7 @@ start; sleep 12; shot 00-first-start
 seed ""; start; sleep 10; shot 01-today
 adb shell am start -n $P/app.smriti.ui.MainActivity --es route bells; sleep 3; shot 02-bells
 for s in supremesoul paramdham panch panch2 3swaroop sakash farishta; do seed $s; go $s 18; shot "10-scene-$s"; done
+seed panch; go panch 170; shot 11-panch-third-painting; sleep 65; shot 11-panch-fourth-painting
 adb shell dumpsys activity activities | grep -m3 -i resumed
 # A drill two minutes ahead: the app is left, the phone is locked, and the alarm must bring the drill up by itself.
 # (Taken from the start of a minute, so there is time to set it.)
