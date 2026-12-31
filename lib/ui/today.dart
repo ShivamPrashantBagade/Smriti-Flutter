@@ -136,7 +136,7 @@ class _Header extends StatelessWidget {
     return SizedBox(height: 300, child: Stack(fit: StackFit.expand, children: [
       Greyed(off, child: Image.asset(headerFor(dayOf(now)), fit: BoxFit.cover, gaplessPlayback: true, excludeFromSemantics: true)),
       Align(alignment: Alignment.topCenter, child: SafeArea(bottom: false, child: Padding(padding: const EdgeInsets.fromLTRB(20, 12, 20, 0), child: Row(children: [
-        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Expanded(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           T('Om Shanti', Ty.head(24, 30).copyWith(shadows: shadow), Palette.veilInk), T(weekdayDMonth(now), Ty.label.copyWith(shadows: shadow), Palette.veilMuted)])),
         glass(Padding(padding: const EdgeInsets.fromLTRB(10, 0, 14, 0), child: Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(off ? Icons.power_settings_new : home ? Icons.home_outlined : Icons.apartment_outlined, size: 18, color: Palette.veilInk), gapW(6),

@@ -123,6 +123,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
     homeContext = context;
     WidgetsBinding.instance.addObserver(this);
     _off.add(Native.on('route', (r) => _route(r as String)));
+    _off.add(Native.on('pendingActions', (_) => _store.resumed()));
     _off.add(Native.on('drill', (d) => openDrillPage(Navigator.of(context), d as Map)));
     _store.message.addListener(_message);
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -156,6 +157,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) _store.resumed();
+    if (state == AppLifecycleState.inactive || state == AppLifecycleState.paused) _store.flushPlan();
   }
 
   void _message() {

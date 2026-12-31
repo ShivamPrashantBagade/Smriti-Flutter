@@ -52,7 +52,7 @@ Future<void> shot(WidgetTester t, String name, AppState s, {Widget? home, Widget
       'load' => {'platform': ios ? 'ios' : 'android', 'state': jsonEncode(s.toJson()), 'history': history(), 'installed': iso(plusDays(today, -40)), 'version': '5.0.0', 'maker': 'Samsung',
         'tips': ['Settings › Battery › Background usage limits', 'Add SMRITI to "Never sleeping apps"', 'Set battery use to Unrestricted'], 'perms': {'notifications': true, 'exactAlarms': true, 'fullScreen': true, 'battery': false, 'directLaunch': true}},
       'perms' => {'notifications': true, 'exactAlarms': true, 'fullScreen': true, 'battery': false, 'directLaunch': true},
-      'health' => 'Notifications: on\nExact alarms: on', 'reminderLog' => '', _ => null };
+      'pending' => <Object>[], 'health' => 'Notifications: on\nExact alarms: on', 'reminderLog' => '', _ => null };
   });
   await t.runAsync(() async => (store = Store()).load(rootBundle));
   final key = GlobalKey();
@@ -114,7 +114,11 @@ void main() {
   final off = MasterOff(start: now.millisecondsSinceEpoch - 1000, end: DateTime(2027, 1, 10, 21, 30).millisecondsSinceEpoch, reason: 'madhuban', handled: 1);
   void screen(String name, AppState Function() s, {Widget Function()? page, Widget Function()? home, int tab = 0, bool ios = false, Future<void> Function(WidgetTester)? then, double scroll = 0, Size size = const Size(393, 852)}) =>
       testWidgets(name, (t) => shot(t, name, s(), page: page?.call(), home: home?.call(), tab: tab, ios: ios, then: then, scroll: scroll, size: size));
-  Future<void> Function(WidgetTester) tap(Finder f) => (t) => t.tap(f, warnIfMissed: false);
+  Future<void> Function(WidgetTester) tap(Finder f) => (t) async {
+        await t.ensureVisible(f.first);
+        await t.pump();
+        await t.tap(f.first, warnIfMissed: false);
+      };
 
   // Onboarding
   for (final (i, s) in Step1.values.indexed) {
@@ -179,13 +183,14 @@ void main() {
   screen('08-settings-mid', sample, page: () => const SettingsScreen(), scroll: 760);
   screen('08-settings-end', sample, page: () => const SettingsScreen(), scroll: 3000);
   screen('08-settings-ios', sample, page: () => const SettingsScreen(), ios: true, scroll: 700);
+  screen('02-today-ios', sample, ios: true);
   screen('08-office-days', sample, page: () => const OfficeDaysScreen());
   screen('08-change-date', sample, page: () => const ChangeDateScreen());
   screen('09-teaching', sample, page: () => const TeachingScreen(null));
   final data = ShareData([for (final x in starterDrills().take(6)) DoneRow(x.name, x.id == 'seed-panch-am' ? 2 : 1, x.duration)], 29, 12, '30 Dec 2026', 'Shivam');
   for (var i = 0; i < 3; i++) {
-    screen('10-share-chat-$i', sample, home: () => Center(child: FittedBox(child: ShareImage(i, data, const ShareShow(name: true)))), size: const Size(360, 450));
-    screen('10-share-story-$i', sample, home: () => Center(child: ShareImage(i, data, const ShareShow(name: true), story: true)), size: const Size(360, 640));
+    screen('10-share-chat-$i', sample, home: () => Material(child: Center(child: FittedBox(child: ShareImage(i, data, const ShareShow(name: true))))), size: const Size(360, 450));
+    screen('10-share-story-$i', sample, home: () => Material(child: Center(child: ShareImage(i, data, const ShareShow(name: true), story: true))), size: const Size(360, 640));
   }
   screen('10-share-sheet', () => sample(all: true), then: tap(find.text('Share & inspire')));
 

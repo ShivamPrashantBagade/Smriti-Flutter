@@ -90,6 +90,7 @@ class Store extends ChangeNotifier {
   @override
   void dispose() {
     _offTimer?.cancel();
+    _planTimer?.cancel();
     super.dispose();
   }
 
@@ -137,8 +138,24 @@ class Store extends ChangeNotifier {
 
   // ---------- iPhone only: what Android's receivers do ----------
 
-  void sendPlan() => Native.call('plan', jsonEncode({
-        'notes': [for (final n in buildPlan(_s, Clock.now(), bellLine: Content.bellLine)) n.toJson()],
+  Timer? _planTimer;
+  bool _planDue = false;
+
+  /// Several changes in a row become one plan; leaving the app sends it at once.
+  void sendPlan() {
+    _planDue = true;
+    _planTimer ??= Timer(const Duration(milliseconds: 300), flushPlan);
+  }
+
+  void flushPlan() {
+    _planTimer?.cancel();
+    _planTimer = null;
+    if (_planDue) _sendPlan();
+    _planDue = false;
+  }
+
+  void _sendPlan() => Native.call('plan', jsonEncode({
+        'notes': [for (final n in buildPlan(_s, Clock.now(), days: 10, bellLine: Content.bellLine)) n.toJson()],
         'gap': _s.bells.gap,
         'labels': {for (final e in {'begin': 'Begin', 'snooze': 'In 10 min', 'cancel': 'Cancel', 'open': 'Open Smriti'}.entries) e.key: tr(e.value),
           'turnOn': lt('Turn on now'), 'keepOff': lt('Keep off'), 'cancelOff': lt('Cancel'), 'change': lt('Change'),
@@ -146,9 +163,28 @@ class Store extends ChangeNotifier {
         'widget': _widgetData(),
       }));
 
+  /// The yogi's mood and words at each moment they can change, for two days ahead.
   Map<String, Object?> _widgetData() {
-    final w = widgetState(_s, Clock.now());
-    return {'mood': w.mood.name, 'status': w.status, 'chip': w.chip, 'target': w.target?.id ?? '', 'lang': _s.prefs.language, 'day': iso(Clock.today())};
+    final now = Clock.now(), today = dayOf(now), times = <DateTime>{now};
+    for (var i = 0; i <= 2; i++) {
+      final day = plusDays(today, i);
+      times.add(at(day, 0));
+      for (final d in _s.drills) {
+        if (d.enabled && d.runsOn(day)) times.addAll([at(day, d.minute + 1), at(day, d.minute).add(Duration(minutes: d.duration > 10 ? d.duration : 10))]);
+      }
+    }
+    final m = _s.masterOff;
+    if (m != null) times.addAll([fromMs(m.start), if (m.end != 0) fromMs(m.end)]);
+    final list = [for (final t in times) if (!t.isBefore(now)) t]..sort();
+    return {
+      'lang': _s.prefs.language,
+      'labels': {'teaching': _s.prefs.language == 'hi' ? 'बापदादा की शिक्षा' : tr("BapDada's teaching"),
+        for (final p in ['AMRIT VELA', 'MORNING', 'MIDDAY', 'AFTERNOON', 'EVENING', 'NIGHT']) p: tr('MURLI POINT · $p')},
+      'moments': [for (final t in list) () {
+        final w = widgetState(_s, t);
+        return {'at': t.millisecondsSinceEpoch, 'mood': w.mood.name, 'status': tr(w.status), 'chip': tr(w.chip), 'target': w.target?.id ?? ''};
+      }()],
+    };
   }
 
   /// A button on a notification, pressed while the app was closed.

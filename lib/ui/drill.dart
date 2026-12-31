@@ -80,10 +80,12 @@ class _DrillHostState extends State<DrillHost> with WidgetsBindingObserver {
     final s = _store.s, id = a['id'] as String? ?? s.active?.drillId, stage = a['stage'] as int? ?? 0, recents = a['recents'] == true;
     final d = _store.find(id);
     if (d == null) return _close();
+    if (_store.ios) Native.call('drillShown', id);
+    final office = a['office'] is bool ? a['office'] as bool : liveMode(s, Clock.now()) == LiveMode.office;
     if (s.active?.drillId == id) {
       setState(() { _id = id; _stage = _Stage.session; });   // already running: always return to it
     } else if (stage == 1 && !recents) {
-      _store.startSession(d, a['office'] == true);
+      _store.startSession(d, office);
       setState(() { _id = id; _stage = _Stage.session; });
     } else if (stage != 0 || (s.masterOff?.isOff(Clock.ms()) ?? false)) {
       _close();   // that drill has ended since, or Smriti is off
@@ -93,7 +95,7 @@ class _DrillHostState extends State<DrillHost> with WidgetsBindingObserver {
       if (_closeIfExpired()) return;
       if (a['direct'] == true) {
         // Opened straight from the alarm, with no notification: the gentle cue comes from here.
-        if (s.prefs.sound) Native.call('chime');
+        if (s.prefs.sound) Native.call('chime', _store.s.prefs.notifSound);
         if (s.prefs.vibration) Native.call('haptic', 'taps');
       }
     }
@@ -120,7 +122,7 @@ class _DrillHostState extends State<DrillHost> with WidgetsBindingObserver {
     final p = _store.s.prefs;
     setState(() => _stage = _Stage.complete);
     _store.completeSession(d.id, sec);
-    if (!office && p.sound) Native.call('chime');
+    if (!office && p.sound) Native.call('chime', _store.s.prefs.notifSound);
     if (p.vibration && p.haptics) Native.call('haptic', office ? 'pulseLong' : 'pulse');
     _ringing();
   }

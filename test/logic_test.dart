@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smriti/data/catalogue.dart';
@@ -106,5 +107,13 @@ void main() {
     final s = compact(base().copyWith(active: ActiveSession(drillId: 'seed-panch-am', startedAt: start, pausedAt: start + 250000)), now);
     expect(s.active, null);
     expect(s.completions.single.full, true);
+  });
+
+  test('the iPhone widgets hold identical copies of the shared texts and pictures', () {
+    void same(String a, String b) => expect(File(a).readAsBytesSync(), File(b).readAsBytesSync(), reason: b);
+    same('assets/widget/drill_points_hi.json', 'ios/SmritiWidgets/drill_points_hi.json');
+    for (final m in Mood.values) {
+      same('assets/yogi/${m.name}.webp', 'ios/SmritiWidgets/${m.name}.webp');
+    }
   });
 }
