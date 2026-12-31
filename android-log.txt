@@ -1,0 +1,67 @@
+12-31 02:01:58.710  2768  2768 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 02:01:58.711  2768  2768 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 02:01:58.711  2768  2768 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-31 02:01:58.713  2768  2768 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 02:01:58.960  2768  2768 I .smriti.flutter: AssetManager2(0x70f39949a638) locale list changing from [] to [en-US]
+12-31 02:01:59.310  2768  2768 I .smriti.flutter: AssetManager2(0x70f399493f18) locale list changing from [] to [en-US]
+12-31 02:01:59.354  2768  2768 I .smriti.flutter: AssetManager2(0x70f39949c898) locale list changing from [] to [en-US]
+12-31 02:01:59.364  2768  2768 W .smriti.flutter: type=1400 audit(0.0:5): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=16314 scontext=u:r:untrusted_app:s0:c216,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 02:02:00.379  2768  2798 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:02:06.946  2768  2768 I .smriti.flutter: AssetManager2(0x70f3994b4f38) locale list changing from [] to [en-US]
+12-31 02:02:06.947  2768  2768 I .smriti.flutter: AssetManager2(0x70f3994b48f8) locale list changing from [] to [en-US]
+12-31 02:02:06.948  2768  2768 I .smriti.flutter: AssetManager2(0x70f3994b3638) locale list changing from [] to [en-US]
+12-31 02:02:06.948  2768  2768 I .smriti.flutter: AssetManager2(0x70f3994b1d38) locale list changing from [] to [en-US]
+12-31 02:02:06.950  2768  2768 W .smriti.flutter: Failed to find entry 'classes.dex': Entry not found
+12-31 02:02:08.391  2768  2768 I .smriti.flutter: AssetManager2(0x70f3994b0d98) locale list changing from [] to [en-US]
+12-31 02:02:08.402  2768  2768 I .smriti.flutter: AssetManager2(0x70f3994b1a18) locale list changing from [] to [en-US]
+12-31 02:02:08.891   680   815 I ImeTracker: app.smriti.flutter:dcad8964: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-31 02:02:08.899  2768  2768 I ImeTracker: app.smriti.flutter:dcad8964: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-31 02:02:11.079   680  2325 I ImeTracker: app.smriti.flutter:1336d511: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+12-31 02:02:11.079   680  2325 I ImeTracker: app.smriti.flutter:1336d511: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-31 02:02:11.131  3157  3157 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 02:02:12.552  3497  3497 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 02:02:12.555  3497  3497 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 02:02:12.555  3497  3497 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-31 02:02:12.564  3497  3497 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 02:02:12.925  3497  3497 I .smriti.flutter: AssetManager2(0x70f39949a638) locale list changing from [] to [en-US]
+12-31 02:02:13.513  3497  3497 I .smriti.flutter: AssetManager2(0x70f3994951d8) locale list changing from [] to [en-US]
+12-31 02:02:13.575  3497  3497 I .smriti.flutter: AssetManager2(0x70f39949ced8) locale list changing from [] to [en-US]
+12-31 02:02:13.576  3497  3497 W .smriti.flutter: type=1400 audit(0.0:6): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=16314 scontext=u:r:untrusted_app:s0:c216,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 02:02:13.708  3497  3573 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:02:17.929  3497  3497 I .smriti.flutter: AssetManager2(0x70f3994b0a78) locale list changing from [] to [en-US]
+12-31 02:02:17.930  3497  3497 I .smriti.flutter: AssetManager2(0x70f3994b3638) locale list changing from [] to [en-US]
+12-31 02:02:17.930  3497  3497 I .smriti.flutter: AssetManager2(0x70f3994b2cd8) locale list changing from [] to [en-US]
+12-31 02:02:17.931  3497  3497 I .smriti.flutter: AssetManager2(0x70f3994b29b8) locale list changing from [] to [en-US]
+12-31 02:02:17.991  3497  3497 W .smriti.flutter: Failed to find entry 'classes.dex': Entry not found
+12-31 02:02:18.610  3497  3497 I .smriti.flutter: AssetManager2(0x70f3994b16f8) locale list changing from [] to [en-US]
+12-31 02:02:18.616  3497  3497 I .smriti.flutter: AssetManager2(0x70f3994b93f8) locale list changing from [] to [en-US]
+12-31 02:02:19.068   680   815 I ImeTracker: app.smriti.flutter:3344379a: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-31 02:02:19.071  3497  3497 I ImeTracker: app.smriti.flutter:3344379a: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-31 02:02:26.492  3808  3808 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 02:02:26.502   680   774 I ImeTracker: app.smriti.flutter:a71bbb5b: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+12-31 02:02:26.502   680   774 I ImeTracker: app.smriti.flutter:a71bbb5b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-31 02:02:26.708   680   707 W ActivityTaskManager: Unable to send transaction to client proc app.smriti.flutter: no app thread
+12-31 02:02:28.524  4238  4238 I .smriti.flutter: Using CollectorTypeCMC GC.
+12-31 02:02:28.525  4238  4238 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+12-31 02:02:28.525  4238  4238 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-31 02:02:28.533  4238  4238 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+12-31 02:02:28.748  4238  4238 I .smriti.flutter: AssetManager2(0x70f39949a638) locale list changing from [] to [en-US]
+12-31 02:02:29.282  4238  4238 I .smriti.flutter: AssetManager2(0x70f399491038) locale list changing from [] to [en-US]
+12-31 02:02:29.359  4238  4238 I .smriti.flutter: AssetManager2(0x70f39949c578) locale list changing from [] to [en-US]
+12-31 02:02:29.364  4238  4238 W .smriti.flutter: type=1400 audit(0.0:17): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=16314 scontext=u:r:untrusted_app:s0:c216,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+12-31 02:02:29.431  4238  4266 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:02:31.645  4238  4238 I .smriti.flutter: AssetManager2(0x70f39949fa98) locale list changing from [] to [en-US]
+12-31 02:02:31.646  4238  4238 I .smriti.flutter: AssetManager2(0x70f39949af98) locale list changing from [] to [en-US]
+12-31 02:02:31.646  4238  4238 I .smriti.flutter: AssetManager2(0x70f39949e4b8) locale list changing from [] to [en-US]
+12-31 02:02:31.647  4238  4238 I .smriti.flutter: AssetManager2(0x70f3994a0718) locale list changing from [] to [en-US]
+12-31 02:02:31.648  4238  4238 W .smriti.flutter: Failed to find entry 'classes.dex': Entry not found
+12-31 02:02:31.790  4238  4238 I .smriti.flutter: AssetManager2(0x70f3994a2018) locale list changing from [] to [en-US]
+12-31 02:02:31.792  4238  4238 I .smriti.flutter: AssetManager2(0x70f3994a16b8) locale list changing from [] to [en-US]
+12-31 02:02:31.845  4238  4238 I .smriti.flutter: AssetManager2(0x70f3994a3918) locale list changing from [] to [en-US]
+12-31 02:02:31.904  4238  4238 I .smriti.flutter: AssetManager2(0x70f3994a1398) locale list changing from [] to [en-US]
+12-31 02:02:31.978  4238  4419 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-31 02:02:35.098  4238  4494 E .smriti.flutter: Failed to query component interface for required system resources: 6
+12-31 02:02:35.164  4238  4238 I flutter : scene supremesoul: ready after 763 ms
+12-31 02:02:38.423   680   815 I ImeTracker: app.smriti.flutter:605353e6: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-31 02:02:38.665  4238  4238 I ImeTracker: app.smriti.flutter:605353e6: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-31 02:02:38.993  4238  4242 I .smriti.flutter: Background concurrent mark compact GC freed 4753KB AllocSpace bytes, 39(1144KB) LOS objects, 49% free, 4540KB/9080KB, paused 269us,12.290ms total 257.959ms
