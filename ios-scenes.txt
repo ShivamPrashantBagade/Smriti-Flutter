@@ -1,0 +1,48 @@
+Timestamp               Ty Process[PID:TID]
+2027-01-01 06:44:12.228 Df Runner[9908:8b39] (Flutter) flutter: scene supremesoul: ready after 8149 ms
+2027-01-01 06:44:18.244 Df Runner[9908:8b39] (Foundation) SMRITI scene supremesoul 43.7 fps
+2027-01-01 06:44:24.245 Df Runner[9908:8b39] (Foundation) SMRITI scene supremesoul 55.2 fps
+2027-01-01 06:44:30.248 Df Runner[9908:8b39] (Foundation) SMRITI scene supremesoul 55.6 fps
+2027-01-01 06:44:36.251 Df Runner[9908:8b39] (Foundation) SMRITI scene supremesoul 51.3 fps
+2027-01-01 06:44:42.253 Df Runner[9908:8b39] (Foundation) SMRITI scene supremesoul 41.2 fps
+2027-01-01 06:44:56.274 Df Runner[11532:9c5c] (Flutter) flutter: scene paramdham: ready after 5282 ms
+2027-01-01 06:45:02.279 Df Runner[11532:9c5c] (Foundation) SMRITI scene paramdham 22.5 fps
+2027-01-01 06:45:08.296 Df Runner[11532:9c5c] (Foundation) SMRITI scene paramdham 29.2 fps
+2027-01-01 06:45:14.283 Df Runner[11532:9c5c] (Foundation) SMRITI scene paramdham 27.7 fps
+2027-01-01 06:45:20.284 Df Runner[11532:9c5c] (Foundation) SMRITI scene paramdham 29.3 fps
+2027-01-01 06:45:26.295 Df Runner[11532:9c5c] (Foundation) SMRITI scene paramdham 28.3 fps
+2027-01-01 06:45:36.571 Df Runner[12943:ac3a] (Flutter) flutter: scene panch: ready after 3153 ms
+2027-01-01 06:45:42.586 Df Runner[12943:ac3a] (Foundation) SMRITI scene panch 25.2 fps
+2027-01-01 06:45:48.583 Df Runner[12943:ac3a] (Foundation) SMRITI scene panch 29.8 fps
+2027-01-01 06:45:54.585 Df Runner[12943:ac3a] (Foundation) SMRITI scene panch 29.8 fps
+2027-01-01 06:46:00.586 Df Runner[12943:ac3a] (Foundation) SMRITI scene panch 29.7 fps
+2027-01-01 06:46:06.593 Df Runner[12943:ac3a] (Foundation) SMRITI scene panch 29.0 fps
+2027-01-01 06:46:14.745 Df Runner[15002:c0b0] (Flutter) flutter: scene panch2: ready after 1704 ms
+2027-01-01 06:46:20.746 Df Runner[15002:c0b0] (Foundation) SMRITI scene panch2 25.0 fps
+2027-01-01 06:46:26.746 Df Runner[15002:c0b0] (Foundation) SMRITI scene panch2 30.0 fps
+2027-01-01 06:46:32.750 Df Runner[15002:c0b0] (Foundation) SMRITI scene panch2 29.7 fps
+2027-01-01 06:46:38.749 Df Runner[15002:c0b0] (Foundation) SMRITI scene panch2 29.3 fps
+2027-01-01 06:46:44.752 Df Runner[15002:c0b0] (Foundation) SMRITI scene panch2 29.5 fps
+2027-01-01 06:46:50.770 Df Runner[15002:c0b0] (Foundation) SMRITI scene panch2 29.5 fps
+2027-01-01 06:47:23.068 Df Runner[16370:e155] (Flutter) flutter: scene 3swaroop: ready after 1932 ms
+2027-01-01 06:47:29.073 Df Runner[16370:e155] (Foundation) SMRITI scene 3swaroop 11.8 fps
+2027-01-01 06:47:35.074 Df Runner[16370:e155] (Foundation) SMRITI scene 3swaroop 59.2 fps
+2027-01-01 06:47:41.076 Df Runner[16370:e155] (Foundation) SMRITI scene 3swaroop 58.0 fps
+2027-01-01 06:47:47.076 Df Runner[16370:e155] (Foundation) SMRITI scene 3swaroop 59.0 fps
+2027-01-01 06:47:53.077 Df Runner[16370:e155] (Foundation) SMRITI scene 3swaroop 58.5 fps
+2027-01-01 06:47:59.078 Df Runner[16370:e155] (Foundation) SMRITI scene 3swaroop 59.6 fps
+2027-01-01 06:48:11.101 Df Runner[19573:f0da] (Flutter) flutter: scene sakash: ready after 3866 ms
+2027-01-01 06:48:17.943 Df Runner[19573:f0da] (Foundation) SMRITI scene sakash 26.8 fps
+2027-01-01 06:48:23.940 Df Runner[19573:f0da] (Foundation) SMRITI scene sakash 44.1 fps
+2027-01-01 06:48:29.941 Df Runner[19573:f0da] (Foundation) SMRITI scene sakash 45.2 fps
+2027-01-01 06:48:35.941 Df Runner[19573:f0da] (Foundation) SMRITI scene sakash 39.2 fps
+2027-01-01 06:48:41.943 Df Runner[19573:f0da] (Foundation) SMRITI scene sakash 47.5 fps
+2027-01-01 06:48:47.945 Df Runner[19573:f0da] (Foundation) SMRITI scene sakash 27.7 fps
+2027-01-01 06:48:53.954 Df Runner[19573:f0da] (Foundation) SMRITI scene sakash 49.1 fps
+2027-01-01 06:49:02.551 Df Runner[21405:10315] (Flutter) flutter: scene farishta: ready after 1940 ms
+2027-01-01 06:49:08.551 Df Runner[21405:10315] (Foundation) SMRITI scene farishta 29.5 fps
+2027-01-01 06:49:14.552 Df Runner[21405:10315] (Foundation) SMRITI scene farishta 29.7 fps
+2027-01-01 06:49:20.553 Df Runner[21405:10315] (Foundation) SMRITI scene farishta 29.5 fps
+2027-01-01 06:49:26.553 Df Runner[21405:10315] (Foundation) SMRITI scene farishta 29.5 fps
+2027-01-01 06:49:32.557 Df Runner[21405:10315] (Foundation) SMRITI scene farishta 29.2 fps
+2027-01-01 06:49:38.556 Df Runner[21405:10315] (Foundation) SMRITI scene farishta 29.0 fps

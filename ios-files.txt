@@ -1,0 +1,12 @@
+/Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/C4B8F132-EBE0-4999-9776-A48CB87386A5/Library/Application Support:
+total 128
+drwxr-xr-x   4 runner  staff    128 Jan  1 06:49 .
+drwxr-xr-x  10 runner  staff    320 Jan  1 06:44 ..
+-rw-r--r--   1 runner  staff  60955 Jan  1 06:49 plan.json
+-rw-r--r--   1 runner  staff   1675 Jan  1 06:48 smriti.json
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/C4B8F132-EBE0-4999-9776-A48CB87386A5/Library/Sounds:
+total 9760
+drwxr-xr-x   3 runner  staff       96 Jan  1 06:43 .
+drwxr-xr-x  10 runner  staff      320 Jan  1 06:44 ..
+-rw-r--r--   1 runner  staff  4996096 Jan  1 06:43 bell-bell1-3-1.wav
