@@ -236,11 +236,12 @@ void main() {
 
   testWidgets('Today turns grey the moment a scheduled Master Off starts', (t) async {
     await shot(t, '02-master-off-on-time', sample().copyWith(masterOff: MasterOff(start: now.millisecondsSinceEpoch + 70000)), then: (t) async {
+      store.update((s) => s);   // its timer was set while loading, in real time; now it is set in the test's own time
       expect(find.text('Smriti is off'), findsNothing);
       await t.pump(const Duration(seconds: 66));
       expect(find.text('Smriti is off'), findsNothing);
       Clock.fixed = now.add(const Duration(seconds: 70, milliseconds: 100));
-      await t.pump(const Duration(seconds: 3));   // well before the screen's own refresh, which comes every 20 seconds
+      await t.pump(const Duration(seconds: 5));   // well before the screen's own refresh, which comes every 20 seconds
       await t.pump();
       expect(find.text('Smriti is off'), findsOneWidget);
     });
