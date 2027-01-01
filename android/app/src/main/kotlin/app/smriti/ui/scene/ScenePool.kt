@@ -289,7 +289,8 @@ object ScenePool {
                 override fun onConsoleMessage(m: android.webkit.ConsoleMessage): Boolean {
                     if (m.messageLevel() == android.webkit.ConsoleMessage.MessageLevel.ERROR && m.message().startsWith("Uncaught")) {
                         android.util.Log.w("SMRITI", "scene $url: ${m.message()} (line ${m.lineNumber()})")
-                        bridge.onCannot()
+                        // Something this web view lacks will fail every time; any other error only ends this drill's picture.
+                        if (Regex("webgl|SyntaxError|is not a function|is not defined", RegexOption.IGNORE_CASE).containsMatchIn(m.message())) bridge.onCannot() else bridge.fail()
                     }
                     return true
                 }

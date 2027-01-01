@@ -367,9 +367,10 @@ window.EARTH_TEXTURE = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     return { cv, R, draw(a) { if (!ok) return false; gl.uniform1f(rot, a); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); return true; } };
   }
   function drawEarth(c, t, cx, cy, R) {
-    if (EARTH.gpu === undefined) {   // exactly as many points as the screen shows
-      const r = Math.round(R * Math.min(1.25, c.getTransform().a || 1)); EARTH.gpu = gpuEarth(EARTH.image, r, Math.ceil((H - (cy - R - 1)) * r / R));
-    }
+    const shown = c.getTransform().a;
+    if (!(shown > 0.05)) return;                                    // loaded while the screen is locked: it has no size yet
+    const want = Math.round(R * Math.min(1.25, shown));             // exactly as many points as the screen shows
+    if (EARTH.gpu === undefined || (EARTH.gpu && EARTH.gpu.R !== want)) EARTH.gpu = gpuEarth(EARTH.image, want, Math.ceil((H - (cy - R - 1)) * want / R));
     if (EARTH.gpu && !EARTH.gpu.draw(TAU * (t / LOOP))) EARTH.gpu = null;
     if (EARTH.gpu) {
       const k = EARTH.gpu.R / R, e = EARTH.gpu.cv; norm(c);
