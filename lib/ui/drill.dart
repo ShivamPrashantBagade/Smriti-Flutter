@@ -278,6 +278,7 @@ class _SessionScreenState extends State<SessionScreen> with WidgetsBindingObserv
   Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
     if (state == AppLifecycleState.resumed && _away) {
       _away = false;
+      LiveScene.back();
       _last = Clock.ms();
       _run();
     }

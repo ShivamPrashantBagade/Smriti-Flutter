@@ -21,10 +21,19 @@ class LiveScene extends StatefulWidget {
   /// Screenshots and tests have no web view: they show the poster.
   static bool posterOnly = false;
 
-  /// Holds every live picture still at once, without waiting for a frame (the app has just left the screen).
+  /// The app has just left the screen: every live picture stops at once, without waiting for a frame. Its still picture
+  /// covers it from now on, because the phone may throw away what a hidden picture had drawn.
   static void hold() {
     for (final s in _LiveSceneState._all) {
       s._tell('playing', {'on': false});
+      s._hold();
+    }
+  }
+
+  /// The app is back: the live picture is loaded afresh behind the still one, which stays until the drill goes on.
+  static void back() {
+    for (final s in _LiveSceneState._all) {
+      if (s._covered) s._tell('again');
     }
   }
 
@@ -42,7 +51,7 @@ class _LiveSceneState extends State<LiveScene> {
 
   MethodChannel? _ch;
   int _token = -1;
-  bool _ready = false, _gone = false, _late = false, _failed = false, _again = false;
+  bool _ready = false, _gone = false, _late = false, _failed = false, _again = false, _covered = false;
   final _since = Stopwatch()..start();
   Timer? _wait;
 
@@ -74,6 +83,8 @@ class _LiveSceneState extends State<LiveScene> {
     if (_onStage.remove(_token) != null) _tell('hide');
     super.dispose();
   }
+
+  void _hold() => setState(() { _covered = _late = true; _gone = false; });
 
   Future<void> _tell(String what, [Map<String, Object?> more = const {}]) async {
     try {
@@ -111,6 +122,10 @@ class _LiveSceneState extends State<LiveScene> {
   void didUpdateWidget(LiveScene old) {
     super.didUpdateWidget(old);
     if (old.playing != widget.playing) _tell('playing', {'on': widget.playing});
+    if (widget.playing && !old.playing && _covered) {
+      _covered = false;
+      if (_ready) _tell('seek', {'ms': widget.timeMs?.call() ?? 0});
+    }
   }
 
   @override
@@ -127,7 +142,7 @@ class _LiveSceneState extends State<LiveScene> {
       else
         AndroidView(viewType: 'smriti/scene', creationParams: args, creationParamsCodec: codec, onPlatformViewCreated: _created, hitTestBehavior: PlatformViewHitTestBehavior.transparent),
       if (!_gone)
-        IgnorePointer(child: AnimatedOpacity(opacity: _ready ? 0 : 1, duration: Duration(milliseconds: widget.showPoster || _late ? 500 : 250), onEnd: () => setState(() => _gone = _ready),
+        IgnorePointer(child: AnimatedOpacity(opacity: _ready && !_covered ? 0 : 1, duration: Duration(milliseconds: widget.showPoster || _late ? 500 : 250), onEnd: () => setState(() => _gone = _ready && !_covered),
             child: widget.showPoster ? Image.asset(s.poster, fit: BoxFit.cover)
                 : ColoredBox(color: Colors.black, child: AnimatedOpacity(opacity: _late ? 1 : 0, duration: const Duration(milliseconds: 700),
                     child: Image(image: _still, fit: BoxFit.cover, gaplessPlayback: true))))),

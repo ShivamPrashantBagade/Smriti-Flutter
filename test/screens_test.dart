@@ -199,6 +199,26 @@ void main() {
     expect((sent.last.method, sent.last.arguments['ms']), ('seek', 42000));
     expect(find.byType(Image), findsNothing);
 
+    // Left for another app and back: the still picture stays until the drill goes on, then the scene follows from there
+    await t.pumpWidget(scene('session'));
+    await t.pump(const Duration(seconds: 1));
+    LiveScene.hold();
+    expect((sent.last.method, sent.last.arguments['on']), ('playing', false));
+    await t.pumpWidget(scene('session', playing: false));
+    await t.pump(const Duration(seconds: 1));
+    expect(find.byType(Image), findsOneWidget);
+    LiveScene.back();
+    expect(sent.last.method, 'again');
+    await native('reload', second);
+    await native('ready', second);
+    await t.pump(const Duration(seconds: 1));
+    expect(find.byType(Image), findsOneWidget);
+    await t.pumpWidget(scene('session'));
+    await t.pump(const Duration(seconds: 1));
+    await t.pump();
+    expect((sent.last.method, sent.last.arguments['ms']), ('seek', 42000));
+    expect(find.byType(Image), findsNothing);
+
     await native('fail', second);
     expect(find.byType(SceneStills), findsOneWidget);
     await t.pumpWidget(const SizedBox());

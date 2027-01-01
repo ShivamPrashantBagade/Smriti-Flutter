@@ -13,17 +13,18 @@ seed() {
 music() { adb shell dumpsys audio | grep "AudioPlaybackConfiguration" | grep "u/pid:$(adb shell stat -c %u /data/data/$P | tr -d '\r')/" | grep -q "state:started" && echo playing || echo silent; }
 paused() { adb shell cat $D/smriti.json | python3 -c "import json,sys; a=json.load(sys.stdin).get('active'); print('ended' if not a else 'paused' if a['pausedAt'] else 'running')"; }
 is() { if [ "$2" = "$3" ]; then echo "RESULT ok: $1 ($2)"; else echo "RESULT WRONG: $1: $2, not $3"; FAIL=1; fi; }
-seed supremesoul; sleep 25
+seed ${SCENE:-sakash}; sleep 25
 is "in the drill, music" "$(music)" playing; is "in the drill, clock" "$(paused)" running; adb exec-out screencap -p > smoke/1-drill.png
 adb shell input keyevent POWER; sleep 6
 is "screen locked, music" "$(music)" playing; is "screen locked, clock" "$(paused)" running
-adb shell input keyevent POWER; sleep 6
+adb shell input keyevent POWER; sleep 6; adb exec-out screencap -p > smoke/1b-unlocked.png
 adb shell input keyevent HOME; sleep 3
 is "another app in front, music" "$(music)" silent; is "another app in front, clock" "$(paused)" paused
 sleep 20; adb shell am start -a android.settings.SETTINGS; sleep 5; is "later, music" "$(music)" silent; is "later, clock" "$(paused)" paused
 adb shell input keyevent APP_SWITCH; sleep 3; adb exec-out screencap -p > smoke/2-recents.png
 adb shell am start -n $P/app.smriti.ui.drill.DrillActivity --es drill_id t --ei stage 2; sleep 8
 is "back in the drill, music" "$(music)" silent; adb exec-out screencap -p > smoke/3-back.png
+adb shell input tap 540 2117; sleep 9; is "resumed, music" "$(music)" playing; is "resumed, clock" "$(paused)" running; adb exec-out screencap -p > smoke/3b-resumed.png
 while [ "$(date +%S)" -lt 5 ] || [ "$(date +%S)" -gt 15 ]; do sleep 1; done
 seed off:1; sleep 22; adb exec-out screencap -p > smoke/4-before-off.png
 while [ "$(date +%S)" -gt 5 ]; do sleep .2; done; sleep 2; date; adb exec-out screencap -p > smoke/5-two-seconds-after-off.png

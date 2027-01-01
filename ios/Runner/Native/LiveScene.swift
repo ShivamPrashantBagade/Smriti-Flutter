@@ -62,6 +62,7 @@ private final class LiveSceneView: NSObject, FlutterPlatformView, WKScriptMessag
     box.backgroundColor = .black
     channel.setMethodCallHandler { [weak self] c, r in
       if c.method == "playing" { self?.playing = c.arguments as? Bool ?? true; self?.apply() }
+      if c.method == "again" { self?.again() }
       if c.method == "seek", let ms = (c.arguments as? NSNumber)?.int64Value { self?.js("window.SmritiLive && SmritiLive.seek && SmritiLive.seek(\(ms))") }
       r(nil)
     }

@@ -115,12 +115,15 @@ class SceneHost(
         again("memory low")
     }
 
-    private fun again(why: String) {
+    /** Back on screen: Android may have thrown away what the hidden picture had drawn. */
+    fun back() = again("back on screen", 300)
+
+    private fun again(why: String, after: Long = 700) {
         val s = scene ?: return
         Log.i("SMRITI", "scene $id loaded again ($why), level $level")
         send("reload")
         // Flutter fades the scene's still picture in first, so nothing goes black meanwhile.
-        box.postDelayed({ if (scene === s && !over) { box.removeAllViews(); scene = null; start { ScenePool.reload(ctx, s, url()) } } }, 700)
+        box.postDelayed({ if (scene === s && !over) { box.removeAllViews(); scene = null; start { ScenePool.reload(ctx, s, url()) } } }, after)
     }
 
     private fun fail() {
@@ -163,6 +166,7 @@ class SceneStage(private val activity: Activity, messenger: BinaryMessenger) : M
             // A screen that has given way to the next one no longer has a say.
             "playing" -> if (mine == token) host?.play(call.argument<Boolean>("on") == true)
             "seek" -> if (mine == token) host?.seek(call.argument<Number>("ms") ?: 0)
+            "again" -> if (mine == token) host?.back()
             "hide" -> if (mine == token) { host?.close(); host = null }
             else -> return result.notImplemented()
         }
@@ -199,6 +203,7 @@ private class LiveSceneView(ctx: Context, messenger: BinaryMessenger, viewId: In
         when (call.method) {
             "playing" -> { host.play(call.arguments == true); result.success(null) }
             "seek" -> { host.seek(call.arguments as? Number ?: 0); result.success(null) }
+            "again" -> { host.back(); result.success(null) }
             else -> result.notImplemented()
         }
     }
