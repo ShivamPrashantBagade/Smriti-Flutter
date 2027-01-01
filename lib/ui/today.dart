@@ -74,7 +74,7 @@ class _TodayState extends State<_Today> {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.c, store = context.store, st = store.s, now = widget.now, ms = now.millisecondsSinceEpoch;
+    final c = context.c, store = context.store, st = store.s, now = Clock.now(), ms = now.millisecondsSinceEpoch;   // not [widget.now]: a change such as Master Off starting may come in between
     final m = st.masterOff, off = m?.isOff(ms) ?? false, scheduled = m?.isScheduled(ms) ?? false;
     final items = todayItems(st, now), next = nextDrill(st, now), today = dayOf(now), key = iso(today);
     final done = [for (final i in items) if (i.status == RowStatus.done) i];

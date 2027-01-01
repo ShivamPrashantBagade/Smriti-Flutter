@@ -26,7 +26,7 @@ import 'package:smriti/ui/teaching.dart';
 import 'package:smriti/ui/today.dart';
 
 final now = DateTime(2026, 12, 30, 12, 40), today = dayOf(now);
-final calls = <String>[];
+final calls = <String>[], full = <MethodCall>[];
 late Store store;
 
 AppState sample({bool all = false, Prefs? prefs}) {
@@ -48,6 +48,7 @@ Future<void> shot(WidgetTester t, String name, AppState s, {Widget? home, Widget
   addTearDown(t.view.reset);
   t.binding.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('smriti/native'), (c) async {
     calls.add(c.method);
+    full.add(c);
     return switch (c.method) {
       'load' => {'platform': ios ? 'ios' : 'android', 'state': jsonEncode(s.toJson()), 'history': history(), 'installed': iso(plusDays(today, -40)), 'version': '5.0.0', 'maker': 'Samsung',
         'tips': ['Settings › Battery › Background usage limits', 'Add SMRITI to "Never sleeping apps"', 'Set battery use to Unrestricted'], 'perms': {'notifications': true, 'exactAlarms': true, 'fullScreen': true, 'battery': false, 'directLaunch': true}},
@@ -132,6 +133,7 @@ void main() {
   for (var g = 1; g <= 4; g++) {
     screen('02-today-golden-$g', () => sample(all: true, prefs: g.isEven ? light : null).copyWith(goldCount: g));
   }
+  screen('01-onboarding-drills-hindi', () => sample(prefs: const Prefs(language: 'hi')), home: () => const Scaffold(body: Onboarding(at: Step1.drills)));
   screen('02-today-hindi', () => sample(prefs: const Prefs(onboarded: true, appearance: Appearance.DARK, language: 'hi')));
   screen('02-today-empty', () => const AppState(prefs: Prefs(onboarded: true)));
   screen('02-today-small-phone', sample, size: const Size(360, 640));
@@ -202,6 +204,47 @@ void main() {
     await t.pumpWidget(const SizedBox());
     LiveScene.stage = false;
     LiveScene.posterOnly = true;
+  });
+
+  testWidgets('another app taking over stops the drill and its music, and no time passes', (t) async {
+    final d = starterDrills().first, began = now.millisecondsSinceEpoch - 20000;
+    await shot(t, '04-left-and-back', sample().copyWith(active: ActiveSession(drillId: d.id, startedAt: began)), home: const DrillHost(args: {'stage': 2}), then: (t) async {
+      full.clear();
+      for (final s in [AppLifecycleState.inactive, AppLifecycleState.hidden, AppLifecycleState.paused]) {
+        t.binding.handleAppLifecycleStateChanged(s);
+      }
+      await t.idle();   // no frame is drawn from here on
+      expect([for (final c in full) if (c.method == 'musicPlay') c.arguments], [false]);
+      expect(store.s.active!.isPaused, true);
+      Clock.fixed = now.add(const Duration(minutes: 30));
+      await t.pump(const Duration(seconds: 5));
+      expect(store.s.active?.elapsedMs(Clock.ms()), 20000);
+      expect(calls.last == 'musicLevel', false);
+      for (final s in [AppLifecycleState.hidden, AppLifecycleState.inactive, AppLifecycleState.resumed]) {
+        t.binding.handleAppLifecycleStateChanged(s);
+      }
+      await t.pump(const Duration(seconds: 1));
+      expect(find.textContaining('Paused'), findsOneWidget);
+      full.clear();
+      await t.tap(find.byIcon(Icons.play_arrow_rounded));
+      await t.pump(const Duration(milliseconds: 100));
+      expect([for (final c in full) if (c.method == 'musicPlay') c.arguments], [true]);
+      expect(store.s.active!.elapsedMs(Clock.ms()), 20000);
+    });
+    Clock.fixed = now;
+  });
+
+  testWidgets('Today turns grey the moment a scheduled Master Off starts', (t) async {
+    await shot(t, '02-master-off-on-time', sample().copyWith(masterOff: MasterOff(start: now.millisecondsSinceEpoch + 70000)), then: (t) async {
+      expect(find.text('Smriti is off'), findsNothing);
+      await t.pump(const Duration(seconds: 66));
+      expect(find.text('Smriti is off'), findsNothing);
+      Clock.fixed = now.add(const Duration(seconds: 70, milliseconds: 100));
+      await t.pump(const Duration(seconds: 3));   // well before the screen's own refresh, which comes every 20 seconds
+      await t.pump();
+      expect(find.text('Smriti is off'), findsOneWidget);
+    });
+    Clock.fixed = now;
   });
 
   // Drills

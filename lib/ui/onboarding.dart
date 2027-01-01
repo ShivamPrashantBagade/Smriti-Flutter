@@ -161,6 +161,9 @@ class _OnboardingState extends State<Onboarding> with WidgetsBindingObserver {
         final l = [...st.drills]..sort((a, b) => a.minute.compareTo(b.minute));
         return _frame('Continue', _next, [
           _title('Your drills', 'Eight drills to fill your day with remembrance. You can change these anytime.'),
+          Container(padding: const EdgeInsets.all(14), margin: const EdgeInsets.only(bottom: 16), decoration: BoxDecoration(color: c.primaryContainer, borderRadius: BorderRadius.circular(18)), child: Row(children: [
+            Icon(Icons.add_circle_outline, size: 22, color: c.onPrimaryContainer), gapW(12),
+            Expanded(child: T('You can also create your own drill and choose the time you like.', ts(15, 22, w5), c.onPrimaryContainer))])),
           SCard(pad: const EdgeInsets.symmetric(horizontal: 16, vertical: 4), child: Column(children: [for (final (i, d) in l.indexed) ...[if (i > 0) const RowLine(),
             Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: Row(children: [Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [T(d.name, ts(15, 24, w6), c.ink), T('${fmtTime(d.minute)} · ${d.duration} min', Ty.label, c.inkMuted)])),
               SSwitch(d.enabled, (on) => store.setEnabled(d.id, on))]))]])),

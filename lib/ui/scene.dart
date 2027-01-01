@@ -21,6 +21,13 @@ class LiveScene extends StatefulWidget {
   /// Screenshots and tests have no web view: they show the poster.
   static bool posterOnly = false;
 
+  /// Holds every live picture still at once, without waiting for a frame (the app has just left the screen).
+  static void hold() {
+    for (final s in _LiveSceneState._all) {
+      s._tell('playing', {'on': false});
+    }
+  }
+
   /// This engine draws the Android drill screen, above the scene's own layer.
   static bool stage = false;
   @override
@@ -31,6 +38,7 @@ class _LiveSceneState extends State<LiveScene> {
   static const _stage = MethodChannel('smriti/stage');
   static final _onStage = <int, _LiveSceneState>{};
   static int _tokens = 0;
+  static final _all = <_LiveSceneState>{};
 
   MethodChannel? _ch;
   int _token = -1;
@@ -50,6 +58,7 @@ class _LiveSceneState extends State<LiveScene> {
   @override
   void initState() {
     super.initState();
+    _all.add(this);
     // A drill opens from black into the scene's first frame. When that takes long, its still picture comes in meanwhile.
     if (!widget.showPoster) _wait = Timer(const Duration(seconds: 2), () => setState(() => _late = true));
     if (!LiveScene.stage || LiveScene.posterOnly) return;
@@ -60,6 +69,7 @@ class _LiveSceneState extends State<LiveScene> {
 
   @override
   void dispose() {
+    _all.remove(this);
     _wait?.cancel();
     if (_onStage.remove(_token) != null) _tell('hide');
     super.dispose();

@@ -30,6 +30,9 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 
+/** What follows a change, one after the other, for every screen. */
+private val follow = java.util.concurrent.Executors.newSingleThreadExecutor()
+
 /**
  * The one channel between the Flutter screens and the phone ("smriti/native").
  *
@@ -92,7 +95,9 @@ class Bridge(private val activity: Activity, engine: FlutterEngine) : MethodChan
             }
             "setState" -> {
                 val before = Repo.get(ctx).replace(call.arguments as String, this)
-                Effects.apply(ctx, before, Repo.get(ctx).value)
+                val after = Repo.get(ctx).value
+                // Setting some twenty alarms again takes a weak phone a moment; the screen must not wait for it.
+                follow.execute { runCatching { Effects.apply(ctx, before, after) }.onFailure { ReminderLog.add(ctx, "following a change failed: $it") } }
                 done()
             }
             "history" -> { runCatching { History.catchUp(ctx) }; result.success(History.raw(ctx)) }

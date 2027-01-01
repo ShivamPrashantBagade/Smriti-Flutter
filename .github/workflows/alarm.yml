@@ -1,9 +1,11 @@
-name: Alarm test (Android)
+name: Single test (Android)
 
-# The drill alarm on a locked phone, again and again. "apk" is a release tag to test instead of the current code.
+# alarm: the drill alarm on a locked phone, again and again. leave: switching to another app during a drill, and Master Off on time.
+# "apk" is a release tag to test instead of the current code.
 on:
   workflow_dispatch:
     inputs:
+      test: { type: choice, options: [alarm, leave], default: alarm }
       api: { type: string, default: '35' }
       apk: { type: string, default: '' }
 
@@ -40,6 +42,6 @@ jobs:
           disable-animations: false
           cores: 4
           emulator-options: -no-window -gpu swiftshader_indirect -feature -Vulkan -no-snapshot -noaudio -no-boot-anim
-          script: tool/alarm_android.sh apk/app.apk
+          script: tool/${{ inputs.test }}_android.sh apk/app.apk
       - if: always()
         run: tool/publish_smoke.sh "alarm${{ inputs.apk != '' && '-old' || '' }}" "${{ github.token }}"

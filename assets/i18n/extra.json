@@ -1,6 +1,7 @@
 {
  "note": "Texts added for the Flutter app (Discover collections, iPhone). To be reviewed by a native reader.",
  "strings": {
+    "You can also create your own drill and choose the time you like.": {"hi": "आप अपनी ड्रिल भी बना सकते हैं और उसके लिए अपना मनपसंद समय चुन सकते हैं।", "kn": "ನೀವು ನಿಮ್ಮದೇ ಡ್ರಿಲ್ ಕೂಡ ರಚಿಸಿ, ನಿಮಗೆ ಇಷ್ಟವಾದ ಸಮಯವನ್ನು ಆಯ್ಕೆ ಮಾಡಬಹುದು.", "ta": "உங்கள் சொந்த டிரில்லையும் உருவாக்கி, உங்களுக்குப் பிடித்த நேரத்தைத் தேர்ந்தெடுக்கலாம்.", "te": "మీ స్వంత డ్రిల్‌ను కూడా సృష్టించి, మీకు నచ్చిన సమయాన్ని ఎంచుకోవచ్చు."},
   "Not scheduled": {
    "hi": "निर्धारित नहीं",
    "kn": "ವೇಳಾಪಟ್ಟಿಯಲ್ಲಿಲ್ಲ",

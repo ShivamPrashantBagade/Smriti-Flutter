@@ -16,6 +16,16 @@ class Native {
     return () => _on[event]?.remove(f);
   }
 
+  /// Stops everything being tried out (music, bells, notification sounds) and lets its buttons know.
+  static void quiet() {
+    for (final (stop, kind) in const [('previewStop', 'preview'), ('bellStop', 'bell'), ('notifStop', 'notif')]) {
+      call(stop);
+      for (final f in [...?_on['audioEnded']]) {
+        f(kind);
+      }
+    }
+  }
+
   static Future<T?> call<T>(String m, [Object? a]) async {
     try {
       return await _ch.invokeMethod<T>(m, a);

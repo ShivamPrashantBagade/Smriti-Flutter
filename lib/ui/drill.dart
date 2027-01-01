@@ -235,7 +235,8 @@ class _SessionScreenState extends State<SessionScreen> with WidgetsBindingObserv
   late double _userLevel = _muted ? 0 : 1;
   double _fadeIn = 0, _sent = -1;
   int _now = Clock.ms(), _last = Clock.ms(), _closingAt = 0, _closingSec = 0;
-  bool _done = false;
+  bool _done = false, _away = false;
+  late final Store _store = context.readStore;
   String _endLine = '';
   Timer? _tick;
 
@@ -267,22 +268,51 @@ class _SessionScreenState extends State<SessionScreen> with WidgetsBindingObserv
     super.dispose();
   }
 
-  @override
-  Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
-    // A call or another app taking over pauses the drill; turning the screen off does not.
-    if (state == AppLifecycleState.paused && !widget.active.isPaused && await Native.call<bool>('screenOn') != false && mounted) widget.onPause();
+  /// The drill as it is now. [widget] can be older: nothing on screen is rebuilt while another app shows.
+  ActiveSession get _live {
+    final a = _store.s.active;
+    return a != null && a.startedAt == widget.active.startedAt ? a : widget.active;
   }
 
-  int get _left => math.max(0, _total * 1000 - widget.active.elapsedMs(_now));
+  @override
+  Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
+    if (state == AppLifecycleState.resumed && _away) {
+      _away = false;
+      _last = Clock.ms();
+      _run();
+    }
+    // Another app (or a call) taking over stops the drill and its music at once; turning the screen off does not.
+    if (state == AppLifecycleState.paused && !_away && !_done && await Native.call<bool>('screenOn') != false && mounted) _leave();
+  }
+
+  /// Everything is told directly, because no frame is drawn in the background that would carry the news.
+  void _leave() {
+    _away = true;
+    _tick?.cancel();
+    if (!_music.silent) Native.call('musicPlay', false);
+    LiveScene.hold();
+    if (_closingAt > 0) {   // it was already ending by the user's own choice
+      _done = true;
+      widget.onComplete(_closingSec);
+    } else if (!_live.isPaused) {
+      widget.onPause();
+    }
+  }
+
+  int get _left => math.max(0, _total * 1000 - _live.elapsedMs(_now));
   double get _endK => math.min(_closingAt > 0 ? 1 - ((_now - _closingAt) / _manualMs).clamp(0.0, 1.0) : 1.0, (_left / _fadeMs).clamp(0.0, 1.0));
 
   void _run() {
-    if (!mounted) return;
+    if (!mounted || _away) return;
+    if (!_done && _store.s.active?.startedAt != widget.active.startedAt) {   // ended from outside (paused too long, or another drill began)
+      if (!_music.silent) Native.call('musicPlay', false);
+      return;
+    }
     final now = Clock.ms(), dt = (now - _last).clamp(0, 1000) / 1000;
     _last = now;
     setState(() => _now = now);
     if (!_music.silent) {
-      if (!widget.active.isPaused) _fadeIn = math.min(1, _fadeIn + dt / 3);
+      if (!_live.isPaused) _fadeIn = math.min(1, _fadeIn + dt / 3);
       _userLevel = _muted ? math.max(0, _userLevel - dt / .6) : math.min(1, _userLevel + dt / 3);
       final level = _userLevel * _fadeIn * _endK * _endK;
       if ((level - _sent).abs() > .004) Native.call('musicLevel', _sent = level);
@@ -298,12 +328,12 @@ class _SessionScreenState extends State<SessionScreen> with WidgetsBindingObserv
       return;
     }
     final moving = _closingAt > 0 || _left < _fadeMs + 1000;
-    final fading = !_music.silent && !widget.active.isPaused && (_fadeIn < 1 || (_muted ? _userLevel > 0 : _userLevel < 1));
+    final fading = !_music.silent && !_live.isPaused && (_fadeIn < 1 || (_muted ? _userLevel > 0 : _userLevel < 1));
     _tick = Timer(Duration(milliseconds: moving ? 33 : fading ? 100 : 250), _run);
   }
 
   Future<void> _end() async {
-    final d = widget.d, sec = widget.active.elapsedMs(Clock.ms()) ~/ 1000, min = sec ~/ 60, reached = sec >= d.completeAfterSec;
+    final d = widget.d, sec = _live.elapsedMs(Clock.ms()) ~/ 1000, min = sec ~/ 60, reached = sec >= d.completeAfterSec;
     final pct = (sec * 100 ~/ _total).clamp(0, 100), need = (d.completeAfterSec + 59) ~/ 60;
     final body = reached ? "You've given $pct% of the time. It will be marked complete."
         : min >= 1 ? 'Your $min ${min == 1 ? 'minute still counts' : 'minutes still count'}. Stay $need min in total (80%) to mark it complete.' : 'It will stay on your day for later.';
@@ -324,12 +354,12 @@ class _SessionScreenState extends State<SessionScreen> with WidgetsBindingObserv
 
   @override
   Widget build(BuildContext context) {
-    final c = context.c, d = widget.d, paused = widget.active.isPaused, k = _endK, left = (_left + 999) ~/ 1000;
+    final c = context.c, d = widget.d, paused = _live.isPaused, k = _endK, left = (_left + 999) ~/ 1000;
     final veil = math.max(1 - (_left / 2600).clamp(0.0, 1.0), _closingAt > 0 ? 1 - k : 0.0);
     final invite = _closingAt > 0 ? 1.0 : (1 - (_left - 2000) / (_fadeMs * .6)).clamp(0.0, 1.0);
     final shade = Colors.black;
     return PopScope(canPop: false, onPopInvokedWithResult: (did, _) { if (!did) _end(); }, child: Stack(fit: StackFit.expand, children: [
-      LiveScene(sceneOf(d.theme), playing: !paused, still: !widget.animate, showPoster: false, timeMs: () => widget.active.elapsedMs(Clock.ms())),
+      LiveScene(sceneOf(d.theme), playing: !paused, still: !widget.animate, showPoster: false, timeMs: () => _live.elapsedMs(Clock.ms())),
       DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, stops: const [0, .18, .72, 1],
           colors: [shade.withValues(alpha: .35), Colors.transparent, Colors.transparent, shade.withValues(alpha: .5)]))),
       Opacity(opacity: .15 + .85 * k, child: SafeArea(child: Padding(padding: const EdgeInsets.fromLTRB(24, 16, 24, 32), child: Column(children: [

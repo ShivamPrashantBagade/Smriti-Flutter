@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes a saved state for the smoke tests: smoke_state.py <out.json> [theme-in-progress | alarm:<minutes>]"""
+"""Writes a saved state for the smoke tests: smoke_state.py <out.json> [theme-in-progress | alarm:<minutes> | off:<minutes>]"""
 import json, sys, time
 now = time.localtime(); ms = int(time.time() * 1000); out, what = sys.argv[1], (sys.argv[2:] or [''])[0]
 day = time.strftime('%Y-%m-%d')
@@ -13,6 +13,8 @@ s = {'v': 11, 'drills': drills, 'prefs': {'onboarded': True, 'mode': 'HOME', 'ap
      'journeyStart': day, 'bells': {'enabled': True, 'quiet': False, 'interval': 60}}
 if what.startswith('alarm:'):
     drills.append(drill('alarm', 'Alarm Test Drill', m + int(what[6:]), 3, 'paramdham'))
+elif what.startswith('off:'):
+    s['masterOff'] = {'start': (ms // 60000 + int(what[4:])) * 60000, 'end': 0, 'reason': 'madhuban', 'handled': ms}
 elif what:
     drills.append(drill('t', what + ' drill', m + 100, 5, what))
     s['active'] = {'id': 't', 'start': ms - 4000, 'pausedTotal': 0, 'pausedAt': 0, 'office': False}

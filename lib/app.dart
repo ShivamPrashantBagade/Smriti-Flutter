@@ -162,6 +162,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) _store.resumed();
     if (state == AppLifecycleState.inactive || state == AppLifecycleState.paused) _store.flushPlan();
+    if (state == AppLifecycleState.paused) Native.quiet();   // a preview does not play on in another app
   }
 
   void _message() {
