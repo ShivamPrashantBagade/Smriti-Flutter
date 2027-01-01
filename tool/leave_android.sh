@@ -13,7 +13,9 @@ seed() {
 music() { adb shell dumpsys audio | grep "AudioPlaybackConfiguration" | grep "u/pid:$(adb shell stat -c %u /data/data/$P | tr -d '\r')/" | grep -q "state:started" && echo playing || echo silent; }
 paused() { adb shell cat $D/smriti.json | python3 -c "import json,sys; a=json.load(sys.stdin).get('active'); print('ended' if not a else 'paused' if a['pausedAt'] else 'running')"; }
 is() { if [ "$2" = "$3" ]; then echo "RESULT ok: $1 ($2)"; else echo "RESULT WRONG: $1: $2, not $3"; FAIL=1; fi; }
-seed ${SCENE:-sakash}; sleep 25
+seed ${SCENE:-sakash}
+# No black moments: a picture every second while the scene starts, and while it is loaded again in a lighter form.
+sleep 4; for k in $(seq 10 33); do adb exec-out screencap -p > smoke/start-$k.png; sleep .4; done
 is "in the drill, music" "$(music)" playing; is "in the drill, clock" "$(paused)" running; adb exec-out screencap -p > smoke/1-drill.png
 adb shell input keyevent POWER; sleep 6
 is "screen locked, music" "$(music)" playing; is "screen locked, clock" "$(paused)" running

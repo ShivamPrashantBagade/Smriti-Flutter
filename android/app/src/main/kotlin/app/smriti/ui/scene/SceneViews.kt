@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.webkit.WebView
 import android.widget.FrameLayout
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.BinaryMessenger
@@ -86,9 +87,17 @@ class SceneHost(
     fun seek(ms: Number) { if (!still) js("window.SmritiLive && SmritiLive.seek && SmritiLive.seek(${ms.toLong()})") }
 
     private fun ready() {
+        val s = scene ?: return
         if (!still) js(WATCH)
         apply()
-        send("ready")
+        // The page has drawn, but the phone may not have shown it yet; until it has, there would be only black behind the still
+        // picture. On a locked screen nothing is shown at all, so it does not wait for ever.
+        var told = false
+        val tell = Runnable { if (!told && scene === s && !over) { told = true; send("ready") } }
+        s.view.postVisualStateCallback(1, object : WebView.VisualStateCallback() {
+            override fun onComplete(requestId: Long) { box.postOnAnimation { box.postOnAnimation(tell) } }
+        })
+        box.postDelayed(tell, 4000)
     }
 
     /** The phone can't keep the picture moving: draw it lighter; only when it hardly moves at its lightest, stop it. */
