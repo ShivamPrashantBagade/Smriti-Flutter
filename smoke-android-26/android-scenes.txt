@@ -1,0 +1,121 @@
+06:42:22.010  4922  4922 I flutter : scene supremesoul: ready after 2770 ms
+06:42:25.414  4922  5031 I SMRITI  : scene supremesoul 6.0 fps
+06:42:29.228  4922  5031 I SMRITI  : scene supremesoul 6.8 fps
+06:42:33.232  4922  5031 I SMRITI  : scene supremesoul 6.7 fps
+06:42:33.479  4922  4922 I SMRITI  : scene supremesoul slow: 6.7 fps at level 0
+06:42:33.484  4922  4922 I SMRITI  : scene supremesoul loaded again (lighter), level 1
+06:42:33.484  4922  4922 I flutter : scene supremesoul: reload after 14245 ms
+06:42:35.423  4922  4922 I flutter : scene supremesoul: ready after 16184 ms
+06:42:39.047  4922  5031 I SMRITI  : scene supremesoul 7.2 fps
+06:42:49.937  5145  5145 I flutter : scene paramdham: ready after 4879 ms
+06:42:53.346  5145  5270 I SMRITI  : scene paramdham 4.6 fps
+06:42:57.413  5145  5270 I SMRITI  : scene paramdham 4.9 fps
+06:43:01.229  5145  5270 I SMRITI  : scene paramdham 5.2 fps
+06:43:01.431  5145  5145 I SMRITI  : scene paramdham slow: 5.2 fps at level 0
+06:43:01.432  5145  5145 I SMRITI  : scene paramdham loaded again (lighter), level 1
+06:43:01.432  5145  5145 I flutter : scene paramdham: reload after 16375 ms
+06:43:04.535  5145  5145 I flutter : scene paramdham: ready after 19477 ms
+06:43:08.065  5145  5270 I SMRITI  : scene paramdham 5.9 fps
+06:43:17.379  5379  5379 I flutter : scene panch: ready after 4607 ms
+06:43:20.561  5379  5501 I SMRITI  : scene panch 4.4 fps
+06:43:24.524  5379  5501 I SMRITI  : scene panch 5.0 fps
+06:43:28.694  5379  5501 I SMRITI  : scene panch 5.0 fps
+06:43:28.974  5379  5379 I SMRITI  : scene panch slow: 5.0 fps at level 0
+06:43:28.985  5379  5379 I SMRITI  : scene panch loaded again (lighter), level 1
+06:43:28.986  5379  5379 I flutter : scene panch: reload after 16214 ms
+06:43:32.615  5379  5379 I flutter : scene panch: ready after 19842 ms
+06:43:36.145  5379  5501 I SMRITI  : scene panch 5.9 fps
+06:43:44.789  5568  5568 I flutter : scene panch2: ready after 4141 ms
+06:43:48.201  5568  5688 I SMRITI  : scene panch2 4.6 fps
+06:43:52.045  5568  5688 I SMRITI  : scene panch2 5.2 fps
+06:43:56.284  5568  5688 I SMRITI  : scene panch2 5.0 fps
+06:43:56.540  5568  5568 I SMRITI  : scene panch2 slow: 5.0 fps at level 0
+06:43:56.543  5568  5568 I SMRITI  : scene panch2 loaded again (lighter), level 1
+06:43:56.543  5568  5568 I flutter : scene panch2: reload after 15895 ms
+06:43:59.759  5568  5568 I flutter : scene panch2: ready after 19111 ms
+06:44:03.221  5568  5688 I SMRITI  : scene panch2 6.0 fps
+06:44:11.183  5765  5765 I flutter : scene 3swaroop: ready after 3578 ms
+06:44:13.894  5765  5879 I SMRITI  : scene 3swaroop 3.5 fps
+06:44:17.817  5765  5879 I SMRITI  : scene 3swaroop 4.6 fps
+06:44:21.884  5765  5879 I SMRITI  : scene 3swaroop 4.7 fps
+06:44:22.141  5765  5765 I SMRITI  : scene 3swaroop slow: 4.7 fps at level 0
+06:44:22.142  5765  5765 I SMRITI  : scene 3swaroop loaded again (lighter), level 1
+06:44:22.143  5765  5765 I flutter : scene 3swaroop: reload after 14538 ms
+06:44:24.970  5765  5765 I flutter : scene 3swaroop: ready after 17365 ms
+06:44:28.942  5765  5879 I SMRITI  : scene 3swaroop 5.7 fps
+06:44:37.589  5949  5949 I flutter : scene sakash: ready after 3244 ms
+06:44:39.738  5949  6059 I SMRITI  : scene sakash 3.6 fps
+06:44:43.801  5949  6059 I SMRITI  : scene sakash 6.4 fps
+06:44:47.909  5949  6059 I SMRITI  : scene sakash 6.6 fps
+06:44:48.162  5949  5949 I SMRITI  : scene sakash slow: 6.6 fps at level 0
+06:44:48.167  5949  5949 I SMRITI  : scene sakash loaded again (lighter), level 1
+06:44:48.167  5949  5949 I flutter : scene sakash: reload after 13821 ms
+06:44:50.277  5949  5949 I flutter : scene sakash: ready after 15931 ms
+06:44:53.922  5949  6059 I SMRITI  : scene sakash 8.0 fps
+06:44:57.917  5949  6059 I SMRITI  : scene sakash 5.5 fps
+06:45:03.888  6133  6133 I flutter : scene farishta: ready after 3426 ms
+06:45:07.530  6133  6246 I SMRITI  : scene farishta 3.6 fps
+06:45:11.202  6133  6246 I SMRITI  : scene farishta 4.1 fps
+06:45:15.362  6133  6246 I SMRITI  : scene farishta 3.8 fps
+06:45:15.750  6133  6133 I SMRITI  : scene farishta slow: 3.8 fps at level 0
+06:45:15.755  6133  6133 I SMRITI  : scene farishta loaded again (lighter), level 1
+06:45:15.755  6133  6133 I flutter : scene farishta: reload after 15293 ms
+06:45:19.252  6133  6133 I flutter : scene farishta: ready after 18790 ms
+06:45:22.682  6133  6246 I SMRITI  : scene farishta 5.0 fps
+06:45:32.686  6313  6313 I flutter : scene panch: ready after 4617 ms
+06:45:36.183  6313  6435 I SMRITI  : scene panch 5.8 fps
+06:45:40.251  6313  6435 I SMRITI  : scene panch 6.2 fps
+06:45:44.369  6313  6435 I SMRITI  : scene panch 6.3 fps
+06:45:44.618  6313  6313 I SMRITI  : scene panch slow: 6.3 fps at level 1
+06:45:44.624  6313  6313 I SMRITI  : scene panch loaded again (lighter), level 2
+06:45:44.624  6313  6313 I flutter : scene panch: reload after 16555 ms
+06:45:47.768  6313  6313 I flutter : scene panch: ready after 19699 ms
+06:45:51.280  6313  6435 I SMRITI  : scene panch 6.7 fps
+06:45:55.248  6313  6435 I SMRITI  : scene panch 6.8 fps
+06:45:59.250  6313  6435 I SMRITI  : scene panch 6.7 fps
+06:45:59.361  6313  6313 I SMRITI  : scene panch slow: 6.7 fps at level 2
+06:46:03.247  6313  6435 I SMRITI  : scene panch 6.8 fps
+06:46:07.250  6313  6435 I SMRITI  : scene panch 6.7 fps
+06:46:07.399  6313  6313 I SMRITI  : scene panch slow: 6.7 fps at level 2
+06:46:11.274  6313  6435 I SMRITI  : scene panch 6.7 fps
+06:46:15.254  6313  6435 I SMRITI  : scene panch 7.0 fps
+06:46:15.495  6313  6313 I SMRITI  : scene panch slow: 7.0 fps at level 2
+06:46:19.260  6313  6435 I SMRITI  : scene panch 7.0 fps
+06:46:23.249  6313  6435 I SMRITI  : scene panch 5.2 fps
+06:46:23.685  6313  6313 I SMRITI  : scene panch slow: 5.2 fps at level 2
+06:46:27.252  6313  6435 I SMRITI  : scene panch 3.7 fps
+06:46:31.255  6313  6435 I SMRITI  : scene panch 4.0 fps
+06:46:31.606  6313  6313 I SMRITI  : scene panch slow: 4.0 fps at level 2
+06:46:31.606  6313  6313 I SMRITI  : scene panch: still pictures
+06:46:31.612  6313  6313 I flutter : scene panch: fail after 63543 ms
+06:52:04.088  6629  6629 I flutter : scene paramdham: ready after 3303 ms
+06:52:07.508  6629  6777 I SMRITI  : scene paramdham 5.8 fps
+06:52:11.557  6629  6777 I SMRITI  : scene paramdham 7.9 fps
+06:52:15.469  6629  6777 I SMRITI  : scene paramdham 7.9 fps
+06:52:15.793  6629  6629 I SMRITI  : scene paramdham slow: 7.9 fps at level 1
+06:52:15.797  6629  6629 I SMRITI  : scene paramdham loaded again (lighter), level 2
+06:52:15.798  6629  6629 I flutter : scene paramdham: reload after 15013 ms
+06:52:19.580  6629  6629 I flutter : scene paramdham: ready after 2463 ms
+06:52:23.158  6629  6777 I SMRITI  : scene paramdham 6.8 fps
+06:52:27.308  6629  6777 I SMRITI  : scene paramdham 6.5 fps
+06:52:31.140  6629  6777 I SMRITI  : scene paramdham 6.8 fps
+06:52:31.490  6629  6629 I SMRITI  : scene paramdham slow: 6.8 fps at level 2
+06:52:35.257  6629  6777 I SMRITI  : scene paramdham 6.8 fps
+06:52:39.282  6629  6777 I SMRITI  : scene paramdham 7.0 fps
+06:52:39.537  6629  6629 I SMRITI  : scene paramdham slow: 7.0 fps at level 2
+06:52:43.292  6629  6777 I SMRITI  : scene paramdham 7.0 fps
+06:52:47.153  6629  6777 I SMRITI  : scene paramdham 6.5 fps
+06:52:47.355  6629  6629 I SMRITI  : scene paramdham slow: 6.5 fps at level 2
+06:52:55.530  6905  6905 I flutter : scene farishta: ready after 3726 ms
+06:52:58.683  6905  7022 I SMRITI  : scene farishta 4.0 fps
+06:53:05.302  7065  7065 I flutter : scene paramdham: ready after 3563 ms
+06:53:14.779  7238  7238 I flutter : scene farishta: ready after 3239 ms
+06:53:18.163  7238  7358 I SMRITI  : scene farishta 3.7 fps
+06:53:24.931  7409  7409 I flutter : scene paramdham: ready after 3727 ms
+06:53:29.053  7409  7527 I SMRITI  : scene paramdham 4.9 fps
+06:53:34.214  7577  7577 I flutter : scene farishta: ready after 2708 ms
+06:53:37.543  7577  7691 I SMRITI  : scene farishta 3.2 fps
+06:53:44.345  7732  7732 I flutter : scene paramdham: ready after 3956 ms
+06:53:53.992  7911  7911 I flutter : scene farishta: ready after 3301 ms
+06:53:57.288  7911  8025 I SMRITI  : scene farishta 4.8 fps
+06:54:05.205  8078  8078 I flutter : scene paramdham: ready after 3644 ms

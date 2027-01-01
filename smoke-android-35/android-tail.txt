@@ -1,0 +1,400 @@
+01-01 06:55:54.046  5554  5554 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+01-01 06:55:54.046  5554  5554 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+01-01 06:55:54.046  5554  5554 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+01-01 06:55:54.058  1352  1564 D EGL_emulation: app_time_stats: avg=398.54ms min=18.45ms max=1049.94ms count=3
+01-01 06:55:54.089   568  4174 I AppWidgetServiceImpl: getAppWidgetIds() 0
+01-01 06:55:54.089   568  4174 I AppWidgetServiceImpl: getAppWidgetIds() 0
+01-01 06:55:54.089   568  4174 I AppWidgetServiceImpl: getAppWidgetIds() 0
+01-01 06:55:54.089   568  4174 I BroadcastQueue: BOOT_COMPLETED_BROADCAST_COMPLETION_LATENCY_REPORTED action:android.intent.action.BOOT_COMPLETED dispatchLatency:1 completeLatency:124 dispatchRealLatency:1 completeRealLatency:124 receiversSize:1 userId:0 userType:android.os.usertype.full.SYSTEM
+01-01 06:55:54.090   568  4174 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+01-01 06:55:54.091   568  4174 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+01-01 06:55:54.119  5554  5574 D nativeloader: Load /data/app/~~YLACTVRpUAt2whOySAvK_g==/app.smriti.flutter-NkeZvk-pW4tM2jyrOKfjwQ==/base.apk!/lib/x86_64/libflutter.so using ns clns-7 from class loader (caller=/data/app/~~YLACTVRpUAt2whOySAvK_g==/app.smriti.flutter-NkeZvk-pW4tM2jyrOKfjwQ==/base.apk): ok
+01-01 06:55:54.120   568  4174 D FileUtils: Rounded bytes from 4110749696 to 8000000000
+01-01 06:55:54.124  5554  5576 D skia    : [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+01-01 06:55:54.191   939   985 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#79) android.os.BinderProxy@57ffe72@0
+01-01 06:55:54.194  5554  5577 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+01-01 06:55:54.194  5554  5577 I EGL_emulation: Opening libGLESv2_emulation.so
+01-01 06:55:54.177  5554  5554 W .smriti.flutter: type=1400 audit(0.0:43): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=14332 scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+01-01 06:55:54.207   568   589 V WindowManager: Finish Transition (#79): created at 01-01 06:55:53.742 collect-started=0.049ms request-sent=3.228ms started=5.521ms ready=127.46ms sent=133.424ms finished=464.989ms
+01-01 06:55:54.211   939   985 V WindowManagerShell: Track 0 became idle
+01-01 06:55:54.211   939   985 V WindowManagerShell: All active transition animations finished
+01-01 06:55:54.279   939  1079 D EGL_emulation: app_time_stats: avg=770.69ms min=6.34ms max=6807.29ms count=9
+01-01 06:55:54.283  1352  1352 D VRI[QuickstepLauncher]: visibilityChanged oldVisibility=true newVisibility=false
+01-01 06:55:54.342   568  1102 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_ORIENTATION_OVERRIDE
+01-01 06:55:54.342   568  1102 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10148, packageName = null, attributionTag = null, token = android.os.Binder@54eae71, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+01-01 06:55:54.346   568  1102 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+01-01 06:55:54.346   568  1102 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+01-01 06:55:54.357   568  1102 I ActivityTaskManager: START u0 {dat=smriti://drill/... flg=0x10000000 cmp=app.smriti.flutter/app.smriti.ui.drill.DrillActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10148 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-01 06:55:54.357   939  1031 D SplashScreenView: Build android.window.SplashScreenView{2fd1cda V.E...... ......ID 0,0-0,0}
+01-01 06:55:54.357   939  1031 D SplashScreenView: Icon: view: null drawable: null size: 0
+01-01 06:55:54.357   939  1031 D SplashScreenView: Branding: view: android.view.View{f2be50b G.ED..... ......I. 0,0-0,0 #1020503 android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+01-01 06:55:54.358   939   985 V WindowManagerShell: Transition requested (#80): android.os.BinderProxy@6fc0fe8 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=43 displayId=0 isRunning=true baseIntent=Intent { dat=smriti://drill/... flg=0x10000000 cmp=app.smriti.flutter/app.smriti.ui.drill.DrillActivity } baseActivity=ComponentInfo{app.smriti.flutter/app.smriti.ui.drill.DrillActivity} topActivity=ComponentInfo{app.smriti.flutter/app.smriti.ui.drill.DrillActivity} origActivity=null realActivity=ComponentInfo{app.smriti.flutter/app.smriti.ui.drill.DrillActivity} numActivities=1 lastActiveTime=769563 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@b9ba601} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{3a02ca6 app.smriti.ui.drill.DrillActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 80 }
+01-01 06:55:54.363   568  3591 W UserManagerService: Requested status bar icon for non-badged user 0
+01-01 06:55:54.363   568  3591 W UserManagerService: Requested status bar icon for non-badged user 0
+01-01 06:55:54.419   939   985 W Looper  : Slow dispatch took 62ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@731c6e7 m=0
+01-01 06:55:54.419   939   985 W Looper  : Slow delivery took 49ms wmshell.main h=android.os.Handler c=null m=16
+01-01 06:55:54.440   380  5501 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:54.441   380  5501 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:54.466   443   443 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+01-01 06:55:54.482   568  3591 I AppWidgetServiceImpl: getAppWidgetIds() 0
+01-01 06:55:54.482   568  3591 I AppWidgetServiceImpl: getAppWidgetIds() 0
+01-01 06:55:54.482   568  3591 I AppWidgetServiceImpl: getAppWidgetIds() 0
+01-01 06:55:54.497   568  3591 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+01-01 06:55:54.511  1352  1352 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=43, baseIntent=Intent { dat=smriti://drill/... flg=0x10000000 cmp=app.smriti.flutter/app.smriti.ui.drill.DrillActivity }
+01-01 06:55:54.522  5554  5554 W HWUI    : Unknown dataspace 0
+01-01 06:55:54.522   568  3591 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+01-01 06:55:54.544   568  3591 D CoreBackPreview: Window{5af7706 u0 Splash Screen app.smriti.flutter}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4efa819, mPriority=0, mIsAnimationCallback=false}
+01-01 06:55:54.569   380  5501 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:54.569   380  5501 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:54.579   939   985 W Looper  : Drained
+01-01 06:55:54.583  5554  5554 I WindowExtensionsImpl: Initializing Window Extensions, vendor API level=6, activity embedding enabled=true
+01-01 06:55:54.595   568  4174 D CoreBackPreview: Window{eb9a363 u0 app.smriti.flutter/app.smriti.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@cc5acea, mPriority=0, mIsAnimationCallback=false}
+01-01 06:55:54.600  1352  1352 D BaseDepthController: setSurface:
+01-01 06:55:54.600  1352  1352 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+01-01 06:55:54.600  1352  1352 D BaseDepthController: 	mSurface: null
+01-01 06:55:54.600  1352  1352 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+01-01 06:55:54.601  1352  1352 D StateManager: goToState - fromState: Normal, toState: Normal, partial trace:
+01-01 06:55:54.601  1352  1352 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(StateManager.java:453)
+01-01 06:55:54.601  1352  1352 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(StateManager.java:444)
+01-01 06:55:54.601  1352  1352 D StateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(StatefulActivity.java:119)
+01-01 06:55:54.605  1352  1352 D StatsLog: LAUNCHER_ONSTOP
+01-01 06:55:54.613   568  4174 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+01-01 06:55:54.621   371   371 I netd    : tetherGetStats() -> {[]} <1.89ms>
+01-01 06:55:54.623   939  1509 V WindowManagerShell: onTransitionReady(transaction=2439541426609)
+01-01 06:55:54.623   939   985 V WindowManagerShell: onTransitionReady (#80) android.os.BinderProxy@6fc0fe8: {id=80 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@8c6708a} m=OPEN f=NONE leash=Surface(name=Task=43)/@0x536abdf sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@78426fb} m=TO_BACK f=NONE leash=Surface(name=Task=42)/@0xe1f502c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}]}
+01-01 06:55:54.623   939   985 V WindowManagerShell: Playing animation for (#80) android.os.BinderProxy@6fc0fe8@0
+01-01 06:55:54.623   939   985 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@c046923
+01-01 06:55:54.623   939   985 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@9fb9e20
+01-01 06:55:54.623   939   985 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@71043d9
+01-01 06:55:54.623   939   985 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@96f319e
+01-01 06:55:54.623   939   985 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@3aa747f
+01-01 06:55:54.623   939   985 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+01-01 06:55:54.623   939   985 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@84c7c4c
+01-01 06:55:54.623   939   985 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@5384495
+01-01 06:55:54.623   939   985 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=80 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@8c6708a} m=OPEN f=NONE leash=Surface(name=Task=43)/@0x536abdf sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@78426fb} m=TO_BACK f=NONE leash=Surface(name=Task=42)/@0xe1f502c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}]}
+01-01 06:55:54.624   939   985 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher} launchCookie=null},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@8126c2, appThread = android.app.IApplicationThread$Stub$Proxy@cd8ccd3, debugName = QuickstepLaunchHome }}
+01-01 06:55:54.624   939   985 V WindowManagerShell:  Delegate animation for (#80) to null
+01-01 06:55:54.624   939   985 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@6eb1138
+01-01 06:55:54.624   939   985 V WindowManagerShell: start default transition animation, info = {id=80 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@8c6708a} m=OPEN f=NONE leash=Surface(name=Task=43)/@0x536abdf sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@78426fb} m=TO_BACK f=NONE leash=Surface(name=Task=42)/@0xe1f502c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}]}
+01-01 06:55:54.624   939   985 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@ca30b56 animAttr=0x9 type=OPEN isEntrance=false
+01-01 06:55:54.640  5554  5572 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-01 06:55:54.668  5554  5577 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:55:54.672   380  5501 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:54.672   380  5501 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:54.680   568   589 V WindowManager: Sent Transition (#80) createdAt=01-01 06:55:54.346 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=43 displayId=0 isRunning=true baseIntent=Intent { dat=smriti://drill/... flg=0x10000000 cmp=app.smriti.flutter/app.smriti.ui.drill.DrillActivity } baseActivity=ComponentInfo{app.smriti.flutter/app.smriti.ui.drill.DrillActivity} topActivity=ComponentInfo{app.smriti.flutter/app.smriti.ui.drill.DrillActivity} origActivity=null realActivity=ComponentInfo{app.smriti.flutter/app.smriti.ui.drill.DrillActivity} numActivities=1 lastActiveTime=769563 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{8054151 Task{2fc97cf #43 type=standard A=10148:app.smriti.flutter.drill}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{9c9adb6 app.smriti.ui.drill.DrillActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 80 }
+01-01 06:55:54.680   568   589 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+01-01 06:55:54.680   568   589 V WindowManager:     info={id=80 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+01-01 06:55:54.680   568   589 V WindowManager:         {WCT{RemoteToken{8054151 Task{2fc97cf #43 type=standard A=10148:app.smriti.flutter.drill}}} m=OPEN f=NONE leash=Surface(name=Task=43)/@0x1d61bdb sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+01-01 06:55:54.680   568   589 V WindowManager:         {WCT{RemoteToken{b370dda Task{4f004cc #42 type=standard A=10148:app.smriti.flutter}}} m=TO_BACK f=NONE leash=Surface(name=Task=42)/@0x127efd0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}
+01-01 06:55:54.680   568   589 V WindowManager:     ]}
+01-01 06:55:54.921     0     0 I servicemanager: Caller(pid=5554,uid=10148,sid=u:r:untrusted_app:s0:c148,c256,c512,c768) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+01-01 06:55:54.716   171   171 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 06:55:54.716  5554  5577 I Gralloc4: mapper 4.x is not supported
+01-01 06:55:54.718   568  2682 W UserManagerService: Requested status bar icon for non-badged user 0
+01-01 06:55:54.718   939   985 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@5577da9 animAttr=0x8 type=OPEN isEntrance=true
+01-01 06:55:54.744   939   985 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@6eb1138
+01-01 06:55:54.744   939   985 W Looper  : Slow dispatch took 121ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@9ad1c5c m=0
+01-01 06:55:54.744   939   985 W Looper  : Slow delivery took 36ms wmshell.main h=android.os.Handler c=null m=2
+01-01 06:55:54.767   403   477 I RanchuHwc: logCompositionFallbackIfChanged: layer 151 CompositionType fallback from 3 to 1
+01-01 06:55:54.776   380  5501 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:54.776   380  5501 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:54.812  1352  1357 I droid.launcher3: NativeAlloc concurrent mark compact GC freed 894KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 5505KB/10MB, paused 170us,1.903ms total 125.538ms
+01-01 06:55:54.883   380  5501 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:54.883   380  5501 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:54.983   380  5501 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:54.983   380  5501 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:55.279     0     0 I logd    : logdr: UID=0 GID=0 PID=5583 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 06:55:55.087   380  5501 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:55.087   380  5501 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:55.191   380  5501 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:55.191   380  5501 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:55.267   939   985 W Looper  : Drained
+01-01 06:55:55.274   939   985 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#80) android.os.BinderProxy@6fc0fe8@0
+01-01 06:55:55.280   568   589 V WindowManager: Finish Transition (#80): created at 01-01 06:55:54.346 collect-started=0.026ms request-sent=8.014ms started=66.425ms ready=230.632ms sent=275.374ms finished=933.446ms
+01-01 06:55:55.289   939  2163 D KeyguardService: setOccluded(true)
+01-01 06:55:55.289   939  2163 D KeyguardViewMediator: setOccluded(true)
+01-01 06:55:55.290   939   939 D KeyguardViewMediator: handleSetOccluded(true)
+01-01 06:55:55.298   939   985 V WindowManagerShell: Track 0 became idle
+01-01 06:55:55.298   939   985 V WindowManagerShell: All active transition animations finished
+01-01 06:55:55.299   380  5501 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:55.299   380  5501 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:55.300   939   939 D KeyguardViewMediator: KeyguardViewMediator queue processing message: SET_OCCLUDED
+01-01 06:55:55.302   568  2682 W UserManagerService: Requested status bar icon for non-badged user 0
+01-01 06:55:55.307   568  3591 W UserManagerService: Requested status bar icon for non-badged user 0
+01-01 06:55:55.318   568  4174 W UserManagerService: Requested status bar icon for non-badged user 0
+01-01 06:55:55.400   380  5501 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:55.400   380  5501 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:55.503   380  5501 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:55.503   380  5501 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:55.607   380  5501 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:55.607   380  5501 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:55.660   568  2682 D FileUtils: Rounded bytes from 4110749696 to 8000000000
+01-01 06:55:55.666  5554  5554 I WebViewFactory: Loading com.android.webview version 124.0.6367.219 (code 636771907)
+01-01 06:55:55.668  5554  5554 V ResourcesManager: The following library key has been added: ResourcesKey{ mHash=58d85269 mResDir=null mSplitDirs=[] mOverlayDirs=[/product/overlay/EmulationPixel7/EmulationPixel7Overlay.apk] mLibDirs=[/product/app/webview/webview.apk,/system_ext/framework/androidx.window.extensions.jar] mDisplayId=0 mOverrideConfig=v35 mCompatInfo={420dpi always-compat} mLoaders=[]}
+01-01 06:55:55.669  5554  5554 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+01-01 06:55:55.671  5554  5554 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvendorsupport.so:libvndksupport.so:libvulkan.so
+01-01 06:55:55.671  5554  5554 D nativeloader: Configuring product-clns-8 for unbundled product apk /product/app/webview/webview.apk. target_sdk_version=34, uses_libraries=, library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/product/lib64:/system/product/lib64
+01-01 06:55:55.672  5554  5554 D nativeloader: InitVndkspLibrariesProduct: VNDK is deprecated with product
+01-01 06:55:55.683  5554  5554 I cr_WVCFactoryProvider: Loaded version=124.0.6367.219 minSdkVersion=1 isBundle=false multiprocess=true packageId=2
+01-01 06:55:55.685  5554  5554 D nativeloader: Load /product/app/webview/webview.apk!/lib/x86_64/libwebviewchromium.so using ns product-clns-8 from class loader (caller=/product/app/webview/webview.apk): ok
+01-01 06:55:55.686  5554  5554 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns product-clns-8 from class loader (caller=/product/app/webview/webview.apk): ok
+01-01 06:55:55.688  5554  5590 E chromium: [0101/065555.687864:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+01-01 06:55:55.688  5554  5590 I cr_VariationsUtils: Failed reading seed file "/data/user/0/app.smriti.flutter/app_webview/variations_seed_new"
+01-01 06:55:55.688  5554  5590 I chromium: [0101/065555.688198:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-01 06:55:55.688  5554  5590 I cr_VariationsUtils: Failed reading seed file "/data/user/0/app.smriti.flutter/app_webview/variations_seed"
+01-01 06:55:55.690  5554  5554 I cr_LibraryLoader: Successfully loaded native library
+01-01 06:55:55.690  5554  5554 I cr_CachingUmaRecorder: Flushed 6 samples from 6 histograms, 0 samples were dropped.
+01-01 06:55:55.691  5554  5554 I cr_CombinedPProvider: #registerProvider() provider:WV.o7@aeda258 isPolicyCacheEnabled:false policyProvidersSize:0
+01-01 06:55:55.692  5554  5554 I cr_PolicyProvider: #setManagerAndSource() 0
+01-01 06:55:55.696   568  2682 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 99018, packageName = null, attributionTag = null, token = android.os.Binder@54eae71, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+01-01 06:55:55.709  1007  1007 D Zygote  : Forked child process 5593
+01-01 06:55:55.711   380  5501 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:55.711   380  5501 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:55.713  5593  5593 I ocessService0:0: Using CollectorTypeCMC GC.
+01-01 06:55:55.714  5593  5593 W ocessService0:0: Unexpected CPU variant for x86: x86_64.
+01-01 06:55:55.714  5593  5593 W ocessService0:0: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+01-01 06:55:55.716  5593  5593 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+01-01 06:55:55.718  5593  5593 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+01-01 06:55:55.720   371   371 I netd    : tetherGetStats() -> {[]} <0.58ms>
+01-01 06:55:55.721   568  2682 I ActivityManager: Start proc 5593:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i18 for  {app.smriti.flutter/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 06:55:55.722  5554  5554 I cr_CombinedPProvider: #linkNativeInternal() 1
+01-01 06:55:55.722  5554  5554 I cr_AppResProvider: #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+01-01 06:55:55.722  5554  5554 I cr_PolicyProvider: #notifySettingsAvailable() 0
+01-01 06:55:55.722  5554  5554 I cr_CombinedPProvider: #onSettingsAvailable() 0
+01-01 06:55:55.722  5554  5554 I cr_CombinedPProvider: #flushPolicies()
+01-01 06:55:55.725  5593  5593 D CompatChangeReporter: Compat change id reported: 242716250; UID 99018; state: ENABLED
+01-01 06:55:55.732  5593  5593 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+01-01 06:55:55.950     0     0 W servicemanager: Isolated app with UID 99018 requested 'network_management', but the service is not allowed for isolated apps.
+01-01 06:55:55.955     0     0 W servicemanager: Isolated app with UID 99018 requested 'connectivity', but the service is not allowed for isolated apps.
+01-01 06:55:55.741  5593  5593 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 06:55:55.744   568  1102 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 06:55:55.965     0     0 E SELinux : avc:  denied  { find } for pid=5593 uid=99018 name=content_capture scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:content_capture_service:s0 tclass=service_manager permissive=0
+01-01 06:55:55.751  5593  5593 I cr_ChildProcessService: Creating new ChildProcessService pid=5593
+01-01 06:55:55.753   568  1102 D ConnectivityService: requestNetwork for uid/pid:10148/5554 activeRequest: null callbackRequest: 135 [NetworkRequest [ REQUEST id=136, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10148 RequestorUid: 10148 RequestorPkg: app.smriti.flutter UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false
+01-01 06:55:55.754   568   850 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=136, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10148 RequestorUid: 10148 RequestorPkg: app.smriti.flutter UnderlyingNetworks: Null] ]
+01-01 06:55:55.754   568   857 D ConnectivityService: NetReassign [136 : null → 101] [c 0] [a 0] [i 1]
+01-01 06:55:55.755   568   850 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=136, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10148 RequestorUid: 10148 RequestorPkg: app.smriti.flutter UnderlyingNetworks: Null] ]
+01-01 06:55:55.755   568   857 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 1]
+01-01 06:55:55.756   568   850 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=136, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10148 RequestorUid: 10148 RequestorPkg: app.smriti.flutter UnderlyingNetworks: Null] ]
+01-01 06:55:55.756   568   850 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=136, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10148 RequestorUid: 10148 RequestorPkg: app.smriti.flutter UnderlyingNetworks: Null] ]
+01-01 06:55:55.761  5554  5554 D AutofillManager: Fill dialog is enabled:false, hints=[]
+01-01 06:55:55.766  5554  5612 W cr_media: BLUETOOTH_CONNECT permission is missing.
+01-01 06:55:55.767  5554  5612 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+01-01 06:55:55.774  5593  5620 I cr_LibraryLoader: Successfully loaded native library
+01-01 06:55:55.774  5593  5620 I cr_CachingUmaRecorder: Flushed 2 samples from 2 histograms, 0 samples were dropped.
+01-01 06:55:55.782  5593  5620 W SystemServiceRegistry: No service published for: uimode
+01-01 06:55:56.000     0     0 W servicemanager: Isolated app with UID 99018 requested 'uimode', but the service is not allowed for isolated apps.
+01-01 06:55:55.786  5554  5623 E EGL_emulation: eglCreateContext: EGL_BAD_CONFIG: no ES 3.2 support
+01-01 06:55:55.786  5554  5623 E EGL_emulation: tid 5623: eglCreateContext(1830): error 0x3005 (EGL_BAD_CONFIG)
+01-01 06:55:55.786  5554  5623 E EGL_emulation: eglCreateContext: EGL_BAD_CONFIG: no ES 3.1 support
+01-01 06:55:55.786  5554  5623 E EGL_emulation: tid 5623: eglCreateContext(1824): error 0x3005 (EGL_BAD_CONFIG)
+01-01 06:55:55.795  5554  5626 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:55:55.797  5593  5620 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-01 06:55:55.816   380  5501 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:55.816   380  5501 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:55.819  5554  5554 I Choreographer: Skipped 73 frames!  The application may be doing too much work on its main thread.
+01-01 06:55:55.841   568  2682 D CoreBackPreview: Window{c84234d u0 app.smriti.flutter/app.smriti.ui.drill.DrillActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7f3a18b, mPriority=0, mIsAnimationCallback=false}
+01-01 06:55:55.920   380  5501 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:55.920   380  5501 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:55.937   939  1079 D EGL_emulation: app_time_stats: avg=405.81ms min=68.45ms max=1416.12ms count=4
+01-01 06:55:56.025   380  5501 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:56.025   380  5501 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:56.127   380  5501 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:56.127   380  5501 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:56.231   380  5501 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:56.231   380  5501 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:56.465     0     0 I logd    : logdr: UID=0 GID=0 PID=5639 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 06:55:56.315   380  1512 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 25203520
+01-01 06:55:56.335   380  5501 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:56.335   380  5501 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:56.539  5554  5554 D VRI[MainActivity]: visibilityChanged oldVisibility=true newVisibility=false
+01-01 06:55:56.611  5554  5554 I Choreographer: Skipped 46 frames!  The application may be doing too much work on its main thread.
+01-01 06:55:56.635  5554  5623 E chromium: [ERROR:context_group.cc(146)] ContextResult::kFatalFailure: WebGL1 blocklisted
+01-01 06:55:57.538     0     0 I logd    : logdr: UID=0 GID=0 PID=5650 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 06:55:57.649   513   936 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+01-01 06:55:57.662   568  2682 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_ORIENTATION_OVERRIDE
+01-01 06:55:57.662   568  2682 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10148, packageName = null, attributionTag = null, token = android.os.Binder@54eae71, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+01-01 06:55:57.662   568  2682 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+01-01 06:55:57.662   568  2682 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+01-01 06:55:57.668   568  2682 I ActivityTaskManager: START u0 {dat=smriti://drill/... flg=0x10000000 cmp=app.smriti.flutter/app.smriti.ui.drill.DrillActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10148 (BAL_ALLOW_VISIBLE_WINDOW) result code=3
+01-01 06:55:57.670   939  1509 D KeyguardService: setOccluded(true)
+01-01 06:55:57.670   939  1509 D KeyguardViewMediator: setOccluded(true)
+01-01 06:55:57.670   939   939 D KeyguardViewMediator: handleSetOccluded(true)
+01-01 06:55:57.670   939   939 D KeyguardViewMediator: KeyguardViewMediator queue processing message: SET_OCCLUDED
+01-01 06:55:57.677  5554  5554 I Choreographer: Skipped 62 frames!  The application may be doing too much work on its main thread.
+01-01 06:55:57.680   371   371 I netd    : tetherGetStats() -> {[]} <0.31ms>
+01-01 06:55:57.699   568  4174 D FileUtils: Rounded bytes from 4110749696 to 8000000000
+01-01 06:55:57.735   939   985 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{app.smriti.flutter/app.smriti.ui.drill.DrillActivity}
+01-01 06:55:57.817  5554  5554 I ExoPlayerImpl: Init cf40633 [AndroidXMedia3/1.8.0] [emu64x, Android SDK built for x86_64, unknown, 35]
+01-01 06:55:57.926   568  2682 I MediaFocusControl: requestAudioFocus() from uid/pid 10148/5554 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@ee9fb08l3@44c82a1 callingPack=app.smriti.flutter req=1 flags=0x0 sdk=36
+01-01 06:55:57.927   568  2682 I AS.FadeOutManager: unfadeOutUid() uid:10148
+01-01 06:55:57.979   568  2682 D FileUtils: Rounded bytes from 4110749696 to 8000000000
+01-01 06:55:58.152   939  1030 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@cb33907
+01-01 06:55:58.153   568  2682 W InputManager-JNI: Input channel object 'b279ef7 Splash Screen app.smriti.flutter (client)' was disposed without first being removed with the input manager!
+01-01 06:55:58.154   568  4174 W WindowManager: Failed looking up window session=Session{b502323 939:u0a10120} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6311 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:1020 android.view.IWindowSession$Stub.onTransact:1199 
+01-01 06:55:58.154   568  4174 I WindowManager: setOnBackInvokedCallback(): No window state for package:com.android.systemui
+01-01 06:55:58.171  5554  5661 I DMCodecAdapterFactory: Creating an asynchronous MediaCodec adapter for track type audio
+01-01 06:55:58.176  5554  5667 D CCodec  : allocate(c2.android.opus.decoder)
+01-01 06:55:58.177  5554  5667 I Codec2Client: Available Codec2 services: "default" "software"
+01-01 06:55:58.177  5554  5667 I CCodec  : setting up 'default' as default (vendor) store
+01-01 06:55:58.184  5554  5667 I CCodec  : Created component [c2.android.opus.decoder]
+01-01 06:55:58.188  5554  5667 D CCodecConfig: read media type: audio/opus
+01-01 06:55:58.194  5554  5667 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+01-01 06:55:58.195  5554  5667 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+01-01 06:55:58.195  5554  5667 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+01-01 06:55:58.195  5554  5667 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+01-01 06:55:58.195  5554  5667 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+01-01 06:55:58.195  5554  5667 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+01-01 06:55:58.195  5554  5667 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+01-01 06:55:58.196  5554  5667 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+01-01 06:55:58.197   939  1030 W FrameTracker: Missed App frame:UNKNOWN: 10, 152399, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:58.197   939  1030 W FrameTracker: Missed SF frame:UNKNOWN: 10, 152399, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:58.197   939  1030 W FrameTracker: Missing HWUI jank callback for vsyncId: 152399, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:58.197   939  1030 W FrameTracker: Missed App frame:UNKNOWN: 74, 152420, 202086016, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:58.197   939  1030 W FrameTracker: Missed SF frame:UNKNOWN: 74, 152420, 202086016, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:58.197   939  1030 W FrameTracker: Missed App frame:UNKNOWN: 74, 152469, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:58.197   939  1030 W FrameTracker: Missed SF frame:UNKNOWN: 74, 152469, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:58.197   939  1030 W FrameTracker: Missing HWUI jank callback for vsyncId: 152469, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:58.197   939  1030 W FrameTracker: Missed App frame:UNKNOWN: 74, 152513, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:58.197   939  1030 W FrameTracker: Missed SF frame:UNKNOWN: 74, 152513, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:58.197   939  1030 W FrameTracker: Missing HWUI jank callback for vsyncId: 152513, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:58.197   939  1030 W FrameTracker: Missed App frame:UNKNOWN: 72, 152542, 140076739, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:58.197   939  1030 W FrameTracker: Missed App frame:UNKNOWN: 88, 152578, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:58.197   939  1030 W FrameTracker: Missed SF frame:UNKNOWN: 88, 152578, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:58.197   939  1030 W FrameTracker: Missing HWUI jank callback for vsyncId: 152578, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:58.197   939   992 V PerfettoTrigger: Not triggering com.android.telemetry.interaction-jank-monitor-39 - not enough time since last trigger
+01-01 06:55:58.198  5554  5667 D CCodecConfig: c2 config diff is Dict {
+01-01 06:55:58.198  5554  5667 D CCodecConfig:   c2::u32 coded.bitrate.value = 6000
+01-01 06:55:58.198  5554  5667 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 5760
+01-01 06:55:58.198  5554  5667 D CCodecConfig:   c2::u32 input.delay.value = 0
+01-01 06:55:58.198  5554  5667 D CCodecConfig:   string input.media-type.value = "audio/opus"
+01-01 06:55:58.198  5554  5667 D CCodecConfig:   c2::u32 output.large-frame.max-size = 0
+01-01 06:55:58.198  5554  5667 D CCodecConfig:   c2::u32 output.large-frame.threshold-size = 0
+01-01 06:55:58.198  5554  5667 D CCodecConfig:   string output.media-type.value = "audio/raw"
+01-01 06:55:58.198  5554  5667 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+01-01 06:55:58.198  5554  5667 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+01-01 06:55:58.198  5554  5667 D CCodecConfig: }
+01-01 06:55:58.223  5554  5667 I MediaCodec: MediaCodec will operate in async mode
+01-01 06:55:58.224  5554  5667 D CCodec  : [c2.android.opus.decoder] buffers are bound to CCodec for this session
+01-01 06:55:58.224  5554  5667 D CCodecConfig: no c2 equivalents for csd-1
+01-01 06:55:58.224  5554  5667 D CCodecConfig: no c2 equivalents for csd-2
+01-01 06:55:58.224  5554  5667 D CCodecConfig: no c2 equivalents for log-session-id
+01-01 06:55:58.224  5554  5667 D CCodecConfig: no c2 equivalents for importance
+01-01 06:55:58.224  5554  5667 D CCodecConfig: no c2 equivalents for flags
+01-01 06:55:58.239  5554  5667 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 2
+01-01 06:55:58.243  5554  5667 W Codec2Client: query -- param skipped: index = 1107298332.
+01-01 06:55:58.243  5554  5667 D CCodec  : encoding statistics level = 0
+01-01 06:55:58.243  5554  5667 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+01-01 06:55:58.243  5554  5667 D CCodec  :   int32_t bitrate = 6000
+01-01 06:55:58.243  5554  5667 D CCodec  :   int32_t channel-count = 2
+01-01 06:55:58.243  5554  5667 D CCodec  :   int32_t max-input-size = 5760
+01-01 06:55:58.243  5554  5667 D CCodec  :   string mime = "audio/opus"
+01-01 06:55:58.243  5554  5667 D CCodec  :   int32_t sample-rate = 48000
+01-01 06:55:58.243  5554  5667 D CCodec  : }
+01-01 06:55:58.243  5554  5667 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+01-01 06:55:58.243  5554  5667 D CCodec  :   int32_t buffer-batch-max-output-size = 0
+01-01 06:55:58.243  5554  5667 D CCodec  :   int32_t buffer-batch-threshold-output-size = 0
+01-01 06:55:58.243  5554  5667 D CCodec  :   int32_t channel-count = 2
+01-01 06:55:58.243  5554  5667 D CCodec  :   string mime = "audio/raw"
+01-01 06:55:58.243  5554  5667 D CCodec  :   int32_t sample-rate = 48000
+01-01 06:55:58.243  5554  5667 D CCodec  :   int32_t android._config-pcm-encoding = 2
+01-01 06:55:58.243  5554  5667 D CCodec  : }
+01-01 06:55:58.247  5554  5667 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+01-01 06:55:58.250  5554  5661 D MediaCodec: keep callback message for reclaim
+01-01 06:55:58.250  5554  5667 W Codec2Client: query -- param skipped: index = 1342179345.
+01-01 06:55:58.250  5554  5667 W Codec2Client: query -- param skipped: index = 2415921170.
+01-01 06:55:58.251  5554  5667 D C2Store : Using DMABUF Heaps
+01-01 06:55:58.264  5554  5667 D CCodecBufferChannel: [c2.android.opus.decoder#898] Created input block pool with allocatorID 16 => poolID 17 - OK (0)
+01-01 06:55:58.265  5554  5667 I CCodecBufferChannel: [c2.android.opus.decoder#898] Created output block pool with allocatorID 16 => poolID 70 - OK
+01-01 06:55:58.266  5554  5667 D CCodecBufferChannel: [c2.android.opus.decoder#898] Configured output block pool ids 70 => OK
+01-01 06:55:58.266   513  3219 E Codec2-ComponentInterface: We have a failed config
+01-01 06:55:58.266  5554  5667 I DMABUFHEAPS: Using DMA-BUF heap named: system
+01-01 06:55:58.267   513  5672 D SimpleC2Component: Using output block pool with poolID 70 => got 70 - 0
+01-01 06:55:58.271   513  5672 I C2SoftOpusDec: Configuring decoder: 48000 Hz, 2 channels
+01-01 06:55:58.293   438   639 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+01-01 06:55:58.294   438   639 D AudioFlinger: Client defaulted notificationFrames to 8720 for frameCount 17440
+01-01 06:55:58.302  5554  5661 W LoudnessCodecController: MediaCodec mime type not supported for loudness annotation
+01-01 06:55:58.302  5554  5661 V LoudnessCodecController: Could not extract codec loudness information
+01-01 06:55:58.303   438  1893 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+01-01 06:55:58.374   438   542 I AF::Track: processMuteEvent_l(72): processed mute state for port ID 32 from 0 to 16
+01-01 06:55:58.383  5554  5661 D AudioTrack: getTimestamp_l(32): device stall time corrected using current time 773592210705
+01-01 06:55:58.668     0     0 I logd    : logdr: UID=0 GID=0 PID=5676 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 06:55:58.525  5554  5621 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+01-01 06:55:58.567   568  1777 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-01 06:55:58.660   513   936 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+01-01 06:55:59.023  5554  5656 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[DrillActivity]#4) as ready
+01-01 06:55:59.023  5554  5656 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[DrillActivity]#5) as ready
+01-01 06:55:59.038   568   589 I ActivityTaskManager: Displayed app.smriti.flutter/app.smriti.ui.drill.DrillActivity for user 0: +5s287ms
+01-01 06:55:59.557   380  5662 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:55:59.557   380  5662 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:55:59.623   939  1030 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@a126d32
+01-01 06:55:59.624   568  4174 D CoreBackPreview: Window{5af7706 u0 Splash Screen app.smriti.flutter EXITING}: Setting back callback null
+01-01 06:55:59.624   568  2682 W InputManager-JNI: Input channel object '5af7706 Splash Screen app.smriti.flutter (client)' was disposed without first being removed with the input manager!
+01-01 06:55:59.863     0     0 I logd    : logdr: UID=0 GID=0 PID=5680 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 06:55:59.677   939  1030 W FrameTracker: Missed App frame:UNKNOWN: 10, 153113, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:59.677   939  1030 W FrameTracker: Missed SF frame:UNKNOWN: 10, 153113, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:59.677   939  1030 W FrameTracker: Missing HWUI jank callback for vsyncId: 153113, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:59.677   939  1030 W FrameTracker: Missed App frame:UNKNOWN: 74, 153128, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:59.677   939  1030 W FrameTracker: Missed SF frame:UNKNOWN: 74, 153128, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:59.677   939  1030 W FrameTracker: Missing HWUI jank callback for vsyncId: 153128, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:59.677   939  1030 W FrameTracker: Missed App frame:UNKNOWN: 74, 153192, 152768713, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:59.677   939  1030 W FrameTracker: Missed SF frame:UNKNOWN: 74, 153192, 152768713, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:59.677   939  1030 W FrameTracker: Missed App frame:UNKNOWN: 328, 153221, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:59.677   939  1030 W FrameTracker: Missing HWUI jank callback for vsyncId: 153221, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-01 06:55:59.681   939   992 V PerfettoTrigger: Not triggering com.android.telemetry.interaction-jank-monitor-39 - not enough time since last trigger
+01-01 06:56:00.339   939  1079 D EGL_emulation: app_time_stats: avg=625.38ms min=13.19ms max=4263.59ms count=7
+01-01 06:56:00.466   380  5662 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+01-01 06:56:00.466   380  5662 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+01-01 06:56:00.546   438   542 D AudioFlinger: mixer(0x70bd257c38e0) throttle end: throttle time(54)
+01-01 06:56:01.027     0     0 I logd    : logdr: UID=0 GID=0 PID=5683 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 06:56:00.860  5554  5554 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+01-01 06:56:00.860  5554  5554 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-01 06:56:00.865  5554  5554 I Choreographer: Skipped 170 frames!  The application may be doing too much work on its main thread.
+01-01 06:56:00.881   438   542 I AF::Track: processMuteEvent_l(72): processed mute state for port ID 32 from 16 to 0
+01-01 06:56:00.896  5554  5566 I HWUI    : Davey! duration=3121ms; Flags=1, FrameTimelineVsyncId=152434, IntendedVsync=772936400782, Vsync=773203067438, InputEventId=0, HandleInputStart=773214075842, AnimationStart=773214076406, PerformTraversalsStart=773228055584, DrawStart=773230709227, FrameDeadline=772953067448, FrameInterval=773214010332, FrameStartTime=16666666, SyncQueued=773255178705, SyncStart=773267464384, IssueDrawCommandsStart=773271629314, SwapBuffers=775984392440, FrameCompleted=776069891357, DequeueBufferDuration=4915696, QueueBufferDuration=208562, GpuCompleted=776069891357, SwapBuffersCompleted=776064849633, DisplayPresentTime=72904454231359566, CommandSubmissionCompleted=775984392440, 
+01-01 06:56:00.903  5554  5626 D EGL_emulation: app_time_stats: avg=1013.29ms min=51.82ms max=2340.16ms count=3
+01-01 06:56:00.905   568  4174 D MediaMetricsManagerService: failed to get player_metrics_app_blocklist from DeviceConfig
+01-01 06:56:00.905   568  4174 V MediaMetricsManagerService: Logging level blocked: Failed to get PLAYER_METRICS_APP_BLOCKLIST.
+01-01 06:56:00.905   568  4174 D MediaMetricsManagerService: failed to get player_metrics_app_blocklist from DeviceConfig
+01-01 06:56:00.905   568  4174 V MediaMetricsManagerService: Logging level blocked: Failed to get PLAYER_METRICS_APP_BLOCKLIST.
+01-01 06:56:00.906   568  4174 D MediaMetricsManagerService: failed to get player_metrics_app_blocklist from DeviceConfig
+01-01 06:56:00.906   568  4174 V MediaMetricsManagerService: Logging level blocked: Failed to get PLAYER_METRICS_APP_BLOCKLIST.
+01-01 06:56:00.906   568  4174 D MediaMetricsManagerService: failed to get player_metrics_app_blocklist from DeviceConfig
+01-01 06:56:00.906   568  4174 V MediaMetricsManagerService: Logging level blocked: Failed to get PLAYER_METRICS_APP_BLOCKLIST.
+01-01 06:56:02.004  5554  5688 D ProfileInstaller: Installing profile for app.smriti.flutter
+01-01 06:56:02.017   568   690 I ImeTracker: app.smriti.flutter:3a803f84: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 06:56:02.017   568   690 I ImeTracker: app.smriti.flutter:3a803f84: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 06:56:02.022  5554  5554 I Choreographer: Skipped 68 frames!  The application may be doing too much work on its main thread.
+01-01 06:56:02.231     0     0 I logd    : logdr: UID=0 GID=0 PID=5686 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 06:56:02.056  5554  5653 I HWUI    : Davey! duration=3988ms; Flags=0, FrameTimelineVsyncId=152621, IntendedVsync=773236400770, Vsync=776069733990, InputEventId=0, HandleInputStart=776080164920, AnimationStart=776080165459, PerformTraversalsStart=776086227495, DrawStart=776086264432, FrameDeadline=776103067322, FrameInterval=776073560365, FrameStartTime=16666666, SyncQueued=776086853767, SyncStart=776087422572, IssueDrawCommandsStart=776087483015, SwapBuffers=777179580312, FrameCompleted=777225425177, DequeueBufferDuration=8801218, QueueBufferDuration=136452, GpuCompleted=777225425177, SwapBuffersCompleted=777207094603, DisplayPresentTime=144115222452437076, CommandSubmissionCompleted=777179580312, 
+01-01 06:56:02.065  5554  5554 D AutofillManager: Fill dialog is enabled:false, hints=[]
+01-01 06:56:02.067  5554  5626 D EGL_emulation: app_time_stats: avg=578.49ms min=210.14ms max=946.83ms count=2
+01-01 06:56:02.668   568   857 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+01-01 06:56:02.669   568   857 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+01-01 06:56:02.679   568   857 D InetDiagMessage: Destroyed live tcp sockets for uids={10112} in 11ms
+01-01 06:56:02.679   568   857 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+01-01 06:56:02.679   568   857 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+01-01 06:56:02.679   568   857 D InetDiagMessage: Destroyed live tcp sockets for uids={20112} in 1ms
+01-01 06:56:02.781  5554  5567 I HWUI    : Davey! duration=1885ms; Flags=0, FrameTimelineVsyncId=154108, IntendedVsync=776086400656, Vsync=777219733944, InputEventId=0, HandleInputStart=777230658425, AnimationStart=777230658903, PerformTraversalsStart=777243614603, DrawStart=777243753278, FrameDeadline=777253067276, FrameInterval=777230569447, FrameStartTime=16666666, SyncQueued=777243891957, SyncStart=777243908668, IssueDrawCommandsStart=777243938154, SwapBuffers=777944575229, FrameCompleted=777971976717, DequeueBufferDuration=2537, QueueBufferDuration=156573, GpuCompleted=777971976717, SwapBuffersCompleted=777968793138, DisplayPresentTime=0, CommandSubmissionCompleted=777944575229, 
+01-01 06:56:03.111  5554  5572 D EGL_emulation: app_time_stats: avg=748.65ms min=350.79ms max=1133.45ms count=3
+01-01 06:56:03.404     0     0 I logd    : logdr: UID=0 GID=0 PID=5691 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 06:56:03.429  5554  5554 I flutter : scene paramdham: ready after 5712 ms
+01-01 06:56:03.461  5554  5626 D EGL_emulation: app_time_stats: avg=345.64ms min=96.67ms max=1000.32ms count=4
+01-01 06:56:03.672   513   936 D BufferPoolAccessor2.0: bufferpool2 0x71072e2af188 : 0(0 size) total buffers - 0(0 size) used buffers - 0/0 (recycle/alloc) - 0/0 (fetch/transfer)
+01-01 06:56:03.672   513   936 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+01-01 06:56:03.701  5554  5671 D BufferPoolAccessor2.0: bufferpool2 0x7fc23e132d18 : 5(28800 size) total buffers - 3(17280 size) used buffers - 288/293 (recycle/alloc) - 6/580 (fetch/transfer)
+01-01 06:56:03.799   513  5672 D BufferPoolAccessor2.0: bufferpool2 0x71072e2b0408 : 4(368640 size) total buffers - 1(92160 size) used buffers - 286/290 (recycle/alloc) - 4/289 (fetch/transfer)
+01-01 06:56:03.804  5554  5567 I HWUI    : Davey! duration=728ms; Flags=0, FrameTimelineVsyncId=155001, IntendedVsync=777986400580, Vsync=778319733900, InputEventId=0, HandleInputStart=778326556700, AnimationStart=778326557031, PerformTraversalsStart=778338555948, DrawStart=778338598343, FrameDeadline=778669733886, FrameInterval=778326278276, FrameStartTime=16666666, SyncQueued=778338701562, SyncStart=778627439408, IssueDrawCommandsStart=778627481447, SwapBuffers=778979464696, FrameCompleted=779003194293, DequeueBufferDuration=4992, QueueBufferDuration=2837562, GpuCompleted=779003194293, SwapBuffersCompleted=778990525286, DisplayPresentTime=72904454231491824, CommandSubmissionCompleted=778979464696, 
+01-01 06:56:04.523     0     0 I logd    : logdr: UID=0 GID=0 PID=5694 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 06:56:04.482  5554  5572 D EGL_emulation: app_time_stats: avg=342.77ms min=294.34ms max=405.88ms count=4
+01-01 06:56:04.515  5554  5567 I HWUI    : Davey! duration=781ms; Flags=0, FrameTimelineVsyncId=155311, IntendedVsync=778636400554, Vsync=778986400540, InputEventId=0, HandleInputStart=778995201187, AnimationStart=778995201639, PerformTraversalsStart=778996058657, DrawStart=778996103731, FrameDeadline=779319733860, FrameInterval=778995114811, FrameStartTime=16666666, SyncQueued=778996202686, SyncStart=779284910625, IssueDrawCommandsStart=779284944214, SwapBuffers=779666502288, FrameCompleted=779706660398, DequeueBufferDuration=2688, QueueBufferDuration=132696, GpuCompleted=779706660398, SwapBuffersCompleted=779690794063, DisplayPresentTime=0, CommandSubmissionCompleted=779666502288, 
+01-01 06:56:04.775  5554  5562 I .smriti.flutter: Background concurrent mark compact GC freed 4684KB AllocSpace bytes, 87(1780KB) LOS objects, 49% free, 4757KB/9514KB, paused 199us,7.041ms total 142.104ms
+01-01 06:56:04.776  5554  5564 W .smriti.flutter: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/webview/webview.apk' with 2 weak references
+01-01 06:56:04.798  5554  5626 D EGL_emulation: app_time_stats: avg=667.93ms min=629.88ms max=705.97ms count=2
+01-01 06:56:05.031  5554  5625 I SMRITI  : scene paramdham 2.0 fps
+01-01 06:56:05.089  5554  5554 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+01-01 06:56:05.107  5554  5653 I HWUI    : Davey! duration=916ms; Flags=0, FrameTimelineVsyncId=155481, IntendedVsync=779003067206, Vsync=779286400528, InputEventId=0, HandleInputStart=779291401252, AnimationStart=779291401548, PerformTraversalsStart=779301908422, DrawStart=779301951990, FrameDeadline=779736400510, FrameInterval=779291352750, FrameStartTime=16666666, SyncQueued=779302061953, SyncStart=779690832385, IssueDrawCommandsStart=779692134134, SwapBuffers=780278589391, FrameCompleted=780308767330, DequeueBufferDuration=3936, QueueBufferDuration=2807773, GpuCompleted=780308767330, SwapBuffersCompleted=780297466164, DisplayPresentTime=0, CommandSubmissionCompleted=780278589391, 
+01-01 06:56:05.407  5554  5653 I HWUI    : Davey! duration=707ms; Flags=0, FrameTimelineVsyncId=155629, IntendedVsync=779303067194, Vsync=779686400512, InputEventId=0, HandleInputStart=779693390602, AnimationStart=779693391209, PerformTraversalsStart=779704150093, DrawStart=779704198473, FrameDeadline=780336400486, FrameInterval=779692107278, FrameStartTime=16666666, SyncQueued=779704337742, SyncStart=780297506084, IssueDrawCommandsStart=780298185639, SwapBuffers=780575425561, FrameCompleted=780603475018, DequeueBufferDuration=2645, QueueBufferDuration=142315, GpuCompleted=780603475018, SwapBuffersCompleted=780583743630, DisplayPresentTime=0, CommandSubmissionCompleted=780575425561, 
+01-01 06:56:05.734  5554  5572 D EGL_emulation: app_time_stats: avg=417.32ms min=286.28ms max=606.65ms count=3
+01-01 06:56:05.753  5554  5653 I HWUI    : Davey! duration=960ms; Flags=0, FrameTimelineVsyncId=155820, IntendedVsync=779703067178, Vsync=780286400488, InputEventId=0, HandleInputStart=780298124570, AnimationStart=780298125205, PerformTraversalsStart=780304184001, DrawStart=780304216715, FrameDeadline=780636400474, FrameInterval=780297904198, FrameStartTime=16666666, SyncQueued=780304323970, SyncStart=780583777060, IssueDrawCommandsStart=780583822712, SwapBuffers=780916361919, FrameCompleted=780942884821, DequeueBufferDuration=3075, QueueBufferDuration=159498, GpuCompleted=780942740916, SwapBuffersCompleted=780942884821, DisplayPresentTime=72904454231491274, CommandSubmissionCompleted=780916361919, 
+01-01 06:56:06.061  5554  5626 D EGL_emulation: app_time_stats: avg=631.36ms min=598.90ms max=663.81ms count=2

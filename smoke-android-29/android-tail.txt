@@ -1,0 +1,400 @@
+01-01 06:54:55.400  1964  2077 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=82, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10116] ] (release request)
+01-01 06:54:55.413  1964  2921 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=83, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND Uid: 10116] ], android.os.BinderProxy@56a0ba)
+01-01 06:54:55.413  1964  6643 I MediaFocusControl: AudioFocus  removeFocusStackEntryOnDeath(): removing entry for android.os.BinderProxy@3b74b6b
+01-01 06:54:55.420  1964  2936 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=81, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND Uid: 10116] ], android.os.BinderProxy@dc7e6c8)
+01-01 06:54:55.420  1964  5388 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=80, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10116] ], android.os.BinderProxy@d1e6361)
+01-01 06:54:55.425  1964  1994 I libprocessgroup: Successfully killed process cgroup uid 10116 pid 6666 in 207ms
+01-01 06:54:55.437  1964  1994 I libprocessgroup: Successfully killed process cgroup uid 99016 pid 6708 in 10ms
+01-01 06:54:55.450  1964  1986 W ActivityManager: setHasOverlayUi called on unknown pid: 6666
+01-01 06:54:55.471  1964  2077 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=80, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10116] ] (release request)
+01-01 06:54:55.483  1706  1706 I Zygote  : Process 6666 exited due to signal 9 (Killed)
+01-01 06:54:55.584  1964  1977 I system_server: NativeAlloc concurrent copying GC freed 22806(1779KB) AllocSpace objects, 8(304KB) LOS objects, 42% free, 7467KB/12MB, paused 695us total 267.484ms
+01-01 06:54:55.636  1736  1736 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2592768
+01-01 06:54:55.698  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24707601 , only wrote 24707519
+01-01 06:54:55.755  1964  3905 D HostConnection: HostConnection::get() New Host Connection established 0x7a79666a90e0, tid 3905
+01-01 06:54:55.755  1964  3905 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_sync_buffer_data ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+01-01 06:54:55.756  1964  3905 D EGL_emulation: eglCreateContext: 0x7a79666ab480: maj 3 min 0 rcv 3
+01-01 06:54:55.756  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24710083 , only wrote 24709502
+01-01 06:54:55.757  1964  3905 D EGL_emulation: eglMakeCurrent: 0x7a79666ab480: ver 3 0 (tinfo 0x7a79666888c0)
+01-01 06:54:55.794  1964  3216 D HostConnection: HostConnection::get() New Host Connection established 0x7a7915288000, tid 3216
+01-01 06:54:55.794  1964  3216 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_sync_buffer_data ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+01-01 06:54:56.557  1964  3216 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.smriti.flutter/app.smriti.ui.MainActivity} from uid 0
+01-01 06:54:56.563  1964  1987 E system_server: Invalid ID 0x00000000.
+01-01 06:54:56.566  1964  5647 W InputReader: Device has associated, but no associated display id.
+01-01 06:54:56.566  1964  5647 I chatty  : uid=1000(system) Binder:1964_1A identical 8 lines
+01-01 06:54:56.566  1964  5647 W InputReader: Device has associated, but no associated display id.
+01-01 06:54:56.588  1736  1736 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+01-01 06:54:56.624  6829  6829 W .smriti.flutte: Unexpected CPU variant for X86 using defaults: x86_64
+01-01 06:54:56.636  1706  1706 D Zygote  : Forked child process 6829
+01-01 06:54:56.639  1964  1993 W ActivityManager: Slow operation: 71ms so far, now at startProcess: returned from zygote!
+01-01 06:54:56.639  1964  1993 W ActivityManager: Slow operation: 72ms so far, now at startProcess: done updating battery stats
+01-01 06:54:56.639  1964  1993 W ActivityManager: Slow operation: 72ms so far, now at startProcess: building log message
+01-01 06:54:56.639  1964  1993 I ActivityManager: Start proc 6829:app.smriti.flutter/u0a116 for activity {app.smriti.flutter/app.smriti.ui.MainActivity}
+01-01 06:54:56.654  1964  1993 W ActivityManager: Slow operation: 72ms so far, now at startProcess: starting to update pids map
+01-01 06:54:56.654  1964  1993 W ActivityManager: Slow operation: 86ms so far, now at startProcess: done updating pids map
+01-01 06:54:56.684  1964  3216 W InputReader: Device has associated, but no associated display id.
+01-01 06:54:56.739  1964  3216 W ActivityManager: Slow operation: 73ms so far, now at attachApplicationLocked: after mServices.attachApplicationLocked
+01-01 06:54:56.736  1964  3216 I chatty  : uid=1000(system) Binder:1964_11 identical 28 lines
+01-01 06:54:56.736  1964  3216 W InputReader: Device has associated, but no associated display id.
+01-01 06:54:56.787  1964  1987 W InputReader: Device has associated, but no associated display id.
+01-01 06:54:56.787  1964  1987 I chatty  : uid=1000(system) android.anim identical 8 lines
+01-01 06:54:56.787  1964  1987 W InputReader: Device has associated, but no associated display id.
+01-01 06:54:56.800  1736  1736 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+01-01 06:54:56.857  1753  1845 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+01-01 06:54:56.862  1753  1845 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+01-01 06:54:56.863  6829  6854 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+01-01 06:54:56.874  6829  6854 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
+01-01 06:54:56.900  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24759937 , only wrote 24759738
+01-01 06:54:56.850  6829  6829 W RenderThread: type=1400 audit(0.0:82): avc: denied { write } for name="property_service" dev="tmpfs" ino=7426 scontext=u:r:untrusted_app:s0:c116,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=app.smriti.flutter
+01-01 06:54:56.923  6829  6854 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+01-01 06:54:56.924  6829  6854 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+01-01 06:54:56.926  6829  6854 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+01-01 06:54:56.929  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24761008 , only wrote 24760399
+01-01 06:54:56.999  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24763508 , only wrote 24763043
+01-01 06:54:56.999  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24763054 , only wrote 24763043
+01-01 06:54:57.018  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24763875 , only wrote 24763704
+01-01 06:54:57.112  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24767021 , only wrote 24767009
+01-01 06:54:57.112  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24767826 , only wrote 24767670
+01-01 06:54:57.112  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24767679 , only wrote 24767670
+01-01 06:54:57.143  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24769007 , only wrote 24768331
+01-01 06:54:57.203  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24770994 , only wrote 24768992
+01-01 06:54:57.223  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24769861 , only wrote 24769653
+01-01 06:54:57.256  6829  6856 D skia    : [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+01-01 06:54:57.333  2780  2947 D EGL_emulation: eglMakeCurrent: 0x7a79661241a0: ver 3 0 (tinfo 0x7a79661150c0)
+01-01 06:54:57.335  6829  6857 D HostConnection: HostConnection::get() New Host Connection established 0x7a7966237380, tid 6857
+01-01 06:54:57.336  6829  6857 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_sync_buffer_data ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+01-01 06:54:57.300  6829  6829 W .smriti.flutter: type=1400 audit(0.0:83): avc: denied { read } for name="max_map_count" dev="proc" ino=25269 scontext=u:r:untrusted_app:s0:c116,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+01-01 06:54:57.377  6829  6857 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:57.377  6829  6857 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:57.381  6829  6857 D EGL_emulation: eglCreateContext: 0x7a7966237560: maj 3 min 0 rcv 3
+01-01 06:54:57.381  6829  6857 D EGL_emulation: eglCreateContext: 0x7a7966237740: maj 3 min 0 rcv 3
+01-01 06:54:57.383  6829  6857 D EGL_emulation: eglMakeCurrent: 0x7a7966237740: ver 3 0 (tinfo 0x7a791b7a4a00)
+01-01 06:54:57.398  6829  6857 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:54:57.400  6829  6858 D HostConnection: HostConnection::get() New Host Connection established 0x7a7966678900, tid 6858
+01-01 06:54:57.455  6829  6858 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_sync_buffer_data ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+01-01 06:54:57.455  6829  6858 D EGL_emulation: eglMakeCurrent: 0x7a7966237740: ver 3 0 (tinfo 0x7a79666dc3e0)
+01-01 06:54:57.468  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24780477 , only wrote 24780229
+01-01 06:54:57.468  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24780240 , only wrote 24780229
+01-01 06:54:57.482  1964  2695 I ActivityTaskManager: START u0 {dat=smriti://drill/t/2 flg=0x10000000 cmp=app.smriti.flutter/app.smriti.ui.drill.DrillActivity (has extras)} from uid 10116
+01-01 06:54:57.555  1736  1736 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+01-01 06:54:57.653  6829  6829 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+01-01 06:54:57.669  6829  6852 D HostConnection: HostConnection::get() New Host Connection established 0x7a7966678040, tid 6852
+01-01 06:54:57.675  6829  6852 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_sync_buffer_data ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+01-01 06:54:57.676  6829  6852 D EGL_emulation: eglCreateContext: 0x7a79666780e0: maj 3 min 0 rcv 3
+01-01 06:54:57.678  6829  6852 D EGL_emulation: eglMakeCurrent: 0x7a79666780e0: ver 3 0 (tinfo 0x7a7966618d20)
+01-01 06:54:57.702  1736  1736 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9826304
+01-01 06:54:57.734  1608  1608 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+01-01 06:54:57.740  6829  6857 W Gralloc3: mapper 3.x is not supported
+01-01 06:54:57.766  1736  1736 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+01-01 06:54:57.768  6829  6857 D HostConnection: createUnique: call
+01-01 06:54:57.768  6829  6852 D HostConnection: createUnique: call
+01-01 06:54:57.768  6829  6857 D HostConnection: HostConnection::get() New Host Connection established 0x7a7966237920, tid 6857
+01-01 06:54:57.768  6829  6852 D HostConnection: HostConnection::get() New Host Connection established 0x7a7966678e00, tid 6852
+01-01 06:54:57.768  6829  6852 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_sync_buffer_data ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+01-01 06:54:57.769  6829  6857 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_sync_buffer_data ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+01-01 06:54:57.769  6829  6852 D eglCodecCommon: allocate: Ask for block of size 0x1000
+01-01 06:54:57.769  6829  6857 D eglCodecCommon: allocate: Ask for block of size 0x1000
+01-01 06:54:57.769  6829  6852 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff60d000 size 0x2000
+01-01 06:54:57.770  6829  6857 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff60b000 size 0x2000
+01-01 06:54:57.772  6829  6857 D EGL_emulation: eglMakeCurrent: 0x7a7966237560: ver 3 0 (tinfo 0x7a791b7a4a00)
+01-01 06:54:57.987  1964  1986 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{892c6e0 u0 app.smriti.flutter/app.smriti.ui.MainActivity t40}
+01-01 06:54:57.987  1964  1986 W ActivityTaskManager: Activity pause timeout for ActivityRecord{892c6e0 u0 app.smriti.flutter/app.smriti.ui.MainActivity t40}
+01-01 06:54:57.990  1964  1986 W InputReader: Device has associated, but no associated display id.
+01-01 06:54:58.019  1964  1986 I chatty  : uid=1000(system) android.display identical 68 lines
+01-01 06:54:58.019  1964  1986 W InputReader: Device has associated, but no associated display id.
+01-01 06:54:58.023  1736  1736 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+01-01 06:54:58.060  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24806322 , only wrote 24806008
+01-01 06:54:58.063  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24806129 , only wrote 24806008
+01-01 06:54:58.087  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24807069 , only wrote 24806669
+01-01 06:54:58.087  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24806686 , only wrote 24806669
+01-01 06:54:58.107  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24807535 , only wrote 24807330
+01-01 06:54:58.244  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24813363 , only wrote 24811957
+01-01 06:54:58.267  2780  2808 I droid.launcher: NativeAlloc concurrent copying GC freed 2404(283KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 2764KB/5528KB, paused 941us total 126.251ms
+01-01 06:54:58.274  2114  2131 I ndroid.systemu: NativeAlloc concurrent copying GC freed 1029(176KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 5204KB/10MB, paused 3.508ms total 109.175ms
+01-01 06:54:58.415  1713  1713 W audio_hw_generic: Not supplying enough data to HAL, expected position 24826188 , only wrote 24819228
+01-01 06:54:58.792  1964  1987 W WindowManager: Failed looking up window callers=com.android.server.wm.WindowManagerService.windowForClientLocked:5281 com.android.server.wm.WindowManagerService.removeWindow:1753 com.android.server.wm.Session.remove:176 
+01-01 06:54:58.977  6829  6857 E libc    : Access denied finding property "ro.vendor.mediatek.platform"
+01-01 06:54:58.980  1736  1736 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9826304
+01-01 06:54:58.981  6829  6857 D EGL_emulation: eglMakeCurrent: 0x7a7966237560: ver 3 0 (tinfo 0x7a791b7a4a00)
+01-01 06:54:58.988  1964  3216 W InputReader: Device has associated, but no associated display id.
+01-01 06:54:58.988  1964  3216 I chatty  : uid=1000(system) Binder:1964_11 identical 8 lines
+01-01 06:54:58.988  1964  3216 W InputReader: Device has associated, but no associated display id.
+01-01 06:54:58.992  6829  6829 I Choreographer: Skipped 79 frames!  The application may be doing too much work on its main thread.
+01-01 06:54:58.996  6829  6829 W ActivityThread: handleWindowVisibility: no activity for token android.os.BinderProxy@8ac73f
+01-01 06:54:58.970  6829  6829 W 1.raster: type=1400 audit(0.0:84): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=7413 scontext=u:r:untrusted_app:s0:c116,c256,c512,c768 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0 app=app.smriti.flutter
+01-01 06:54:59.004  6829  6829 I WebViewFactory: Loading com.android.webview version 74.0.3729.185 (code 373018565)
+01-01 06:54:59.006  6829  6829 I .smriti.flutte: The ClassLoaderContext is a special shared library.
+01-01 06:54:59.025  6829  6829 I cr_LibraryLoader: Time to load native libraries: 2 ms (timestamps 4889-4891)
+01-01 06:54:59.039  6829  6829 I chromium: [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+01-01 06:54:59.039  6829  6829 I cr_LibraryLoader: Expected native library version number "74.0.3729.185", actual native library version number "74.0.3729.185"
+01-01 06:54:59.055  6829  6870 W cr_ChildProcLH: Create a new ChildConnectionAllocator with package name = com.android.webview, sandboxed = true
+01-01 06:54:59.058  6829  6829 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+01-01 06:54:59.064  2338  2338 D Zygote  : Forked child process 6871
+01-01 06:54:59.067  6871  6871 W ProcessService: Unexpected CPU variant for X86 using defaults: x86_64
+01-01 06:54:59.070  1964  1993 I ActivityManager: Start proc 6871:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0/u0i17 for  {app.smriti.flutter/org.chromium.content.app.SandboxedProcessService0}
+01-01 06:54:59.093  6871  6871 I LoadedApk: No resource references to update in package com.android.webview
+01-01 06:54:59.096  6871  6871 I cr_ChildProcessService: Creating new ChildProcessService pid=6871
+01-01 06:54:59.125  1964  6476 D ConnectivityService: requestNetwork for uid/pid:10116/6829 NetworkRequest [ TRACK_DEFAULT id=84, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10116] ]
+01-01 06:54:59.125  1964  2072 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=84, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10116] ] with score 60 and serial -1
+01-01 06:54:59.125  1964  2072 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=84, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10116] ] with score 60 and serial -1
+01-01 06:54:59.126  2381  2381 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=84, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10116] ] with score 60 and serial -1
+01-01 06:54:59.160  6829  6888 W cr_media: Requires BLUETOOTH permission
+01-01 06:54:59.170  6829  6879 E cr_SBApiBridge: Failed to init handler: Attempt to invoke virtual method 'java.lang.reflect.Constructor java.lang.Class.getDeclaredConstructor(java.lang.Class[])' on a null object reference
+01-01 06:54:59.199  6829  6903 D HostConnection: HostConnection::get() New Host Connection established 0x7a791810bdc0, tid 6903
+01-01 06:54:59.200  6829  6903 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_sync_buffer_data ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+01-01 06:54:59.202  6829  6903 D EGL_emulation: eglCreateContext: 0x7a791810be60: maj 3 min 0 rcv 3
+01-01 06:54:59.202  6829  6903 D EGL_emulation: eglMakeCurrent: 0x7a791810be60: ver 3 0 (tinfo 0x7a79180ec7e0)
+01-01 06:54:59.220  6829  6906 D HostConnection: HostConnection::get() New Host Connection established 0x7a79140a9340, tid 6906
+01-01 06:54:59.220  6829  6906 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_sync_buffer_data ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+01-01 06:54:59.221  6829  6906 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:59.221  6829  6906 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:59.222  6829  6906 D EGL_emulation: eglCreateContext: 0x7a79140a93e0: maj 3 min 0 rcv 3
+01-01 06:54:59.222  6829  6906 D EGL_emulation: eglCreateContext: 0x7a79140a9480: maj 3 min 0 rcv 3
+01-01 06:54:59.225  6829  6906 D EGL_emulation: eglMakeCurrent: 0x7a79140a9480: ver 3 0 (tinfo 0x7a7913f9d9e0)
+01-01 06:54:59.233  6829  6906 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:54:59.234  6829  6907 D HostConnection: HostConnection::get() New Host Connection established 0x7a790ec9a3c0, tid 6907
+01-01 06:54:59.235  6829  6907 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_sync_buffer_data ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+01-01 06:54:59.235  6829  6907 D EGL_emulation: eglMakeCurrent: 0x7a79140a9480: ver 3 0 (tinfo 0x7a7912f66060)
+01-01 06:54:59.245  6871  6900 I cr_LibraryLoader: Time to load native libraries: 0 ms (timestamps 5111-5111)
+01-01 06:54:59.246  6871  6900 I chromium: [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+01-01 06:54:59.246  6871  6900 I cr_LibraryLoader: Expected native library version number "74.0.3729.185", actual native library version number "74.0.3729.185"
+01-01 06:54:59.253  1964  6476 D ConnectivityService: requestNetwork for uid/pid:10116/6829 NetworkRequest [ TRACK_DEFAULT id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10116] ]
+01-01 06:54:59.254  1964  2072 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10116] ] with score 60 and serial -1
+01-01 06:54:59.263  2381  2381 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10116] ] with score 60 and serial -1
+01-01 06:54:59.264  1964  2072 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10116] ] with score 60 and serial -1
+01-01 06:54:59.266  6829  6903 I VideoCapabilities: Unsupported profile 4 for video/mp4v-es
+01-01 06:54:59.287  6829  6903 W cr_MediaCodecUtil: HW encoder for video/avc is not available on this device.
+01-01 06:54:59.314  6829  6837 I .smriti.flutte: NativeAlloc concurrent copying GC freed 16971(992KB) AllocSpace objects, 7(140KB) LOS objects, 49% free, 2020KB/4041KB, paused 8.470ms total 92.810ms
+01-01 06:54:59.369  1736  1736 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+01-01 06:54:59.389  6829  6903 D EGL_emulation: eglCreateContext: 0x7a790edd5500: maj 3 min 0 rcv 3
+01-01 06:54:59.390  6829  6903 D EGL_emulation: eglMakeCurrent: 0x7a790edd5500: ver 3 0 (tinfo 0x7a79180ec7e0)
+01-01 06:54:59.414  6829  6903 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ef
+01-01 06:54:59.454  6829  6903 I chatty  : uid=10116(app.smriti.flutter) Chrome_InProcGp identical 2 lines
+01-01 06:54:59.454  6829  6903 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ef
+01-01 06:54:59.468  1736  1736 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9826304
+01-01 06:54:59.491  6829  6906 D EGL_emulation: eglMakeCurrent: 0x7a79140a93e0: ver 3 0 (tinfo 0x7a7913f9d9e0)
+01-01 06:54:59.530  6829  6903 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ef
+01-01 06:54:59.530  6829  6903 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ef
+01-01 06:55:00.002  2114  2114 D KeyguardClockSwitch: Updating clock: 655
+01-01 06:55:00.138  6829  6906 E libc    : Access denied finding property "ro.vendor.mediatek.platform"
+01-01 06:55:00.130  6829  6829 W 2.raster: type=1400 audit(0.0:85): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=7413 scontext=u:r:untrusted_app:s0:c116,c256,c512,c768 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0 app=app.smriti.flutter
+01-01 06:55:00.156  1736  1736 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9826304
+01-01 06:55:00.157  6829  6906 D EGL_emulation: eglMakeCurrent: 0x7a79140a93e0: ver 3 0 (tinfo 0x7a7913f9d9e0)
+01-01 06:55:00.236  1964  5647 W InputReader: Device has associated, but no associated display id.
+01-01 06:55:00.237  1964  5647 I chatty  : uid=1000(system) Binder:1964_1A identical 8 lines
+01-01 06:55:00.237  1964  5647 W InputReader: Device has associated, but no associated display id.
+01-01 06:55:00.242  6829  6829 I Choreographer: Skipped 54 frames!  The application may be doing too much work on its main thread.
+01-01 06:55:00.351  6829  6903 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ef
+01-01 06:55:00.361  1964  2226 I ActivityTaskManager: START u0 {dat=smriti://drill/t/2 flg=0x10000000 cmp=app.smriti.flutter/app.smriti.ui.drill.DrillActivity (has extras)} from uid 10116
+01-01 06:55:00.451  6829  6903 I chatty  : uid=10116(app.smriti.flutter) Chrome_InProcGp identical 8 lines
+01-01 06:55:00.451  6829  6903 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ef
+01-01 06:55:00.493  1736  1736 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+01-01 06:55:00.494  1964  2636 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-01 06:55:00.537  6829  6903 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ef
+01-01 06:55:00.537  6829  6903 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ef
+01-01 06:55:00.538  6829  6906 D EGL_emulation: eglMakeCurrent: 0x7a79140a93e0: ver 3 0 (tinfo 0x7a7913f9d9e0)
+01-01 06:55:00.698  6829  6829 I ExoPlayerImpl: Init 553ffb [AndroidXMedia3/1.8.0] [generic_x86_64, Android SDK built for x86_64, unknown, 29]
+01-01 06:55:00.706  1736  1736 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+01-01 06:55:00.897  1964  2652 I MediaFocusControl: requestAudioFocus() from uid/pid 10116/6829 clientId=android.media.AudioManager@b85b373l3@28ca230 callingPack=app.smriti.flutter req=1 flags=0x0 sdk=36
+01-01 06:55:00.964  6829  6852 D EGL_emulation: eglMakeCurrent: 0x7a79666780e0: ver 3 0 (tinfo 0x7a7966618d20)
+01-01 06:55:01.113  6871  6889 I ProcessService: Background concurrent copying GC freed 4161(1413KB) AllocSpace objects, 1(20KB) LOS objects, 60% free, 990KB/2526KB, paused 15.868ms total 43.635ms
+01-01 06:55:01.344  6829  6939 I OMXClient: IOmx service obtained
+01-01 06:55:01.569  1799  1799 I OMXMaster: makeComponentInstance(OMX.google.opus.decoder) in android.hardwar process
+01-01 06:55:01.619  1799  4420 E OMXNodeInstance: setConfig(0xebb3b180:google.opus.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+01-01 06:55:01.648  6829  6939 I ACodec  : codec does not support config priority (err -2147483648)
+01-01 06:55:01.653  1799  4420 E OMXNodeInstance: setConfig(0xebb3b180:google.opus.decoder, ConfigOperatingRate(0x6f800003)) ERROR: Undefined(0x80001001)
+01-01 06:55:01.653  6829  6939 I ACodec  : codec does not support config operating rate (err -2147483648)
+01-01 06:55:01.653  1799  1885 E OMXNodeInstance: getConfig(0xebb3b180:google.opus.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+01-01 06:55:01.707  6829  6852 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ef
+01-01 06:55:01.712  6829  6852 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ef
+01-01 06:55:01.757  1750  1750 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+01-01 06:55:01.757  1750  1750 D AudioFlinger: Client defaulted notificationFrames to 6000 for frameCount 12000
+01-01 06:55:01.758  1750  1750 D AF::TrackHandle: OpPlayAudio: track:72 usage:1 not muted
+01-01 06:55:01.774  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24819250 , only wrote 24819228
+01-01 06:55:02.031  6829  6851 I .smriti.flutte: Waiting for a blocking GC ProfileSaver
+01-01 06:55:02.035  1736  1736 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+01-01 06:55:02.120  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24834446 , only wrote 24834431
+01-01 06:55:02.154  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24835972 , only wrote 24835092
+01-01 06:55:02.169  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24835762 , only wrote 24835753
+01-01 06:55:02.230  1750  1941 D AF::Track: interceptBuffer: took 437us to intercept 0 tracks
+01-01 06:55:02.239  1713  4045 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+01-01 06:55:02.257  1713  4045 I chatty  : uid=1041(audioserver) writer identical 1 line
+01-01 06:55:02.271  1713  4045 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+01-01 06:55:02.272  6829  6837 I .smriti.flutte: Background young concurrent copying GC freed 14504(923KB) AllocSpace objects, 6(232KB) LOS objects, 0% free, 4013KB/4041KB, paused 8.264ms total 1.017s
+01-01 06:55:02.272  6829  6851 I .smriti.flutte: WaitForGcToComplete blocked ProfileSaver on ClassLinker for 241.198ms
+01-01 06:55:02.288  1750  1941 D AF::Track: interceptBuffer: took 2910us to intercept 0 tracks
+01-01 06:55:02.380  1750  1941 D AF::Track: interceptBuffer: took 2880us to intercept 0 tracks
+01-01 06:55:02.430  1750  1941 D AF::Track: interceptBuffer: took 214us to intercept 0 tracks
+01-01 06:55:02.525  1713  4045 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 661 frames
+01-01 06:55:02.525  1750  1941 D AF::Track: interceptBuffer: took 249us to intercept 0 tracks
+01-01 06:55:02.589  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24854275 , only wrote 24853600
+01-01 06:55:02.691  6829  6837 I .smriti.flutte: Background concurrent copying GC freed 3312(322KB) AllocSpace objects, 7(144KB) LOS objects, 49% free, 3594KB/7189KB, paused 17.915ms total 122.636ms
+01-01 06:55:02.832  1750  1941 D AF::Track: interceptBuffer: took 990us to intercept 0 tracks
+01-01 06:55:02.939  1750  1941 D AudioFlinger: mixer(0x7bccf4932200) throttle end: throttle time(10)
+01-01 06:55:02.996  1750  1941 D AudioFlinger: mixer(0x7bccf4932200) throttle end: throttle time(21)
+01-01 06:55:03.046  1750  1941 D AF::Track: interceptBuffer: took 411us to intercept 0 tracks
+01-01 06:55:03.071  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24874858 , only wrote 24874752
+01-01 06:55:03.296  1750  1941 D AudioFlinger: mixer(0x7bccf4932200) throttle end: throttle time(15)
+01-01 06:55:03.454  1750  1941 D AF::Track: interceptBuffer: took 438us to intercept 0 tracks
+01-01 06:55:03.561  1750  1941 D AudioFlinger: mixer(0x7bccf4932200) throttle end: throttle time(12)
+01-01 06:55:03.650  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24900020 , only wrote 24899870
+01-01 06:55:03.750  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24904545 , only wrote 24904497
+01-01 06:55:03.925  1736  1736 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+01-01 06:55:03.952  6829  6852 I OpenGLRenderer: Davey! duration=3311ms; Flags=1, IntendedVsync=856501867645, Vsync=856751867635, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=856762848000, AnimationStart=856762913340, PerformTraversalsStart=856772532000, DrawStart=856810152680, SyncQueued=856829235360, SyncStart=856833569430, IssueDrawCommandsStart=856895880240, SwapBuffers=859697965660, FrameCompleted=859817367430, DequeueBufferDuration=10399000, QueueBufferDuration=788000, 
+01-01 06:55:03.988  1964  1991 I ActivityTaskManager: Displayed app.smriti.flutter/app.smriti.ui.drill.DrillActivity: +7s419ms
+01-01 06:55:04.026  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24916668 , only wrote 24916395
+01-01 06:55:04.026  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24916403 , only wrote 24916395
+01-01 06:55:04.043  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24917125 , only wrote 24917056
+01-01 06:55:04.056  6829  6829 I Choreographer: Skipped 189 frames!  The application may be doing too much work on its main thread.
+01-01 06:55:04.104  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24919775 , only wrote 24919700
+01-01 06:55:04.105  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24919716 , only wrote 24919700
+01-01 06:55:04.138  1750  1941 D AF::Track: interceptBuffer: took 2844us to intercept 0 tracks
+01-01 06:55:04.138  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24921189 , only wrote 24920361
+01-01 06:55:04.173  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24921864 , only wrote 24921683
+01-01 06:55:04.256  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24925354 , only wrote 24924988
+01-01 06:55:04.466  6829  6949 D ProfileInstaller: Skipping profile installation for app.smriti.flutter
+01-01 06:55:04.556  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24938222 , only wrote 24935564
+01-01 06:55:04.556  1736  1736 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+01-01 06:55:04.569  6829  6852 I OpenGLRenderer: Davey! duration=3615ms; Flags=1, IntendedVsync=856768416574, Vsync=859918416448, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=859922217980, AnimationStart=859922265130, PerformTraversalsStart=859924743550, DrawStart=859942739570, SyncQueued=859964137000, SyncStart=860015668860, IssueDrawCommandsStart=860015854660, SwapBuffers=860383720420, FrameCompleted=860434984940, DequeueBufferDuration=3515000, QueueBufferDuration=206000, 
+01-01 06:55:04.687  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24941331 , only wrote 24940852
+01-01 06:55:04.687  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24940871 , only wrote 24940852
+01-01 06:55:04.707  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24941726 , only wrote 24941513
+01-01 06:55:04.766  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24944097 , only wrote 24943496
+01-01 06:55:04.766  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24943508 , only wrote 24943496
+01-01 06:55:04.784  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24944275 , only wrote 24944157
+01-01 06:55:04.846  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24946899 , only wrote 24946801
+01-01 06:55:04.888  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24948658 , only wrote 24947462
+01-01 06:55:04.907  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24948300 , only wrote 24948123
+01-01 06:55:04.911  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24948287 , only wrote 24948123
+01-01 06:55:04.930  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24948996 , only wrote 24948784
+01-01 06:55:05.053  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24954188 , only wrote 24954072
+01-01 06:55:05.094  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24955897 , only wrote 24954733
+01-01 06:55:05.095  1750  1941 D AF::Track: interceptBuffer: took 769us to intercept 0 tracks
+01-01 06:55:05.133  1750  1941 D AF::Track: interceptBuffer: took 299us to intercept 0 tracks
+01-01 06:55:05.143  6829  6829 I flutter : scene paramdham: ready after 4509 ms
+01-01 06:55:05.218  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24960171 , only wrote 24960021
+01-01 06:55:05.218  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24960032 , only wrote 24960021
+01-01 06:55:05.218  1750  1941 D AF::Track: interceptBuffer: took 560us to intercept 0 tracks
+01-01 06:55:05.238  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24960913 , only wrote 24960682
+01-01 06:55:05.360  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24966047 , only wrote 24965970
+01-01 06:55:05.376  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24966703 , only wrote 24966631
+01-01 06:55:05.507  1750  1941 D AF::Track: interceptBuffer: took 5905us to intercept 0 tracks
+01-01 06:55:05.548  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24974188 , only wrote 24973241
+01-01 06:55:05.594  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24975262 , only wrote 24973902
+01-01 06:55:05.613  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24974658 , only wrote 24974563
+01-01 06:55:05.693  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24978176 , only wrote 24977868
+01-01 06:55:05.753  1750  1941 D AudioFlinger: mixer(0x7bccf4932200) throttle end: throttle time(18)
+01-01 06:55:05.770  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24981261 , only wrote 24981173
+01-01 06:55:05.786  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24981877 , only wrote 24981834
+01-01 06:55:05.852  1750  1941 D AF::Track: interceptBuffer: took 17966us to intercept 0 tracks
+01-01 06:55:06.005  1750  1941 D AudioFlinger: mixer(0x7bccf4932200) throttle end: throttle time(3)
+01-01 06:55:06.091  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 24995293 , only wrote 24994393
+01-01 06:55:06.228  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25000434 , only wrote 24999020
+01-01 06:55:06.358  1750  1941 D AF::Track: interceptBuffer: took 287us to intercept 0 tracks
+01-01 06:55:06.464  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25009415 , only wrote 25008935
+01-01 06:55:06.464  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25008963 , only wrote 25008935
+01-01 06:55:06.467  1750  1941 D AF::Track: interceptBuffer: took 910us to intercept 0 tracks
+01-01 06:55:06.481  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25009661 , only wrote 25009596
+01-01 06:55:06.527  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25011635 , only wrote 25010918
+01-01 06:55:06.545  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25011701 , only wrote 25011579
+01-01 06:55:06.562  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25012347 , only wrote 25012240
+01-01 06:55:06.588  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25013368 , only wrote 25012901
+01-01 06:55:06.616  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25014153 , only wrote 25013562
+01-01 06:55:06.724  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25018296 , only wrote 25018189
+01-01 06:55:06.758  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25019697 , only wrote 25018850
+01-01 06:55:06.760  1964  1991 E memtrack: Couldn't load memtrack module
+01-01 06:55:06.760  1964  1991 W android.os.Debug: failed to get memory consumption info: -1
+01-01 06:55:06.807  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25020999 , only wrote 25020172
+01-01 06:55:06.807  1750  1941 D AudioFlinger: mixer(0x7bccf4932200) throttle end: throttle time(10)
+01-01 06:55:06.839  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25021614 , only wrote 25021494
+01-01 06:55:06.913  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25024742 , only wrote 25024138
+01-01 06:55:06.945  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25025568 , only wrote 25025460
+01-01 06:55:06.950  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25025674 , only wrote 25025460
+01-01 06:55:06.975  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25026554 , only wrote 25026121
+01-01 06:55:06.996  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25027040 , only wrote 25026782
+01-01 06:55:06.996  1750  1941 D AudioFlinger: mixer(0x7bccf4932200) throttle end: throttle time(20)
+01-01 06:55:07.000  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25026964 , only wrote 25026782
+01-01 06:55:07.068  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25029790 , only wrote 25029426
+01-01 06:55:07.083  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25030067 , only wrote 25029426
+01-01 06:55:07.114  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25030792 , only wrote 25030087
+01-01 06:55:07.114  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25030101 , only wrote 25030087
+01-01 06:55:07.139  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25031198 , only wrote 25030748
+01-01 06:55:07.245  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25035404 , only wrote 25035375
+01-01 06:55:07.278  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25036831 , only wrote 25036036
+01-01 06:55:07.278  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25036045 , only wrote 25036036
+01-01 06:55:07.304  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25037178 , only wrote 25036697
+01-01 06:55:07.405  1750  1941 D AF::Track: interceptBuffer: took 1266us to intercept 0 tracks
+01-01 06:55:07.597  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25049633 , only wrote 25048595
+01-01 06:55:07.693  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25052794 , only wrote 25052561
+01-01 06:55:07.719  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25053724 , only wrote 25053222
+01-01 06:55:07.897  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25061077 , only wrote 25060493
+01-01 06:55:07.980  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25064167 , only wrote 25063798
+01-01 06:55:07.996  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25064466 , only wrote 25064459
+01-01 06:55:08.098  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25068968 , only wrote 25068425
+01-01 06:55:08.129  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25069788 , only wrote 25069747
+01-01 06:55:08.219  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25073738 , only wrote 25073052
+01-01 06:55:08.220  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25073066 , only wrote 25073052
+01-01 06:55:08.248  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25074320 , only wrote 25073713
+01-01 06:55:08.315  1750  1941 D AudioFlinger: mixer(0x7bccf4932200) throttle end: throttle time(3)
+01-01 06:55:08.341  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25077787 , only wrote 25077679
+01-01 06:55:08.361  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25078586 , only wrote 25077679
+01-01 06:55:08.391  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25078978 , only wrote 25078340
+01-01 06:55:08.488  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25082643 , only wrote 25082306
+01-01 06:55:08.518  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25083601 , only wrote 25082967
+01-01 06:55:08.570  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25085261 , only wrote 25084289
+01-01 06:55:08.734  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25091514 , only wrote 25090899
+01-01 06:55:08.743  6829  6944 I SMRITI  : scene paramdham 4.1 fps
+01-01 06:55:08.747  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25091508 , only wrote 25090899
+01-01 06:55:08.776  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25092065 , only wrote 25091560
+01-01 06:55:08.837  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25094364 , only wrote 25094204
+01-01 06:55:08.847  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25094623 , only wrote 25094204
+01-01 06:55:08.864  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25094936 , only wrote 25094865
+01-01 06:55:08.924  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25097539 , only wrote 25097509
+01-01 06:55:08.926  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25097587 , only wrote 25097509
+01-01 06:55:08.947  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25098430 , only wrote 25098170
+01-01 06:55:09.083  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25104143 , only wrote 25103458
+01-01 06:55:09.115  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25104896 , only wrote 25104119
+01-01 06:55:09.115  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25104130 , only wrote 25104119
+01-01 06:55:09.227  1750  1941 D AF::Track: interceptBuffer: took 5951us to intercept 0 tracks
+01-01 06:55:09.258  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25110400 , only wrote 25110068
+01-01 06:55:09.268  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25110508 , only wrote 25110068
+01-01 06:55:09.324  1750  1941 D AF::Track: interceptBuffer: took 843us to intercept 0 tracks
+01-01 06:55:09.421  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25116837 , only wrote 25116678
+01-01 06:55:09.442  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25117581 , only wrote 25117339
+01-01 06:55:09.442  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25117349 , only wrote 25117339
+01-01 06:55:09.464  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25118264 , only wrote 25118000
+01-01 06:55:09.614  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25124653 , only wrote 25124610
+01-01 06:55:09.671  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25127122 , only wrote 25125271
+01-01 06:55:09.710  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25126982 , only wrote 25126593
+01-01 06:55:09.801  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25130617 , only wrote 25130559
+01-01 06:55:09.878  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25133948 , only wrote 25133864
+01-01 06:55:09.909  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25135259 , only wrote 25135186
+01-01 06:55:10.036  1750  1941 D AF::Track: interceptBuffer: took 250us to intercept 0 tracks
+01-01 06:55:10.179  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25147066 , only wrote 25146423
+01-01 06:55:10.212  1750  1941 D AF::Track: interceptBuffer: took 688us to intercept 0 tracks
+01-01 06:55:10.256  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25149825 , only wrote 25149728
+01-01 06:55:10.275  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25150555 , only wrote 25150389
+01-01 06:55:10.279  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25150599 , only wrote 25150389
+01-01 06:55:10.299  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25151257 , only wrote 25151050
+01-01 06:55:10.330  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25152404 , only wrote 25152372
+01-01 06:55:10.352  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25153342 , only wrote 25153033
+01-01 06:55:10.386  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25154487 , only wrote 25154355
+01-01 06:55:10.395  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25154802 , only wrote 25154355
+01-01 06:55:10.413  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25155174 , only wrote 25155016
+01-01 06:55:10.520  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25159700 , only wrote 25159643
+01-01 06:55:10.538  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25160442 , only wrote 25160304
+01-01 06:55:10.577  1750  1941 D AF::Track: interceptBuffer: took 2384us to intercept 0 tracks
+01-01 06:55:10.710  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25167886 , only wrote 25167575
+01-01 06:55:10.772  1750  1941 D AudioFlinger: mixer(0x7bccf4932200) throttle end: throttle time(5)
+01-01 06:55:10.802  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25171652 , only wrote 25171541
+01-01 06:55:10.803  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25171556 , only wrote 25171541
+01-01 06:55:10.824  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25172476 , only wrote 25172202
+01-01 06:55:10.906  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25175819 , only wrote 25175507
+01-01 06:55:10.907  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25175574 , only wrote 25175507
+01-01 06:55:10.953  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25177507 , only wrote 25177490
+01-01 06:55:10.975  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25178461 , only wrote 25178151
+01-01 06:55:10.976  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25178225 , only wrote 25178151
+01-01 06:55:11.068  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25182174 , only wrote 25182117
+01-01 06:55:11.068  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25182132 , only wrote 25182117
+01-01 06:55:11.085  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25182877 , only wrote 25182778
+01-01 06:55:11.103  1713  4045 W audio_hw_generic: Not supplying enough data to HAL, expected position 25183540 , only wrote 25183439

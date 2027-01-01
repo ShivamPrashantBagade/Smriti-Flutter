@@ -1,0 +1,80 @@
+01-01 06:53:44.565  5997  5997 I flutter : scene farishta: ready after 2215 ms
+01-01 06:53:48.327  5997  6101 I SMRITI  : scene farishta 5.9 fps
+01-01 06:53:48.593  6122  6122 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 06:53:48.607  6122  6122 I AndroidRuntime: Using default boot image
+01-01 06:53:48.607  6122  6122 I AndroidRuntime: Leaving lock profiling enabled
+01-01 06:53:48.788  6122  6122 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 06:53:48.872  6122  6122 D AndroidRuntime: Shutting down VM
+01-01 06:53:50.120  6046  6046 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-01 06:53:52.340  6169  6169 W .smriti.flutter: type=1400 audit(0.0:67): avc: denied { read } for name="max_map_count" dev="proc" ino=25269 scontext=u:r:untrusted_app:s0:c116,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+01-01 06:53:52.404  6169  6195 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:53:52.404  6169  6195 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:53:52.426  6169  6195 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:53:54.204  6169  6241 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:53:54.204  6169  6241 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:53:54.215  6169  6241 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:53:59.189  6169  6169 I flutter : scene paramdham: ready after 3713 ms
+01-01 06:54:02.904  6169  6283 I SMRITI  : scene paramdham 4.7 fps
+01-01 06:54:05.199  6287  6287 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 06:54:05.200  6287  6287 I AndroidRuntime: Using default boot image
+01-01 06:54:05.201  6287  6287 I AndroidRuntime: Leaving lock profiling enabled
+01-01 06:54:05.412  6287  6287 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 06:54:05.559  6287  6287 D AndroidRuntime: Shutting down VM
+01-01 06:54:06.914  6208  6208 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-01 06:54:09.280  6332  6332 W .smriti.flutter: type=1400 audit(0.0:71): avc: denied { read } for name="max_map_count" dev="proc" ino=25269 scontext=u:r:untrusted_app:s0:c116,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+01-01 06:54:09.399  6332  6358 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:09.403  6332  6358 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:09.453  6332  6358 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:54:11.240  6332  6405 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:11.241  6332  6405 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:11.262  6332  6405 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:54:15.720  6332  6332 I flutter : scene farishta: ready after 2702 ms
+01-01 06:54:18.851  6332  6430 I SMRITI  : scene farishta 5.0 fps
+01-01 06:54:19.942  6454  6454 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 06:54:19.947  6454  6454 I AndroidRuntime: Using default boot image
+01-01 06:54:19.947  6454  6454 I AndroidRuntime: Leaving lock profiling enabled
+01-01 06:54:20.236  6454  6454 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 06:54:20.248  6454  6454 D AndroidRuntime: Shutting down VM
+01-01 06:54:21.494  6372  6372 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-01 06:54:23.550  6498  6498 W .smriti.flutter: type=1400 audit(0.0:75): avc: denied { read } for name="max_map_count" dev="proc" ino=25269 scontext=u:r:untrusted_app:s0:c116,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+01-01 06:54:23.733  6498  6527 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:23.734  6498  6527 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:23.779  6498  6527 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:54:25.608  6498  6575 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:25.609  6498  6575 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:25.630  6498  6575 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:54:30.678  6498  6498 I flutter : scene paramdham: ready after 3880 ms
+01-01 06:54:34.317  6498  6613 I SMRITI  : scene paramdham 4.7 fps
+01-01 06:54:37.114  6620  6620 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 06:54:37.116  6620  6620 I AndroidRuntime: Using default boot image
+01-01 06:54:37.116  6620  6620 I AndroidRuntime: Leaving lock profiling enabled
+01-01 06:54:37.430  6620  6620 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 06:54:37.507  6620  6620 D AndroidRuntime: Shutting down VM
+01-01 06:54:37.519  6620  6633 I AndroidRuntime: NOTE: attach of thread 'Binder:6620_2' failed
+01-01 06:54:38.386  6498  6613 I SMRITI  : scene paramdham 5.4 fps
+01-01 06:54:38.765  6540  6540 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-01 06:54:41.300  6666  6666 W .smriti.flutter: type=1400 audit(0.0:79): avc: denied { read } for name="max_map_count" dev="proc" ino=25269 scontext=u:r:untrusted_app:s0:c116,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+01-01 06:54:41.394  6666  6694 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:41.399  6666  6694 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:41.426  6666  6694 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:54:43.232  6666  6739 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:43.232  6666  6739 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:43.259  6666  6739 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:54:47.165  6666  6666 I flutter : scene farishta: ready after 2388 ms
+01-01 06:54:50.793  6666  6765 I SMRITI  : scene farishta 5.2 fps
+01-01 06:54:53.362  6786  6786 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 06:54:53.385  6786  6786 I AndroidRuntime: Using default boot image
+01-01 06:54:53.385  6786  6786 I AndroidRuntime: Leaving lock profiling enabled
+01-01 06:54:53.583  6786  6786 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 06:54:53.648  6786  6786 D AndroidRuntime: Shutting down VM
+01-01 06:54:55.194  6666  6765 I SMRITI  : scene farishta 5.0 fps
+01-01 06:54:55.218  6708  6708 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-01 06:54:57.300  6829  6829 W .smriti.flutter: type=1400 audit(0.0:83): avc: denied { read } for name="max_map_count" dev="proc" ino=25269 scontext=u:r:untrusted_app:s0:c116,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+01-01 06:54:57.377  6829  6857 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:57.377  6829  6857 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:57.398  6829  6857 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:54:59.221  6829  6906 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:59.221  6829  6906 E flutter : [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+01-01 06:54:59.233  6829  6906 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:55:05.143  6829  6829 I flutter : scene paramdham: ready after 4509 ms
+01-01 06:55:08.743  6829  6944 I SMRITI  : scene paramdham 4.1 fps

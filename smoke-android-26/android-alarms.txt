@@ -1,0 +1,30 @@
+    RTC_WAKEUP #0: Alarm{3bc90af type 0 when 1798786320000 app.smriti.flutter}
+      tag=*walarm*:app.smriti.action.FIRE
+      type=0 whenElapsed=+1m49s558ms when=2027-01-01 06:52:00
+      window=0 repeatInterval=0 count=0 flags=0x5
+      operation=PendingIntent{1b91cbc: PendingIntentRecord{7fab445 app.smriti.flutter broadcastIntent}}
+Batch{b09f79a num=3 start=771913 end=801913}:
+    ELAPSED_WAKEUP #2: Alarm{7cb88cb type 2 when 771913 com.google.android.gms}
+      tag=*walarm*:com.google.android.location.ALARM_WAKEUP_ACTIVITY_DETECTION
+--
+    RTC_WAKEUP #0: Alarm{d109df0 type 0 when 1798786800000 app.smriti.flutter}
+      tag=*walarm*:app.smriti.action.BELL
+      type=0 whenElapsed=+9m49s558ms when=2027-01-01 07:00:00
+      window=0 repeatInterval=0 count=0 flags=0x5
+      operation=PendingIntent{7d28f69: PendingIntentRecord{8f3dee app.smriti.flutter broadcastIntent}}
+Batch{5f0128f num=3 start=1830763 end=2115848 flgs=0x8}:
+    ELAPSED #2: Alarm{679a91c type 3 when 1830763 com.google.android.gms}
+      tag=*alarm*:com.google.android.gms.common.operation.LOG_CORE_ANALYTICS
+--
+    RTC_WAKEUP #0: Alarm{e1c788b type 0 when 1798798200000 app.smriti.flutter}
+      tag=*walarm*:app.smriti.action.FIRE
+      type=0 whenElapsed=+3h19m49s558ms when=2027-01-01 10:10:00
+      window=0 repeatInterval=0 count=0 flags=0x5
+      operation=PendingIntent{55bdd68: PendingIntentRecord{c032581 app.smriti.flutter broadcastIntent}}
+Batch{58a7626 num=1 start=14423302 end=14423302 flgs=0x1}:
+    ELAPSED_WAKEUP #0: Alarm{3581267 type 2 when 14423302 com.google.android.gms}
+      tag=*walarm*:CONTEXT_MANAGER_ALARM_WAKEUP
+--
+    RTC_WAKEUP #0: Alarm{c96e03 type 0 when 1798804200000 app.smriti.flutter}
+      tag=*walarm*:app.smriti.action.FIRE
+      type=0 whenElapsed=+4h59m49s558ms when=2027-01-01 11:50:00

@@ -1,0 +1,30 @@
+        app.smriti.flutter
+        com.android.internal.display.cutout.emulation.waterfall
+        com.android.intentresolver
+        com.android.inputmethod.latin
+--
+    RTC_WAKEUP #2: Alarm{b2a4db2 type 0 origWhen 1798786440000 whenElapsed 655208 app.smriti.flutter}
+      tag=*walarm*:app.smriti.action.FIRE
+      type=RTC_WAKEUP origWhen=2027-01-01 06:54:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+1m49s901ms app_standby=-7s211ms device_idle=-- battery_saver=-7s211ms
+--
+      operation=PendingIntent{e5b8103: PendingIntentRecord{9970880 app.smriti.flutter broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC_WAKEUP #3: Alarm{ce5ceb9 type 0 origWhen 1798786800000 whenElapsed 1015209 app.smriti.flutter}
+      tag=*walarm*:app.smriti.action.BELL
+      type=RTC_WAKEUP origWhen=2027-01-01 07:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+7m49s902ms app_standby=-7s210ms device_idle=-- battery_saver=-7s210ms
+--
+      operation=PendingIntent{eeb92fe: PendingIntentRecord{f8b2a5f app.smriti.flutter broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #4: Alarm{9a42cac type 3 origWhen 1219041 whenElapsed 1219041 android}
+      tag=*alarm*:*job.delay*
+--
+    RTC_WAKEUP #9: Alarm{bd91b0 type 0 origWhen 1798798320000 whenElapsed 12535208 app.smriti.flutter}
+      tag=*walarm*:app.smriti.action.FIRE
+      type=RTC_WAKEUP origWhen=2027-01-01 10:12:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+3h19m49s901ms app_standby=-7s235ms device_idle=-- battery_saver=-7s235ms
+--
+      operation=PendingIntent{13ad829: PendingIntentRecord{ca0b7ae app.smriti.flutter broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #10: Alarm{6f9694f type 3 origWhen 14419218 whenElapsed 14419218 android}

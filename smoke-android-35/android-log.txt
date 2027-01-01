@@ -1,0 +1,80 @@
+01-01 06:55:03.301   568   690 I ImeTracker: app.smriti.flutter:f87e3a74: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 06:55:03.351  4581  4581 I flutter : scene paramdham: ready after 3923 ms
+01-01 06:55:03.696  4581  4650 I SMRITI  : scene paramdham 1.5 fps
+01-01 06:55:06.757  4581  4587 I .smriti.flutter: Background concurrent mark compact GC freed 5068KB AllocSpace bytes, 51(1216KB) LOS objects, 49% free, 4758KB/9516KB, paused 131us,1.941ms total 129.876ms
+01-01 06:55:06.761  4581  4589 W .smriti.flutter: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/webview/webview.apk' with 2 weak references
+01-01 06:55:06.871  4619  4619 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-01 06:55:07.222  4752  4752 I .smriti.flutter: Using CollectorTypeCMC GC.
+01-01 06:55:07.222  4752  4752 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+01-01 06:55:07.222  4752  4752 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+01-01 06:55:07.225  4752  4752 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+01-01 06:55:07.613  4752  4752 W .smriti.flutter: type=1400 audit(0.0:38): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=14332 scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+01-01 06:55:08.091  4752  4774 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:55:09.228  4752  4822 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:55:09.861  4752  4752 W SMRITI  : scene https://appassets.androidplatform.net/assets/flutter_assets/assets/live/scenes/farishta.html?fps=30&dpr=1.5: Uncaught Error: no webgl (line 199)
+01-01 06:55:10.683  4752  4752 I SMRITI  : scene farishta: still pictures
+01-01 06:55:10.688  4752  4752 I flutter : scene farishta: fail after 101 ms
+01-01 06:55:11.043   568   690 I ImeTracker: app.smriti.flutter:a9cd4c4a: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 06:55:11.043   568   690 I ImeTracker: app.smriti.flutter:a9cd4c4a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 06:55:14.749  4910  4910 I .smriti.flutter: Using CollectorTypeCMC GC.
+01-01 06:55:14.750  4910  4910 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+01-01 06:55:14.750  4910  4910 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+01-01 06:55:14.754  4910  4910 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+01-01 06:55:15.025  4910  4910 W .smriti.flutter: type=1400 audit(0.0:39): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=14332 scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+01-01 06:55:15.458  4910  4929 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:55:16.830  4910  4977 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:55:20.473   568   690 I ImeTracker: app.smriti.flutter:e8ec1095: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 06:55:20.473   568   690 I ImeTracker: app.smriti.flutter:e8ec1095: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 06:55:21.043  4910  4910 I flutter : scene paramdham: ready after 2603 ms
+01-01 06:55:23.842  4910  4976 I SMRITI  : scene paramdham 4.9 fps
+01-01 06:55:25.259  4945  4945 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-01 06:55:25.602  5074  5074 I .smriti.flutter: Using CollectorTypeCMC GC.
+01-01 06:55:25.603  5074  5074 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+01-01 06:55:25.603  5074  5074 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+01-01 06:55:25.624  5074  5074 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+01-01 06:55:25.845  5074  5074 W .smriti.flutter: type=1400 audit(0.0:40): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=14332 scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+01-01 06:55:26.472  5074  5096 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:55:27.600  5074  5145 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:55:28.174  5074  5074 W SMRITI  : scene https://appassets.androidplatform.net/assets/flutter_assets/assets/live/scenes/farishta.html?fps=30&dpr=1.5: Uncaught Error: no webgl (line 199)
+01-01 06:55:28.860  5074  5074 I SMRITI  : scene farishta: still pictures
+01-01 06:55:28.864  5074  5074 I flutter : scene farishta: fail after 597 ms
+01-01 06:55:29.078   568   690 I ImeTracker: app.smriti.flutter:8dc0fbf1: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 06:55:29.078   568   690 I ImeTracker: app.smriti.flutter:8dc0fbf1: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 06:55:32.672  5227  5227 I .smriti.flutter: Using CollectorTypeCMC GC.
+01-01 06:55:32.672  5227  5227 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+01-01 06:55:32.672  5227  5227 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+01-01 06:55:32.692  5227  5227 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+01-01 06:55:32.953  5227  5227 W .smriti.flutter: type=1400 audit(0.0:41): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=14332 scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+01-01 06:55:33.255  5227  5249 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:55:34.538  5227  5297 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:55:39.935   568   690 I ImeTracker: app.smriti.flutter:b9d50493: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 06:55:39.935   568   690 I ImeTracker: app.smriti.flutter:b9d50493: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 06:55:40.961  5227  5227 I flutter : scene paramdham: ready after 4760 ms
+01-01 06:55:43.275  5227  5296 I SMRITI  : scene paramdham 2.5 fps
+01-01 06:55:43.367  5227  5237 W .smriti.flutter: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/webview/webview.apk' with 2 weak references
+01-01 06:55:44.825  5265  5265 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-01 06:55:45.155  5398  5398 I .smriti.flutter: Using CollectorTypeCMC GC.
+01-01 06:55:45.155  5398  5398 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+01-01 06:55:45.155  5398  5398 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+01-01 06:55:45.159  5398  5398 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+01-01 06:55:45.557  5398  5398 W .smriti.flutter: type=1400 audit(0.0:42): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=14332 scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+01-01 06:55:45.950  5398  5420 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:55:47.193  5398  5468 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:55:47.983  5398  5398 W SMRITI  : scene https://appassets.androidplatform.net/assets/flutter_assets/assets/live/scenes/farishta.html?fps=30&dpr=1.5: Uncaught Error: no webgl (line 199)
+01-01 06:55:49.570  5398  5398 I SMRITI  : scene farishta: still pictures
+01-01 06:55:49.574  5398  5398 I flutter : scene farishta: fail after 891 ms
+01-01 06:55:49.819   568   690 I ImeTracker: app.smriti.flutter:9a55e95f: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 06:55:49.819   568   690 I ImeTracker: app.smriti.flutter:9a55e95f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 06:55:53.915  5554  5554 I .smriti.flutter: Using CollectorTypeCMC GC.
+01-01 06:55:53.915  5554  5554 W .smriti.flutter: Unexpected CPU variant for x86: x86_64.
+01-01 06:55:53.915  5554  5554 W .smriti.flutter: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+01-01 06:55:53.924  5554  5554 E .smriti.flutter: Not starting debugger since process cannot load the jdwp agent.
+01-01 06:55:54.177  5554  5554 W .smriti.flutter: type=1400 audit(0.0:43): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=14332 scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=app.smriti.flutter
+01-01 06:55:54.668  5554  5577 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:55:55.795  5554  5626 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+01-01 06:56:02.017   568   690 I ImeTracker: app.smriti.flutter:3a803f84: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 06:56:02.017   568   690 I ImeTracker: app.smriti.flutter:3a803f84: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 06:56:03.429  5554  5554 I flutter : scene paramdham: ready after 5712 ms
+01-01 06:56:04.775  5554  5562 I .smriti.flutter: Background concurrent mark compact GC freed 4684KB AllocSpace bytes, 87(1780KB) LOS objects, 49% free, 4757KB/9514KB, paused 199us,7.041ms total 142.104ms
+01-01 06:56:04.776  5554  5564 W .smriti.flutter: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/webview/webview.apk' with 2 weak references
+01-01 06:56:05.031  5554  5625 I SMRITI  : scene paramdham 2.0 fps

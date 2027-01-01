@@ -1,0 +1,7 @@
+    NotificationRecord(0x077f0008: pkg=app.smriti.flutter user=UserHandle{0} id=92896825 tag=null importance=4 key=0|app.smriti.flutter|92896825|null|10116appImportanceLocked=false: Notification(channel=drill_snd44_ns1 pri=1 contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff2c6a66 category=reminder actions=3 vis=PRIVATE publicVersion=Notification(channel=drill_snd44_ns1 pri=0 contentView=null vibrate=null sound=null defaults=0x0 flags=0x0 color=0xff2c6a66 vis=PRIVATE)))
+      opPkg=app.smriti.flutter
+      icon=Icon(typ=RESOURCE pkg=app.smriti.flutter id=0x7f060008) / app.smriti.flutter:drawable/ic_smriti_mono
+          android.title=String (Alarm Test Drill · 3 min)
+          android.title=String (USB debugging connected)
+          android.title=String (Charging this device via USB)
+    post_frequency{user_id=0,pkg=app.smriti.flutter,day=0,count=1,muted=0/1,demoted=0}

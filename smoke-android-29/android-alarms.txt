@@ -1,0 +1,30 @@
+    RTC_WAKEUP #0: Alarm{7620aae type 0 when 1798786320000 app.smriti.flutter}
+      tag=*walarm*:app.smriti.action.FIRE
+      type=0 expectedWhenElapsed=+1m45s916ms expectedMaxWhenElapsed=+1m45s916ms whenElapsed=+1m45s916ms maxWhenElapsed=+1m45s916ms when=2027-01-01 06:52:00.000
+      window=0 repeatInterval=0 count=0 flags=0x5
+      operation=PendingIntent{493c04f: PendingIntentRecord{39b23dc app.smriti.flutter broadcastIntent}}
+Batch{6237ce5 num=1 start=1155866 end=1155866 flgs=0x5}:
+    RTC_WAKEUP #0: Alarm{b4823ba type 0 when 1798786800000 app.smriti.flutter}
+      tag=*walarm*:app.smriti.action.BELL
+      type=0 expectedWhenElapsed=+9m45s916ms expectedMaxWhenElapsed=+9m45s916ms whenElapsed=+9m45s916ms maxWhenElapsed=+9m45s916ms when=2027-01-01 07:00:00.000
+      window=0 repeatInterval=0 count=0 flags=0x5
+      operation=PendingIntent{476126b: PendingIntentRecord{9a4a1c8 app.smriti.flutter broadcastIntent}}
+Batch{d140261 num=1 start=1155866 end=1155866 flgs=0x9}:
+    RTC_WAKEUP #0: Alarm{244c186 type 0 when 1798786800000 android}
+      tag=*walarm*:ScheduleConditionProvider.EVALUATE
+--
+    RTC_WAKEUP #0: Alarm{9e46c5b type 0 when 1798798200000 app.smriti.flutter}
+      tag=*walarm*:app.smriti.action.FIRE
+      type=0 expectedWhenElapsed=+3h19m45s916ms expectedMaxWhenElapsed=+3h19m45s916ms whenElapsed=+3h19m45s916ms maxWhenElapsed=+3h19m45s916ms when=2027-01-01 10:10:00.000
+      window=0 repeatInterval=0 count=0 flags=0x5
+      operation=PendingIntent{8a80cf8: PendingIntentRecord{35145d1 app.smriti.flutter broadcastIntent}}
+Batch{d869836 num=1 start=18555866 end=18555866 flgs=0x5}:
+    RTC_WAKEUP #0: Alarm{4737337 type 0 when 1798804200000 app.smriti.flutter}
+      tag=*walarm*:app.smriti.action.FIRE
+      type=0 expectedWhenElapsed=+4h59m45s916ms expectedMaxWhenElapsed=+4h59m45s916ms whenElapsed=+4h59m45s916ms maxWhenElapsed=+4h59m45s916ms when=2027-01-01 11:50:00.000
+      window=0 repeatInterval=0 count=0 flags=0x5
+      operation=PendingIntent{5cd00a4: PendingIntentRecord{1536e0d app.smriti.flutter broadcastIntent}}
+Batch{71c01c2 num=2 start=21600000 end=25258487}:
+    ELAPSED_WAKEUP #1: Alarm{d820bd3 type 2 when 21600000 com.android.providers.calendar}
+      tag=*walarm*:com.android.providers.calendar.intent.CalendarProvider2
+--

@@ -1,0 +1,80 @@
+01-01 06:53:30.845  7577  7577 I flutter :     the issue.
+01-01 06:53:30.845  7577  7577 I flutter : 
+01-01 06:53:30.845  7577  7577 I flutter :     https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+01-01 06:53:30.845  7577  7577 I flutter : 
+01-01 06:53:34.214  7577  7577 I flutter : scene farishta: ready after 2708 ms
+01-01 06:53:36.824  7698  7698 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 06:53:36.934  7698  7698 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 06:53:36.948  7698  7698 D AndroidRuntime: Shutting down VM
+01-01 06:53:37.543  7577  7691 I SMRITI  : scene farishta 3.2 fps
+01-01 06:53:38.740  7732  7732 I flutter : [IMPORTANT:flutter/shell/common/shell.cc(528)] [Action Required]: Impeller opt-out deprecated.
+01-01 06:53:38.740  7732  7732 I flutter :     The application opted out of Impeller by either using the
+01-01 06:53:38.740  7732  7732 I flutter :     `--no-enable-impeller` flag or the
+01-01 06:53:38.740  7732  7732 I flutter :     `io.flutter.embedding.android.EnableImpeller` `AndroidManifest.xml` entry.
+01-01 06:53:38.740  7732  7732 I flutter :     These options are going to go away in an upcoming Flutter release. Remove
+01-01 06:53:38.740  7732  7732 I flutter :     the explicit opt-out. If you need to opt-out, please report a bug describing
+01-01 06:53:38.740  7732  7732 I flutter :     the issue.
+01-01 06:53:38.740  7732  7732 I flutter : 
+01-01 06:53:38.740  7732  7732 I flutter :     https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+01-01 06:53:38.740  7732  7732 I flutter : 
+01-01 06:53:39.847  7732  7732 I flutter : [IMPORTANT:flutter/shell/common/shell.cc(528)] [Action Required]: Impeller opt-out deprecated.
+01-01 06:53:39.847  7732  7732 I flutter :     The application opted out of Impeller by either using the
+01-01 06:53:39.847  7732  7732 I flutter :     `--no-enable-impeller` flag or the
+01-01 06:53:39.847  7732  7732 I flutter :     `io.flutter.embedding.android.EnableImpeller` `AndroidManifest.xml` entry.
+01-01 06:53:39.847  7732  7732 I flutter :     These options are going to go away in an upcoming Flutter release. Remove
+01-01 06:53:39.847  7732  7732 I flutter :     the explicit opt-out. If you need to opt-out, please report a bug describing
+01-01 06:53:39.847  7732  7732 I flutter :     the issue.
+01-01 06:53:39.847  7732  7732 I flutter : 
+01-01 06:53:39.847  7732  7732 I flutter :     https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+01-01 06:53:39.847  7732  7732 I flutter : 
+01-01 06:53:44.345  7732  7732 I flutter : scene paramdham: ready after 3956 ms
+01-01 06:53:47.309  7865  7865 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 06:53:47.371  7865  7865 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 06:53:47.396  7865  7865 D AndroidRuntime: Shutting down VM
+01-01 06:53:49.131  7911  7911 W .smriti.flutter: type=1400 audit(0.0:56): avc: denied { read } for name="max_map_count" dev="proc" ino=40727 scontext=u:r:untrusted_app:s0:c512,c768 tcontext=u:object_r:proc:s0 tclass=file permissive=0
+01-01 06:53:49.161  7911  7911 I flutter : [IMPORTANT:flutter/shell/common/shell.cc(528)] [Action Required]: Impeller opt-out deprecated.
+01-01 06:53:49.161  7911  7911 I flutter :     The application opted out of Impeller by either using the
+01-01 06:53:49.161  7911  7911 I flutter :     `--no-enable-impeller` flag or the
+01-01 06:53:49.161  7911  7911 I flutter :     `io.flutter.embedding.android.EnableImpeller` `AndroidManifest.xml` entry.
+01-01 06:53:49.161  7911  7911 I flutter :     These options are going to go away in an upcoming Flutter release. Remove
+01-01 06:53:49.161  7911  7911 I flutter :     the explicit opt-out. If you need to opt-out, please report a bug describing
+01-01 06:53:49.161  7911  7911 I flutter :     the issue.
+01-01 06:53:49.161  7911  7911 I flutter : 
+01-01 06:53:49.161  7911  7911 I flutter :     https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+01-01 06:53:49.161  7911  7911 I flutter : 
+01-01 06:53:50.047  7911  7911 I flutter : [IMPORTANT:flutter/shell/common/shell.cc(528)] [Action Required]: Impeller opt-out deprecated.
+01-01 06:53:50.047  7911  7911 I flutter :     The application opted out of Impeller by either using the
+01-01 06:53:50.047  7911  7911 I flutter :     `--no-enable-impeller` flag or the
+01-01 06:53:50.047  7911  7911 I flutter :     `io.flutter.embedding.android.EnableImpeller` `AndroidManifest.xml` entry.
+01-01 06:53:50.047  7911  7911 I flutter :     These options are going to go away in an upcoming Flutter release. Remove
+01-01 06:53:50.047  7911  7911 I flutter :     the explicit opt-out. If you need to opt-out, please report a bug describing
+01-01 06:53:50.047  7911  7911 I flutter :     the issue.
+01-01 06:53:50.047  7911  7911 I flutter : 
+01-01 06:53:50.047  7911  7911 I flutter :     https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+01-01 06:53:50.047  7911  7911 I flutter : 
+01-01 06:53:53.992  7911  7911 I flutter : scene farishta: ready after 3301 ms
+01-01 06:53:57.288  7911  8025 I SMRITI  : scene farishta 4.8 fps
+01-01 06:53:57.994  8038  8038 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 06:53:58.074  8038  8038 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 06:53:58.222  8038  8038 D AndroidRuntime: Shutting down VM
+01-01 06:53:59.951  8078  8078 I flutter : [IMPORTANT:flutter/shell/common/shell.cc(528)] [Action Required]: Impeller opt-out deprecated.
+01-01 06:53:59.951  8078  8078 I flutter :     The application opted out of Impeller by either using the
+01-01 06:53:59.951  8078  8078 I flutter :     `--no-enable-impeller` flag or the
+01-01 06:53:59.951  8078  8078 I flutter :     `io.flutter.embedding.android.EnableImpeller` `AndroidManifest.xml` entry.
+01-01 06:53:59.951  8078  8078 I flutter :     These options are going to go away in an upcoming Flutter release. Remove
+01-01 06:53:59.951  8078  8078 I flutter :     the explicit opt-out. If you need to opt-out, please report a bug describing
+01-01 06:53:59.951  8078  8078 I flutter :     the issue.
+01-01 06:53:59.951  8078  8078 I flutter : 
+01-01 06:53:59.951  8078  8078 I flutter :     https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+01-01 06:53:59.951  8078  8078 I flutter : 
+01-01 06:54:00.932  8078  8078 I flutter : [IMPORTANT:flutter/shell/common/shell.cc(528)] [Action Required]: Impeller opt-out deprecated.
+01-01 06:54:00.932  8078  8078 I flutter :     The application opted out of Impeller by either using the
+01-01 06:54:00.932  8078  8078 I flutter :     `--no-enable-impeller` flag or the
+01-01 06:54:00.932  8078  8078 I flutter :     `io.flutter.embedding.android.EnableImpeller` `AndroidManifest.xml` entry.
+01-01 06:54:00.932  8078  8078 I flutter :     These options are going to go away in an upcoming Flutter release. Remove
+01-01 06:54:00.932  8078  8078 I flutter :     the explicit opt-out. If you need to opt-out, please report a bug describing
+01-01 06:54:00.932  8078  8078 I flutter :     the issue.
+01-01 06:54:00.932  8078  8078 I flutter : 
+01-01 06:54:00.932  8078  8078 I flutter :     https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+01-01 06:54:00.932  8078  8078 I flutter : 
+01-01 06:54:05.205  8078  8078 I flutter : scene paramdham: ready after 3644 ms
